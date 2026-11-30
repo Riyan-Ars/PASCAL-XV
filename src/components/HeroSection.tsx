@@ -1,126 +1,235 @@
+"use client";
+
+import { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  type Variants,
+} from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
-import { EVENT_CONFIG } from "@/data/event";
-import { DAFTAR_LOMBA } from "@/data/lomba";
+import { JUKNIS_UTAMA_URL, DAFTAR_LOMBA } from "@/data/lomba";
 import { AcehMandalaCorner, NusantaraMandala } from "@/components/NusantaraOrnaments";
 
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const container: Variants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.09,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: EASE_OUT },
+  },
+};
+
 export default function HeroSection() {
+  const logoContainerRef = useRef<HTMLDivElement>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springX = useSpring(mouseX, { stiffness: 150, damping: 18 });
+  const springY = useSpring(mouseY, { stiffness: 150, damping: 18 });
+  const rotateX = useTransform(springY, [-0.5, 0.5], ["10deg", "-10deg"]);
+  const rotateY = useTransform(springX, [-0.5, 0.5], ["-10deg", "10deg"]);
+
+  const handleLogoMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!logoContainerRef.current) return;
+    const rect = logoContainerRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleLogoLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
     <section
       id="beranda"
-      className="relative bg-batik-kawung pt-8 pb-14 sm:pt-12 sm:pb-20 lg:py-20 overflow-hidden"
+      className="relative min-h-[100svh] flex flex-col justify-center pt-20 pb-14 sm:pt-24 sm:pb-20 overflow-hidden"
     >
-      {/* Subtle Aceh corner ornaments */}
-      <AcehMandalaCorner className="hidden sm:block absolute -top-14 -left-14 w-48 h-48" />
-      <AcehMandalaCorner className="hidden sm:block absolute -top-14 -right-14 w-48 h-48" />
+      {/* Aceh Mandala / Flower Corner Ornaments */}
+      <AcehMandalaCorner className="absolute -top-14 -left-14 w-44 h-44 sm:w-56 sm:h-56" />
+      <AcehMandalaCorner className="absolute -top-14 -right-14 w-44 h-44 sm:w-56 sm:h-56" />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Text Column — First on Mobile and Left on Desktop */}
-          <div className="lg:col-span-7 text-left">
-            {/* Edition Label */}
-            <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-card)] border border-[var(--border-zamrud)] text-xs font-semibold text-[var(--text-secondary)] mb-4">
-              <span
-                className="w-2 h-2 rounded-full bg-[var(--color-jingga)]"
-                aria-hidden="true"
-              />
-              <span>
-                {EVENT_CONFIG.edisi} · Sejak {EVENT_CONFIG.tahunBerdiri} ·{" "}
-                {EVENT_CONFIG.tema}
-              </span>
-            </p>
-
-            {/* Fluid Hero Heading */}
-            <h1
-              className="font-display font-extrabold text-[var(--color-krem)] leading-[1.05] mb-3"
-              style={{ fontSize: "clamp(2.75rem, 9vw, 5.25rem)" }}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Logo Showcase — Top on Mobile (order-1), Right on Desktop (lg:order-2) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: EASE_OUT }}
+            className="order-1 lg:order-2 lg:col-span-5 flex justify-center"
+          >
+            <div
+              ref={logoContainerRef}
+              onMouseMove={handleLogoMove}
+              onMouseLeave={handleLogoLeave}
+              style={{ perspective: 900 }}
+              className="relative w-48 h-48 sm:w-72 sm:h-72 lg:w-96 lg:h-96 flex items-center justify-center"
             >
-              PASCAL <span className="text-[var(--color-emas)]">XV</span>
-            </h1>
+              {/* Rotating Nusantara Mandala — behind logo */}
+              <NusantaraMandala />
 
-            {/* Subtitle */}
-            <p className="font-display text-base sm:text-xl font-bold text-[var(--color-krem)] mb-3">
-              {EVENT_CONFIG.penyelenggara} • Aceh &amp; Nasional
-            </p>
+              {/* Ambient Glow: Hijau Zamrud & Emas Kunyit */}
+              <div
+                className="pointer-events-none absolute -inset-2 rounded-full blur-[55px] opacity-55"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(40,115,75,0.75) 0%, rgba(233,184,63,0.35) 55%, transparent 75%)",
+                }}
+              />
 
-            {/* Tagline Indonesia lugas + Golden Ticket sentence */}
-            <div className="max-w-[65ch] space-y-2 text-[var(--text-secondary)] text-base leading-relaxed mb-6">
-              <p>
-                Kompetisi sains, seni, bahasa, dan keagamaan untuk pelajar
-                SMP/MTs dan SMA/MA/SMK se-Aceh dan nasional.
-              </p>
-              <p className="text-sm sm:text-base text-[var(--color-krem)]">
-                Juara cabang tertentu berkesempatan meraih Golden Ticket masuk{" "}
-                {EVENT_CONFIG.penyelenggara}.
-              </p>
-            </div>
-
-            {/* Two Date Cards: stacked below 640px, 2 columns >= 640px, thin separator */}
-            <div className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-zamrud)] grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] max-w-xl mb-6">
-              <div className="p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                  Pendaftaran Dibuka
-                </p>
-                <p className="font-display text-base sm:text-lg font-bold text-[var(--color-krem)] mt-1">
-                  {EVENT_CONFIG.jadwal.pendaftaranRentang}
-                </p>
-              </div>
-              <div className="p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-emas)]">
-                  Puncak &amp; Final
-                </p>
-                <p className="font-display text-base sm:text-lg font-bold text-[var(--color-krem)] mt-1">
-                  {EVENT_CONFIG.jadwal.puncakFinalRentang}
-                </p>
-              </div>
-            </div>
-
-            {/* CTA Buttons: full width stacked on mobile, inline on >=640px */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4 max-w-xl">
-              <a
-                href="#cabang-lomba"
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full bg-[var(--color-saga)] hover:bg-[var(--color-saga-hover)] text-[var(--text-on-saga)] font-bold text-base transition-colors"
+              {/* Floating Logo */}
+              <motion.div
+                style={{
+                  rotateX,
+                  rotateY,
+                  transformStyle: "preserve-3d",
+                }}
+                animate={{ y: [0, -8, 0] }}
+                transition={{
+                  y: { repeat: Infinity, duration: 5, ease: "easeInOut" },
+                }}
+                className="relative z-10 w-44 h-44 sm:w-64 sm:h-64 lg:w-80 lg:h-80 mx-auto flex items-center justify-center cursor-pointer"
               >
-                <span>Daftar Sekarang</span>
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </a>
+                <img
+                  src="/images/logo-pascal-xv-2.png"
+                  alt="Logo Resmi PASCAL XV"
+                  className="w-full h-full object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.65)]"
+                />
+              </motion.div>
+            </div>
+          </motion.div>
 
-              <a
-                href={EVENT_CONFIG.juknisUtamaUrl}
+          {/* Text & CTAs — Below Logo on Mobile (order-2), Left on Desktop (lg:order-1) */}
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="order-2 lg:order-1 lg:col-span-7 text-center lg:text-left"
+          >
+            {/* Theme Micro-Badge (Desktop / Tablet) */}
+            <motion.div variants={item} className="hidden sm:inline-block mb-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#163D29] border border-[#28734B]/60 text-[#F0DFC0] text-xs font-semibold tracking-wide">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E9B83F]" />
+                <span>Nusantara Vibrant Heritage</span>
+              </div>
+            </motion.div>
+
+            {/* Bold Geometric Title */}
+            <motion.h1
+              variants={item}
+              className="font-display text-4xl sm:text-6xl lg:text-[72px] font-extrabold tracking-tight leading-[1.05] mb-2 sm:mb-3 text-[#F0DFC0]"
+            >
+              PASCAL <span className="text-[#E9B83F]">XV</span>
+            </motion.h1>
+
+            {/* Compact 1-Line Subtitle */}
+            <motion.p
+              variants={item}
+              className="text-xs sm:text-base font-semibold text-[#F0DFC0]/90 mb-5 md:mb-3"
+            >
+              SMAN 10 Fajar Harapan • Aceh &amp; Nasional
+            </motion.p>
+
+            {/* Long Description — Hidden on Mobile to keep first screen clean */}
+            <motion.p
+              variants={item}
+              className="hidden md:block text-base text-[#F0DFC0]/75 leading-relaxed max-w-xl mb-8"
+            >
+              Kompetisi pelajar tingkat SMP/MTs dan SMA/MA/SMK sederajat
+              se-Provinsi Aceh &amp; Nasional. Mempertemukan talenta sains, seni
+              budaya Nusantara, bahasa, dan nilai keagamaan.
+            </motion.p>
+
+            {/* 2 CTA Buttons Side-by-Side 1 Row on Mobile */}
+            <motion.div
+              variants={item}
+              className="grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:items-center sm:justify-center lg:justify-start mb-6 sm:mb-10"
+            >
+              <motion.a
+                href="#cabang-lomba"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="group relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#C9362B] to-[#EB7628] text-white font-bold text-xs sm:text-base shadow-[0_8px_28px_rgba(201,54,43,0.45)] overflow-hidden transition-all"
+              >
+                <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
+                  <span className="absolute inset-y-0 w-16 -left-16 bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] group-hover:translate-x-[600%] transition-transform duration-700 ease-in-out" />
+                </span>
+                <span>Daftar Sekarang</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </motion.a>
+
+              <motion.a
+                href={JUKNIS_UTAMA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full border border-[var(--border-emas)] text-[var(--color-krem)] hover:bg-[var(--surface-card)] font-semibold text-base transition-colors"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-3.5 rounded-2xl bg-[#1A1614] hover:bg-[#241E1B] text-[#F0DFC0] border border-white/15 font-semibold text-xs sm:text-base transition-all"
               >
-                <Download
-                  className="w-4 h-4 text-[var(--color-emas)] shrink-0"
-                  aria-hidden="true"
-                />
+                <Download className="w-4 h-4 text-[#E9B83F] shrink-0" />
                 <span>Unduh Juknis</span>
-              </a>
-            </div>
+              </motion.a>
+            </motion.div>
 
-            {/* Simple text stat below CTA */}
-            <p className="text-sm font-medium text-[var(--text-muted)]">
-              <span className="text-[var(--color-emas)] font-bold">
-                {DAFTAR_LOMBA.length} cabang
-              </span>{" "}
-              · 5 bidang · Se-Aceh &amp; Nasional
-            </p>
-          </div>
+            {/* 3-Column Compact Bento Stats */}
+            <motion.div
+              variants={container}
+              className="grid grid-cols-3 gap-2 sm:gap-3.5 max-w-xl mx-auto lg:mx-0"
+            >
+              <motion.div
+                variants={item}
+                className="relative overflow-hidden rounded-2xl p-3 sm:p-4 bg-[#163D29] border border-[#E9B83F]/25 text-center lg:text-left shadow-[0_0_20px_rgba(40,115,75,0.22)]"
+              >
+                <div className="pointer-events-none absolute inset-0 bg-batik-micro opacity-40" />
+                <p className="relative font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
+                  {DAFTAR_LOMBA.length}
+                </p>
+                <p className="relative text-[10px] sm:text-xs font-medium text-[#F0DFC0]/85 mt-1.5">
+                  Cabang Lomba
+                </p>
+              </motion.div>
 
-          {/* Hero Illustration Column — Controlled size on Mobile, Right on Desktop */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-[68vw] max-w-[260px] sm:max-w-[320px] lg:max-w-[380px] aspect-square flex items-center justify-center">
-              <NusantaraMandala />
-              <img
-                src="/images/logo-pascal-xv-2.png"
-                alt="Ilustrasi Resmi PASCAL XV Nusantara Vibrant Heritage"
-                width={380}
-                height={380}
-                fetchPriority="high"
-                className="relative z-10 w-[82%] h-[82%] object-contain"
-              />
-            </div>
-          </div>
+              <motion.div
+                variants={item}
+                className="relative overflow-hidden rounded-2xl p-3 sm:p-4 bg-[#4A1F1A] border border-[#E9B83F]/25 text-center lg:text-left shadow-[0_0_20px_rgba(141,63,53,0.22)]"
+              >
+                <div className="pointer-events-none absolute inset-0 bg-batik-micro opacity-40" />
+                <p className="relative font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
+                  Aceh+
+                </p>
+                <p className="relative text-[10px] sm:text-xs font-medium text-[#F0DFC0]/85 mt-1.5">
+                  Aceh &amp; Nasional
+                </p>
+              </motion.div>
+
+              <motion.div
+                variants={item}
+                className="relative overflow-hidden rounded-2xl p-3 sm:p-4 bg-[#163D29] border border-[#E9B83F]/25 text-center lg:text-left shadow-[0_0_20px_rgba(40,115,75,0.22)]"
+              >
+                <div className="pointer-events-none absolute inset-0 bg-batik-micro opacity-40" />
+                <p className="relative font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
+                  Feb &apos;27
+                </p>
+                <p className="relative text-[10px] sm:text-xs font-medium text-[#F0DFC0]/85 mt-1.5">
+                  Pelaksanaan
+                </p>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

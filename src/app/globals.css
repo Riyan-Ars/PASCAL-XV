@@ -1,53 +1,15 @@
 @import "tailwindcss";
 
-/* ==========================================================================
-   DESIGN TOKENS PASCAL XV — PALET RESMI NEO-NUSANTARA
-   --------------------------------------------------------------------------
-   DOMINAN (~80% permukaan: background, navbar, kartu, blok section, footer):
-   - --color-zamrud (#28734B) : Warna merek & struktur (navbar, kartu default, section utama).
-     Shade gelap: --bg-page (#0B1B12), --surface-card (#122B1D), --surface-nav (#0E2217).
-   - --color-sogan (#8D3F35)  : Blok penyeimbang (Golden Ticket, footer, section kontras).
-     Shade gelap: --surface-sogan (#3D1915), --surface-footer (#230E0B).
-   - --color-saga (#C9362B)   : HANYA aksi utama (tombol Daftar, status/tautan penting).
-
-   AKSEN (~20% penekanan kecil):
-   - --color-jingga (#EB7628) : Status "Berlangsung", fokus/hover kecil, titik penanda.
-   - --color-emas (#E9B83F)   : Garis tipis, ikon kecil, angka penting, "XV" logotype, 1 kata judul.
-   - --color-krem (#F0DFC0)   : Teks utama & sekunder (WCAG AA >= 4.5:1 di atas gelap).
-   ========================================================================== */
-
 :root {
-  /* Core Palette Tokens */
-  --color-zamrud: #28734B;
-  --color-sogan: #8D3F35;
-  --color-saga: #C9362B;
-  --color-saga-hover: #B02D23;
-  --color-jingga: #EB7628;
-  --color-emas: #E9B83F;
-  --color-krem: #F0DFC0;
-
-  /* Derived Dark Shades (strictly from Hijau Zamrud & Merah Sogan) */
-  --bg-page: #0B1B12;
-  --surface-nav: rgba(14, 34, 23, 0.94);
-  --surface-card: #122B1D;
-  --surface-card-alt: #163625;
-  --surface-pill-zamrud: #1E5C3B;
-  --surface-sogan: #3D1915;
-  --surface-footer: #230E0B;
-
-  /* Borders & Text */
-  --border-zamrud: rgba(40, 115, 75, 0.55);
-  --border-sogan: rgba(141, 63, 53, 0.65);
-  --border-subtle: rgba(240, 223, 192, 0.16);
-  --border-emas: rgba(233, 184, 63, 0.45);
-  --text-primary: #F0DFC0;
-  --text-on-saga: #FFF8ED;
-  --text-secondary: #DEC9A4;
-  --text-muted: #CBB38B;
-
-  /* Layout & Spacing */
-  --nav-height: 64px;
-  --radius-card: 16px;
+  --color-charcoal: #110F0E;
+  --color-emerald-dark: #163D29;
+  --color-hijau-zamrud: #28734B;
+  --color-sogan-dark: #4A1F1A;
+  --color-merah-sogan: #8D3F35;
+  --color-merah-saga: #C9362B;
+  --color-krem-gading: #F0DFC0;
+  --color-emas-kunyit: #E9B83F;
+  --color-jingga-rempah: #EB7628;
 }
 
 @theme inline {
@@ -57,48 +19,33 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-page);
-  color: var(--text-primary);
 }
 
 body {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
+  background-color: #110F0E;
+  color: #F0DFC0;
   font-family: var(--font-sans);
-  font-size: 1rem; /* min 16px on mobile */
-  line-height: 1.65;
-  letter-spacing: 0.002em;
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
-/* Heading defaults: max -0.02em letter-spacing */
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  letter-spacing: -0.015em;
+/* Clean Charcoal #110F0E with separated Emerald top glow & Sogan bottom glow */
+.bg-neo-nusantara {
+  background-color: #110F0E;
+  background-image:
+    radial-gradient(circle at 50% 8%, rgba(40, 115, 75, 0.30) 0%, transparent 45%),
+    radial-gradient(circle at 50% 88%, rgba(141, 63, 53, 0.30) 0%, transparent 50%);
 }
 
-/* Ensure sticky navbar never covers section titles when jumped to */
-section[id],
-footer[id] {
-  scroll-margin-top: calc(var(--nav-height) + 16px);
-}
-
-/* Subtle Nusantara Batik Kawung pattern — used ONLY on Hero & Footer */
+/* Subtle Nusantara Batik Kawung SVG pattern in dim gold */
 .bg-batik-kawung {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9B83F' stroke-width='0.7' stroke-opacity='0.035'%3E%3Ccircle cx='30' cy='15' r='12'/%3E%3Ccircle cx='30' cy='45' r='12'/%3E%3Ccircle cx='15' cy='30' r='12'/%3E%3Ccircle cx='45' cy='30' r='12'/%3E%3Ccircle cx='30' cy='30' r='2.5' fill='%23E9B83F' fill-opacity='0.04'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9B83F' stroke-width='0.8' stroke-opacity='0.07'%3E%3Ccircle cx='30' cy='15' r='12'/%3E%3Ccircle cx='30' cy='45' r='12'/%3E%3Ccircle cx='15' cy='30' r='12'/%3E%3Ccircle cx='45' cy='30' r='12'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23E9B83F' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 60px 60px;
 }
 
-@media (max-width: 767px) {
-  .bg-batik-kawung {
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9B83F' stroke-width='0.7' stroke-opacity='0.022'%3E%3Ccircle cx='30' cy='15' r='12'/%3E%3Ccircle cx='30' cy='45' r='12'/%3E%3Ccircle cx='15' cy='30' r='12'/%3E%3Ccircle cx='45' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
-  }
-}
-
-/* Visible keyboard focus ring using Jingga Rempah */
-:focus-visible {
-  outline: 2px solid var(--color-jingga);
-  outline-offset: 2px;
+/* Micro Batik Parang / Diamond weave for filter bar backdrop */
+.bg-batik-micro {
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L22 12L12 22L2 12Z' fill='none' stroke='%23E9B83F' stroke-width='0.7' stroke-opacity='0.14'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%23E9B83F' fill-opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 24px 24px;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -109,41 +56,17 @@ footer[id] {
   scrollbar-width: none;
 }
 
-@keyframes pascal-spin-cw {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
 }
-
-@keyframes pascal-spin-ccw {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(-360deg);
-  }
+::-webkit-scrollbar-track {
+  background: #110F0E;
 }
-
-.mandala-spin-cw {
-  animation: pascal-spin-cw 55s linear infinite;
+::-webkit-scrollbar-thumb {
+  background: rgba(240, 223, 192, 0.2);
+  border-radius: 9999px;
 }
-
-.mandala-spin-ccw {
-  animation: pascal-spin-ccw 38s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+::-webkit-scrollbar-thumb:hover {
+  background: #C9362B;
 }
