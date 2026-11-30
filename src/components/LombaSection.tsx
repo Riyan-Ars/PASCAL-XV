@@ -233,7 +233,7 @@ export default function LombaSection() {
         {/* Pill Tabs & Search */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8">
           {/* Pill-Tabs: 1-row sleek horizontal bar with micro-batik & sliding Merah Saga background */}
-          <div className="relative overflow-x-auto no-scrollbar flex items-center justify-between sm:justify-start gap-1 bg-[#1A1614] bg-batik-micro p-1.5 rounded-full border border-[#E9B83F]/20 shadow-lg">
+          <div className="relative overflow-x-auto no-scrollbar flex items-center gap-1 bg-[#1A1614] bg-batik-micro p-1.5 rounded-full border border-[#E9B83F]/20 shadow-lg">
             {FILTER_TABS.map((tab) => {
               const isActive = activeTab === tab;
               return (

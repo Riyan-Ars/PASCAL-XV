@@ -10,7 +10,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { JUKNIS_UTAMA_URL, DAFTAR_LOMBA } from "@/data/lomba";
-import { AcehMandalaCorner } from "@/components/NusantaraOrnaments";
+import { AcehMandalaCorner, NusantaraMandala } from "@/components/NusantaraOrnaments";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -79,6 +79,9 @@ export default function HeroSection() {
               style={{ perspective: 900 }}
               className="relative w-48 h-48 sm:w-72 sm:h-72 lg:w-96 lg:h-96 flex items-center justify-center"
             >
+              {/* Rotating Nusantara Mandala — behind logo */}
+              <NusantaraMandala />
+
               {/* Ambient Glow: Hijau Zamrud & Emas Kunyit */}
               <div
                 className="pointer-events-none absolute -inset-2 rounded-full blur-[55px] opacity-55"

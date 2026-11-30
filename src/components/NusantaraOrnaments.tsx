@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 
 /**
  * Subtle Borobudur & Rumoh Aceh silhouette backdrop for the Hero section.
@@ -113,6 +116,164 @@ export function NusantaraDivider() {
         <circle cx="50" cy="12" r="1.8" fill="currentColor" />
       </svg>
       <div className="h-px flex-1 bg-gradient-to-l from-transparent via-[#E9B83F]/25 to-[#E9B83F]/40" />
+    </div>
+  );
+}
+
+/**
+ * Rotating Nusantara Mandala / Bunga Aceh (Bungong Jeumpa) SVG
+ * Two counter-rotating layers with Framer Motion.
+ * Place this BEHIND the logo with absolute positioning.
+ */
+export function NusantaraMandala() {
+  const outerPetals = Array.from({ length: 12 }, (_, i) => i);
+  const innerPoints = Array.from({ length: 8 }, (_, i) => i);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 m-auto flex items-center justify-center -z-10"
+      style={{ width: "100%", height: "100%" }}
+    >
+      {/* Radial glow behind the mandala */}
+      <div
+        className="absolute inset-0 rounded-full blur-2xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(233,184,63,0.15) 0%, rgba(40,115,75,0.10) 50%, transparent 72%)",
+        }}
+      />
+
+      {/* Outer Layer: 12-petal Bungong Jeumpa — CW 45s */}
+      <motion.svg
+        viewBox="0 0 200 200"
+        className="absolute w-72 h-72 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px]"
+        fill="none"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+      >
+        {/* Dotted outer ring */}
+        <circle
+          cx="100"
+          cy="100"
+          r="94"
+          stroke="#E9B83F"
+          strokeOpacity="0.18"
+          strokeWidth="1"
+          strokeDasharray="3 6"
+        />
+        <circle
+          cx="100"
+          cy="100"
+          r="84"
+          stroke="#E9B83F"
+          strokeOpacity="0.12"
+          strokeWidth="0.6"
+        />
+        {/* 12 petals */}
+        {outerPetals.map((i) => {
+          const angle = (i * 360) / 12;
+          return (
+            <g key={i} transform={`rotate(${angle} 100 100)`}>
+              {/* Petal shape: slim teardrop */}
+              <path
+                d="M100 16 Q107 32 100 54 Q93 32 100 16 Z"
+                fill="#E9B83F"
+                fillOpacity="0.14"
+                stroke="#E9B83F"
+                strokeOpacity="0.28"
+                strokeWidth="0.8"
+              />
+              {/* Tip dot */}
+              <circle cx="100" cy="13" r="1.5" fill="#E9B83F" fillOpacity="0.3" />
+            </g>
+          );
+        })}
+        {/* Inner guide circle */}
+        <circle
+          cx="100"
+          cy="100"
+          r="58"
+          stroke="#28734B"
+          strokeOpacity="0.20"
+          strokeWidth="0.8"
+          strokeDasharray="4 4"
+        />
+      </motion.svg>
+
+      {/* Inner Layer: 8-point geometric star/mandala — CCW 30s */}
+      <motion.svg
+        viewBox="0 0 200 200"
+        className="absolute w-52 h-52 sm:w-60 sm:h-60 lg:w-[300px] lg:h-[300px]"
+        fill="none"
+        animate={{ rotate: -360 }}
+        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+      >
+        {/* 8-point star via rotated squares */}
+        <g opacity="0.28">
+          <rect
+            x="70"
+            y="70"
+            width="60"
+            height="60"
+            rx="4"
+            stroke="#28734B"
+            strokeOpacity="0.7"
+            strokeWidth="1"
+            transform="rotate(0 100 100)"
+          />
+          <rect
+            x="70"
+            y="70"
+            width="60"
+            height="60"
+            rx="4"
+            stroke="#28734B"
+            strokeOpacity="0.7"
+            strokeWidth="1"
+            transform="rotate(22.5 100 100)"
+          />
+          <rect
+            x="70"
+            y="70"
+            width="60"
+            height="60"
+            rx="4"
+            stroke="#E9B83F"
+            strokeOpacity="0.5"
+            strokeWidth="0.6"
+            transform="rotate(45 100 100)"
+          />
+        </g>
+        {/* Inner 8 petal mini-ornaments */}
+        {innerPoints.map((i) => {
+          const angle = (i * 360) / 8;
+          return (
+            <g key={i} transform={`rotate(${angle} 100 100)`}>
+              <path
+                d="M100 55 Q104 65 100 74 Q96 65 100 55 Z"
+                fill="#28734B"
+                fillOpacity="0.22"
+                stroke="#28734B"
+                strokeOpacity="0.35"
+                strokeWidth="0.6"
+              />
+              <circle cx="100" cy="52" r="1.2" fill="#28734B" fillOpacity="0.4" />
+            </g>
+          );
+        })}
+        {/* Center ring */}
+        <circle
+          cx="100"
+          cy="100"
+          r="22"
+          stroke="#E9B83F"
+          strokeOpacity="0.22"
+          strokeWidth="0.8"
+          strokeDasharray="2 3"
+        />
+        <circle cx="100" cy="100" r="4" fill="#E9B83F" fillOpacity="0.15" />
+      </motion.svg>
     </div>
   );
 }
