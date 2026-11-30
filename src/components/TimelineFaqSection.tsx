@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { TIMELINE_PASCAL, FAQ_PASCAL } from "@/data/event";
+import { NusantaraDivider } from "@/components/NusantaraOrnaments";
 
 export default function TimelineFaqSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -11,13 +12,16 @@ export default function TimelineFaqSection() {
   return (
     <>
       {/* Timeline Section */}
-      <section id="timeline" className="py-16 sm:py-24 border-t border-white/10">
+      <section id="timeline" className="py-14 sm:py-24">
+        <div className="mb-10">
+          <NusantaraDivider />
+        </div>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/[0.06] border border-[#E9B83F]/30 text-[#E9B83F] text-[11px] font-bold uppercase tracking-[0.2em] mb-3">
               Jadwal Pelaksanaan
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] bg-gradient-to-r from-[#F0DFC0] via-white to-[#E9B83F] bg-clip-text text-transparent mb-3">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-[1.15] pb-1.5 bg-gradient-to-r from-[#F0DFC0] via-white to-[#E9B83F] bg-clip-text text-transparent mb-2">
               Timeline PASCAL XV
             </h2>
             <p className="text-sm sm:text-base text-[#F0DFC0]/70">
@@ -67,13 +71,16 @@ export default function TimelineFaqSection() {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="py-16 sm:py-24 border-t border-white/10">
+      <section id="faq" className="py-14 sm:py-24">
+        <div className="mb-10">
+          <NusantaraDivider />
+        </div>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/[0.06] border border-[#E9B83F]/30 text-[#E9B83F] text-[11px] font-bold uppercase tracking-[0.2em] mb-3">
               Pusat Informasi
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] bg-gradient-to-r from-[#F0DFC0] via-white to-[#E9B83F] bg-clip-text text-transparent mb-3">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-[1.15] pb-1.5 bg-gradient-to-r from-[#F0DFC0] via-white to-[#E9B83F] bg-clip-text text-transparent mb-2">
               Pertanyaan Umum
             </h2>
             <p className="text-sm sm:text-base text-[#F0DFC0]/70">

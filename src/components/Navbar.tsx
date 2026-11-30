@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Download,
@@ -28,6 +28,9 @@ export default function Navbar() {
     useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [activeHash, setActiveHash] = useState("#beranda");
+  const [scrolled, setScrolled] = useState(false);
+  const isClickScrollingRef = useRef(false);
+  const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -40,18 +43,38 @@ export default function Navbar() {
       setDeferredPrompt(null);
     };
 
+    let ticking = false;
     const handleScroll = () => {
-      const sections = ["faq", "timeline", "cabang-lomba", "beranda"];
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 180) {
-            setActiveHash(`#${id}`);
-            break;
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 12);
+
+        if (!isClickScrollingRef.current) {
+          const nearBottom =
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 80;
+
+          if (nearBottom) {
+            setActiveHash("#faq");
+          } else if (window.scrollY < 80) {
+            setActiveHash("#beranda");
+          } else {
+            const sections = ["faq", "timeline", "cabang-lomba", "beranda"];
+            for (const id of sections) {
+              const el = document.getElementById(id);
+              if (el) {
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= 200) {
+                  setActiveHash(`#${id}`);
+                  break;
+                }
+              }
+            }
           }
         }
-      }
+        ticking = false;
+      });
     };
 
     if (
@@ -72,8 +95,29 @@ export default function Navbar() {
       );
       window.removeEventListener("appinstalled", handleAppInstalled);
       window.removeEventListener("scroll", handleScroll);
+      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
     };
   }, []);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    e.preventDefault();
+    setActiveHash(href);
+    isClickScrollingRef.current = true;
+
+    if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    clickTimeoutRef.current = setTimeout(() => {
+      isClickScrollingRef.current = false;
+    }, 750);
+
+    const targetId = href.replace("#", "");
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   const handleInstallClick = async () => {
     if (!deferredPrompt) return;
@@ -86,9 +130,13 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Header: Transparent & minimal on mobile, Floating Glass Pill on desktop */}
-      <div className="sticky top-0 md:top-3 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
-        <header className="pointer-events-auto max-w-6xl mx-auto md:rounded-full bg-[#110F0E]/75 md:bg-[#1A1614]/85 backdrop-blur-xl md:border md:border-white/10 md:shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-1 sm:px-5 h-14 sm:h-16 flex items-center justify-between">
+      {/* Top Header: Floating Glass Pill on both mobile & desktop */}
+      <div className="sticky top-3 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
+        <header
+          className={`pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#1A1614]/85 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-300 ${
+            scrolled ? "border-[#E9B83F]/20" : ""
+          }`}
+        >
           {/* Brand Logo + Title */}
           <a
             href="#beranda"
@@ -112,8 +160,8 @@ export default function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setActiveHash(link.href)}
-                  className={`relative px-4 py-1.5 rounded-full text-xs lg:text-sm font-semibold transition-colors ${
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className={`relative px-4 py-1.5 rounded-full text-xs lg:text-sm font-semibold transition-colors duration-200 ${
                     isActive
                       ? "text-white"
                       : "text-[#F0DFC0]/70 hover:text-[#F0DFC0]"
@@ -122,7 +170,12 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="navActivePill"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 28,
+                        mass: 0.8,
+                      }}
                       className="absolute inset-0 rounded-full bg-[#28734B] border border-white/15"
                     />
                   )}
@@ -163,7 +216,7 @@ export default function Navbar() {
       {/* Native-Style Floating Bottom Navigation Bar (Mobile Only) */}
       <nav
         aria-label="Navigasi Bawah"
-        className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#1A1614]/90 backdrop-blur-xl border border-white/10 shadow-2xl px-2 py-2 flex items-center justify-around"
+        className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#1A1614]/80 backdrop-blur-2xl border border-[#E9B83F]/15 shadow-[0_16px_40px_rgba(0,0,0,0.65)] px-2 py-2 flex items-center justify-around"
       >
         {NAV_LINKS.map((link) => {
           const Icon = link.icon;
@@ -172,13 +225,13 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              onClick={() => setActiveHash(link.href)}
-              className={`relative flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[10px] font-semibold transition-colors ${
+              onClick={(e) => handleNavClick(e, link.href)}
+              className={`relative flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[10px] font-semibold transition-colors duration-200 ${
                 isActive ? "text-[#F0DFC0]" : "text-[#F0DFC0]/50"
               }`}
             >
               <Icon
-                className={`w-5 h-5 transition-colors ${
+                className={`w-5 h-5 transition-colors duration-200 ${
                   isActive ? "text-[#E9B83F]" : "text-[#F0DFC0]/55"
                 }`}
               />
@@ -186,7 +239,12 @@ export default function Navbar() {
               {isActive && (
                 <motion.span
                   layoutId="mobileBottomDot"
-                  transition={{ type: "spring", stiffness: 400, damping: 28 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 300,
+                    damping: 28,
+                    mass: 0.8,
+                  }}
                   className="w-4 h-[3px] rounded-full bg-[#C9362B] mt-0.5"
                 />
               )}

@@ -25,6 +25,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { DAFTAR_LOMBA, type LombaItem } from "@/data/lomba";
+import { NusantaraDivider } from "@/components/NusantaraOrnaments";
 
 type FilterTab = "Semua" | "SMP/MTs" | "SMA/MA/SMK" | "Umum";
 const FILTER_TABS: FilterTab[] = ["Semua", "SMP/MTs", "SMA/MA/SMK", "Umum"];
@@ -203,8 +204,11 @@ export default function LombaSection() {
   return (
     <section
       id="cabang-lomba"
-      className="py-16 sm:py-24 border-t border-white/10"
+      className="relative py-14 sm:py-24"
     >
+      <div className="mb-10">
+        <NusantaraDivider />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -217,7 +221,7 @@ export default function LombaSection() {
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.06] border border-[#E9B83F]/30 text-[#E9B83F] text-[11px] font-bold uppercase tracking-[0.2em] mb-3">
             Kompetisi PASCAL XV
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] bg-gradient-to-r from-[#F0DFC0] via-white to-[#E9B83F] bg-clip-text text-transparent mb-3">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-[1.15] pb-1.5 bg-gradient-to-r from-[#F0DFC0] via-white to-[#E9B83F] bg-clip-text text-transparent mb-2">
             Cabang Lomba
           </h2>
           <p className="text-sm sm:text-base text-[#F0DFC0]/70">
@@ -228,8 +232,8 @@ export default function LombaSection() {
 
         {/* Pill Tabs & Search */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8">
-          {/* Pill-Tabs with sliding Merah Saga background */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-black/30 backdrop-blur-md p-1.5 rounded-full border border-white/10">
+          {/* Pill-Tabs: 1-row sleek horizontal bar with micro-batik & sliding Merah Saga background */}
+          <div className="relative overflow-x-auto no-scrollbar flex items-center justify-between sm:justify-start gap-1 bg-[#1A1614] bg-batik-micro p-1.5 rounded-full border border-[#E9B83F]/20 shadow-lg">
             {FILTER_TABS.map((tab) => {
               const isActive = activeTab === tab;
               return (
@@ -237,7 +241,7 @@ export default function LombaSection() {
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  className={`relative whitespace-nowrap px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-semibold transition-colors cursor-pointer shrink-0 ${
                     isActive
                       ? "text-[#F0DFC0]"
                       : "text-[#F0DFC0]/65 hover:text-[#F0DFC0]"

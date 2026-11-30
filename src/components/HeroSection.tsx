@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { JUKNIS_UTAMA_URL, DAFTAR_LOMBA } from "@/data/lomba";
+import { AcehMandalaCorner } from "@/components/NusantaraOrnaments";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -56,9 +57,13 @@ export default function HeroSection() {
   return (
     <section
       id="beranda"
-      className="relative pt-4 pb-12 sm:pt-14 sm:pb-20 overflow-hidden"
+      className="relative pt-4 pb-12 sm:pt-14 sm:pb-20 overflow-hidden bg-batik-kawung"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Aceh Mandala / Flower Corner Ornaments */}
+      <AcehMandalaCorner className="absolute -top-14 -left-14 w-44 h-44 sm:w-56 sm:h-56" />
+      <AcehMandalaCorner className="absolute -top-14 -right-14 w-44 h-44 sm:w-56 sm:h-56" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* Logo Showcase — Top on Mobile (order-1), Right on Desktop (lg:order-2) */}
           <motion.div
@@ -184,36 +189,39 @@ export default function HeroSection() {
             >
               <motion.div
                 variants={item}
-                className="rounded-2xl p-3 sm:p-4 bg-[#163D29] border border-[#28734B]/60 text-center lg:text-left shadow-md"
+                className="relative overflow-hidden rounded-2xl p-3 sm:p-4 bg-[#163D29] border border-[#E9B83F]/25 text-center lg:text-left shadow-[0_0_20px_rgba(40,115,75,0.22)]"
               >
-                <p className="font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
+                <div className="pointer-events-none absolute inset-0 bg-batik-micro opacity-40" />
+                <p className="relative font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
                   {DAFTAR_LOMBA.length}
                 </p>
-                <p className="text-[10px] sm:text-xs font-medium text-[#F0DFC0]/80 mt-1.5">
+                <p className="relative text-[10px] sm:text-xs font-medium text-[#F0DFC0]/85 mt-1.5">
                   Cabang Lomba
                 </p>
               </motion.div>
 
               <motion.div
                 variants={item}
-                className="rounded-2xl p-3 sm:p-4 bg-[#4A1F1A] border border-[#8D3F35]/60 text-center lg:text-left shadow-md"
+                className="relative overflow-hidden rounded-2xl p-3 sm:p-4 bg-[#4A1F1A] border border-[#E9B83F]/25 text-center lg:text-left shadow-[0_0_20px_rgba(141,63,53,0.22)]"
               >
-                <p className="font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
+                <div className="pointer-events-none absolute inset-0 bg-batik-micro opacity-40" />
+                <p className="relative font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
                   Aceh+
                 </p>
-                <p className="text-[10px] sm:text-xs font-medium text-[#F0DFC0]/80 mt-1.5">
+                <p className="relative text-[10px] sm:text-xs font-medium text-[#F0DFC0]/85 mt-1.5">
                   Aceh &amp; Nasional
                 </p>
               </motion.div>
 
               <motion.div
                 variants={item}
-                className="rounded-2xl p-3 sm:p-4 bg-[#163D29] border border-[#28734B]/60 text-center lg:text-left shadow-md"
+                className="relative overflow-hidden rounded-2xl p-3 sm:p-4 bg-[#163D29] border border-[#E9B83F]/25 text-center lg:text-left shadow-[0_0_20px_rgba(40,115,75,0.22)]"
               >
-                <p className="font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
+                <div className="pointer-events-none absolute inset-0 bg-batik-micro opacity-40" />
+                <p className="relative font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
                   Feb &apos;27
                 </p>
-                <p className="text-[10px] sm:text-xs font-medium text-[#F0DFC0]/80 mt-1.5">
+                <p className="relative text-[10px] sm:text-xs font-medium text-[#F0DFC0]/85 mt-1.5">
                   Pelaksanaan
                 </p>
               </motion.div>
