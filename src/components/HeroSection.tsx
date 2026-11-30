@@ -57,7 +57,7 @@ export default function HeroSection() {
   return (
     <section
       id="beranda"
-      className="relative min-h-[100svh] flex flex-col justify-center pt-20 pb-14 sm:pt-24 sm:pb-20 overflow-hidden"
+      className="hero-bg relative min-h-[100svh] flex flex-col justify-center pt-20 pb-14 sm:pt-24 sm:pb-20 overflow-hidden"
     >
       {/* Aceh Mandala / Flower Corner Ornaments */}
       <AcehMandalaCorner className="absolute -top-14 -left-14 w-44 h-44 sm:w-56 sm:h-56" />

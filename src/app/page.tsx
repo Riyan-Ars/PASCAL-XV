@@ -38,7 +38,7 @@ export default function HomePage() {
             variants={pageVariants}
             initial="hidden"
             animate="visible"
-            className="min-h-screen flex flex-col bg-neo-nusantara bg-batik-kawung"
+            className="min-h-screen flex flex-col bg-[#09090B]"
           >
             <Navbar />
             <main className="flex-1">
