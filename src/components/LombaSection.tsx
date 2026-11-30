@@ -161,7 +161,7 @@ function LombaCard({
             </div>
 
             <div className="flex items-center justify-between gap-2 pt-1">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#110F0E]/50 border border-[#E9B83F]/35 text-[#E9B83F]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#160E08]/50 border border-[#E9B83F]/35 text-[#E9B83F]">
                 <Ticket className="w-3 h-3" />
                 {lomba.kuota}
               </span>
@@ -233,7 +233,7 @@ export default function LombaSection() {
         {/* Pill Tabs & Search */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8">
           {/* Pill-Tabs: 1-row sleek horizontal bar with micro-batik & sliding Merah Saga background */}
-          <div className="relative overflow-x-auto no-scrollbar flex items-center gap-1 bg-[#1A1614] bg-batik-micro p-1.5 rounded-full border border-[#E9B83F]/20 shadow-lg">
+          <div className="relative overflow-x-auto no-scrollbar flex items-center gap-1 bg-[#211209] bg-batik-micro p-1.5 rounded-full border border-[#E9B83F]/20 shadow-lg">
             {FILTER_TABS.map((tab) => {
               const isActive = activeTab === tab;
               return (
@@ -262,13 +262,13 @@ export default function LombaSection() {
 
           {/* Search Input */}
           <div className="relative w-full lg:w-80">
-            <Search className="w-5 h-5 text-[#E9B83F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none drop-shadow-[0_0_4px_rgba(233,184,63,0.6)]" />
+            <Search className="w-4 h-4 text-[#E9B83F] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari lomba (Matematika, Ratoh...)"
-              className="w-full pl-11 pr-10 py-2.5 rounded-full bg-black/40 backdrop-blur-md border border-[#E9B83F]/25 text-sm text-[#F0DFC0] placeholder:text-[#F0DFC0]/50 focus:outline-none focus:border-[#C9362B] focus:bg-black/50 transition-all duration-200"
+              className="w-full pl-11 pr-10 py-2.5 rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-sm text-[#F0DFC0] placeholder:text-[#F0DFC0]/40 focus:outline-none focus:border-[#C9362B] transition-all"
             />
             <AnimatePresence>
               {searchQuery && (

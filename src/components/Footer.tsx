@@ -2,7 +2,7 @@ import { MapPin, Mail, AtSign } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#110F0E] text-[#F0DFC0] pt-14 pb-28 md:pb-10 mt-auto border-t border-white/10">
+    <footer className="bg-[#160E08] text-[#F0DFC0] pt-14 pb-28 md:pb-10 mt-auto border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
           {/* Brand */}

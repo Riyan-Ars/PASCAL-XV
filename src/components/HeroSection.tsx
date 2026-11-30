@@ -178,7 +178,7 @@ export default function HeroSection() {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-3.5 rounded-2xl bg-[#1A1614] hover:bg-[#241E1B] text-[#F0DFC0] border border-white/15 font-semibold text-xs sm:text-base transition-all"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-3.5 rounded-2xl bg-[#211209] hover:bg-[#241E1B] text-[#F0DFC0] border border-white/15 font-semibold text-xs sm:text-base transition-all"
               >
                 <Download className="w-4 h-4 text-[#E9B83F] shrink-0" />
                 <span>Unduh Juknis</span>
