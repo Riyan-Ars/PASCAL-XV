@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Download,
   ArrowUpRight,
@@ -29,8 +29,11 @@ export default function Navbar() {
   const [isInstalled, setIsInstalled] = useState(false);
   const [activeHash, setActiveHash] = useState("#beranda");
   const [scrolled, setScrolled] = useState(false);
+  // Dynamic Island state: compact → expanded
+  const [isExpanded, setIsExpanded] = useState(false);
   const isClickScrollingRef = useRef(false);
   const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const expandTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -43,21 +46,28 @@ export default function Navbar() {
       setDeferredPrompt(null);
     };
 
+    // Auto-expand after 1.8s
+    expandTimerRef.current = setTimeout(() => setIsExpanded(true), 1800);
+
     let ticking = false;
     const handleScroll = () => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 12);
+        const scrollY = window.scrollY;
+        setScrolled(scrollY > 12);
+
+        // Expand on first scroll > 20px
+        if (scrollY > 20) setIsExpanded(true);
 
         if (!isClickScrollingRef.current) {
           const nearBottom =
-            window.innerHeight + window.scrollY >=
+            window.innerHeight + scrollY >=
             document.documentElement.scrollHeight - 80;
 
           if (nearBottom) {
             setActiveHash("#faq");
-          } else if (window.scrollY < 80) {
+          } else if (scrollY < 80) {
             setActiveHash("#beranda");
           } else {
             const sections = ["faq", "timeline", "cabang-lomba", "beranda"];
@@ -96,6 +106,7 @@ export default function Navbar() {
       window.removeEventListener("appinstalled", handleAppInstalled);
       window.removeEventListener("scroll", handleScroll);
       if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+      if (expandTimerRef.current) clearTimeout(expandTimerRef.current);
     };
   }, []);
 
@@ -130,8 +141,76 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Header: Floating Glass Pill on both mobile & desktop */}
-      <div className="sticky top-3 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
+      {/* ── Top Header ─────────────────────────────────────────────────────── */}
+
+      {/* MOBILE: Dynamic Island morphing pill (< md) */}
+      <div className="md:hidden sticky top-3 z-40 flex justify-center px-4 pointer-events-none">
+        <motion.div
+          layout
+          transition={{ type: "spring", stiffness: 320, damping: 28 }}
+          onClick={() => !isExpanded && setIsExpanded(true)}
+          className={`pointer-events-auto flex items-center bg-[#141416]/90 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.55)] overflow-hidden ${
+            isExpanded
+              ? "w-[calc(100%-0rem)] max-w-md justify-between px-4 py-2.5 rounded-2xl"
+              : "w-fit px-4 py-2 rounded-full justify-center cursor-pointer"
+          }`}
+          style={{ willChange: "width, border-radius" }}
+        >
+          {/* Logo + Brand — always visible */}
+          <a
+            href="#beranda"
+            onClick={(e) => handleNavClick(e, "#beranda")}
+            className="flex items-center gap-2 shrink-0 focus:outline-none"
+          >
+            <img
+              src="/images/logo-pascal-xv-2.png"
+              alt="Logo PASCAL XV"
+              className="w-6 h-6 object-contain"
+            />
+            <span className="font-display text-sm font-extrabold tracking-tight text-[#F0DFC0]">
+              PASCAL <span className="text-[#E9B83F]">XV</span>
+            </span>
+          </a>
+
+          {/* Right side — fades in after expand */}
+          <AnimatePresence>
+            {isExpanded && (
+              <motion.div
+                key="island-right"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.22, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                className="shrink-0 ml-3"
+              >
+                {deferredPrompt && !isInstalled ? (
+                  /* Install App pill */
+                  <button
+                    type="button"
+                    onClick={handleInstallClick}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#28734B]/20 border border-[#28734B]/40 text-[#4ADE80] text-[11px] font-semibold cursor-pointer hover:bg-[#28734B]/30 transition-colors"
+                  >
+                    <Download className="w-3 h-3" />
+                    Install App
+                  </button>
+                ) : (
+                  /* Live badge */
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#28734B]/15 border border-[#28734B]/30 text-[#4ADE80] text-[11px] font-semibold">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ADE80] opacity-75" />
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#4ADE80]" />
+                    </span>
+                    Live
+                  </span>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+
+      {/* DESKTOP: Floating Glass Pill (≥ md) — unchanged */}
+      <div className="hidden md:block sticky top-3 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
         <header
           className={`pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#1A1614]/85 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-300 ${
             scrolled ? "border-[#E9B83F]/20" : ""
@@ -153,7 +232,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="flex items-center gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeHash === link.href;
               return (
@@ -187,7 +266,6 @@ export default function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2">
-            {/* Minimal transparent Install App button on mobile & desktop when prompt ready */}
             {deferredPrompt && !isInstalled && (
               <motion.button
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -201,10 +279,10 @@ export default function Navbar() {
               </motion.button>
             )}
 
-            {/* Desktop-only Daftar CTA */}
+            {/* Daftar CTA */}
             <a
               href="#cabang-lomba"
-              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#C9362B] to-[#EB7628] text-white text-xs sm:text-sm font-bold shadow-[0_0_20px_rgba(201,54,43,0.4)] transition-all hover:scale-[1.03]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#C9362B] to-[#EB7628] text-white text-xs sm:text-sm font-bold shadow-[0_0_20px_rgba(201,54,43,0.4)] transition-all hover:scale-[1.03]"
             >
               <span>Daftar</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -213,7 +291,7 @@ export default function Navbar() {
         </header>
       </div>
 
-      {/* Native-Style Floating Bottom Navigation Bar (Mobile Only) */}
+      {/* ── Bottom Nav (Mobile Only) ────────────────────────────────────────── */}
       <nav
         aria-label="Navigasi Bawah"
         className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#1A1614]/80 backdrop-blur-2xl border border-[#E9B83F]/15 shadow-[0_16px_40px_rgba(0,0,0,0.65)] px-2 py-2 flex items-center justify-around"
