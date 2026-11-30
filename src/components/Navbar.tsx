@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, LayoutGroup } from "framer-motion";
 import {
   Download,
   ArrowUpRight,
@@ -144,69 +144,65 @@ export default function Navbar() {
       {/* ── Top Header ─────────────────────────────────────────────────────── */}
 
       {/* MOBILE: Dynamic Island morphing pill (< md) */}
-      <div className="md:hidden sticky top-3 z-40 flex justify-center px-4 pointer-events-none">
-        <motion.div
-          layout
-          transition={{ type: "spring", stiffness: 320, damping: 28 }}
-          onClick={() => !isExpanded && setIsExpanded(true)}
-          className={`pointer-events-auto flex items-center bg-[#141416]/90 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.55)] overflow-hidden ${
-            isExpanded
-              ? "w-[calc(100%-0rem)] max-w-md justify-between px-4 py-2.5 rounded-2xl"
-              : "w-fit px-4 py-2 rounded-full justify-center cursor-pointer"
-          }`}
-          style={{ willChange: "width, border-radius" }}
-        >
-          {/* Logo + Brand — always visible */}
-          <a
-            href="#beranda"
-            onClick={(e) => handleNavClick(e, "#beranda")}
-            className="flex items-center gap-2 shrink-0 focus:outline-none"
-          >
-            <img
-              src="/images/logo-pascal-xv-2.png"
-              alt="Logo PASCAL XV"
-              className="w-6 h-6 object-contain"
-            />
-            <span className="font-display text-sm font-extrabold tracking-tight text-[#F0DFC0]">
-              PASCAL <span className="text-[#E9B83F]">XV</span>
-            </span>
-          </a>
+      {/*
+        Outer wrapper: sticky + full-width gradient background that covers the
+        "empty" gap around the pill. Gradient fades from page bg (#09090B) at
+        the top to transparent at the bottom so it blends naturally.
+      */}
+      <div className="md:hidden sticky top-0 z-40 pointer-events-none">
+        {/* Gradient safe-zone — covers the gap left/right of the compact pill */}
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#09090B] via-[#09090B]/80 to-transparent" />
 
-          {/* Right side — fades in after expand */}
-          <AnimatePresence>
-            {isExpanded && (
-              <motion.div
-                key="island-right"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.22, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="shrink-0 ml-3"
+        {/* Island container — centred, sits on top of the gradient */}
+        <div className="relative flex justify-center pt-3 px-4">
+          <LayoutGroup id="dynamic-island">
+            <motion.div
+              layout
+              transition={{ type: "spring", stiffness: 340, damping: 30, mass: 0.9 }}
+              onClick={() => !isExpanded && setIsExpanded(true)}
+              className={`pointer-events-auto flex items-center bg-[#141416] border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)] overflow-hidden ${
+                isExpanded
+                  ? "w-full max-w-sm justify-between px-4 py-2.5 rounded-[18px]"
+                  : "w-fit px-4 py-2 rounded-full justify-center cursor-pointer"
+              }`}
+            >
+              {/* Logo + Brand — always visible, layout-animated */}
+              <motion.a
+                layout="position"
+                href="#beranda"
+                onClick={(e) => handleNavClick(e, "#beranda")}
+                className="flex items-center gap-2 shrink-0 focus:outline-none"
               >
-                {deferredPrompt && !isInstalled ? (
-                  /* Install App pill */
-                  <button
-                    type="button"
-                    onClick={handleInstallClick}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#28734B]/20 border border-[#28734B]/40 text-[#4ADE80] text-[11px] font-semibold cursor-pointer hover:bg-[#28734B]/30 transition-colors"
-                  >
-                    <Download className="w-3 h-3" />
-                    Install App
-                  </button>
-                ) : (
-                  /* Live badge */
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#28734B]/15 border border-[#28734B]/30 text-[#4ADE80] text-[11px] font-semibold">
-                    <span className="relative flex h-1.5 w-1.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ADE80] opacity-75" />
-                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#4ADE80]" />
-                    </span>
-                    Live
-                  </span>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
+                <img
+                  src="/images/logo-pascal-xv-2.png"
+                  alt="Logo PASCAL XV"
+                  className="w-6 h-6 object-contain"
+                />
+                <span className="font-display text-sm font-extrabold tracking-tight text-[#F0DFC0]">
+                  PASCAL <span className="text-[#E9B83F]">XV</span>
+                </span>
+              </motion.a>
+
+              {/* Right side: Install App button — only when PWA prompt available */}
+              {deferredPrompt && !isInstalled && (
+                <motion.button
+                  layout="position"
+                  key="install-btn"
+                  initial={{ opacity: 0, scale: 0.75 }}
+                  animate={isExpanded ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.75 }}
+                  transition={{ duration: 0.2, delay: isExpanded ? 0.14 : 0, ease: [0.22, 1, 0.36, 1] }}
+                  type="button"
+                  onClick={handleInstallClick}
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#28734B]/20 border border-[#28734B]/40 text-[#4ADE80] text-[11px] font-semibold cursor-pointer hover:bg-[#28734B]/30 transition-colors"
+                  style={{ pointerEvents: isExpanded ? "auto" : "none" }}
+                >
+                  <Download className="w-3 h-3" />
+                  Install App
+                </motion.button>
+              )}
+            </motion.div>
+          </LayoutGroup>
+        </div>
       </div>
 
       {/* DESKTOP: Floating Glass Pill (≥ md) — unchanged */}
