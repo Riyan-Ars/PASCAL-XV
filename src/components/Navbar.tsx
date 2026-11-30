@@ -115,7 +115,9 @@ export default function Navbar() {
     const targetId = href.replace("#", "");
     const el = document.getElementById(targetId);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      const offset = 72; // sticky navbar height + gap
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }
   };
 
@@ -133,8 +135,10 @@ export default function Navbar() {
       {/* Top Header: Floating Glass Pill on both mobile & desktop */}
       <div className="sticky top-3 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
         <header
-          className={`pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#1A1614]/85 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-300 ${
-            scrolled ? "border-[#E9B83F]/20" : ""
+          className={`pointer-events-auto max-w-6xl mx-auto rounded-full backdrop-blur-xl border shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-500 ease-out ${
+            scrolled
+              ? "bg-[#1A2E1E]/90 border-[#E9B83F]/20"
+              : "bg-[#163D29]/70 border-white/10"
           }`}
         >
           {/* Brand Logo + Title */}
@@ -216,7 +220,7 @@ export default function Navbar() {
       {/* Native-Style Floating Bottom Navigation Bar (Mobile Only) */}
       <nav
         aria-label="Navigasi Bawah"
-        className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#1A1614]/80 backdrop-blur-2xl border border-[#E9B83F]/15 shadow-[0_16px_40px_rgba(0,0,0,0.65)] px-2 py-2 flex items-center justify-around"
+        className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#163D29]/90 backdrop-blur-2xl border border-[#E9B83F]/15 shadow-[0_16px_40px_rgba(0,0,0,0.65)] px-2 py-2 flex items-center justify-around"
       >
         {NAV_LINKS.map((link) => {
           const Icon = link.icon;

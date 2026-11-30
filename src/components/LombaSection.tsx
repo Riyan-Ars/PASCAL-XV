@@ -262,13 +262,13 @@ export default function LombaSection() {
 
           {/* Search Input */}
           <div className="relative w-full lg:w-80">
-            <Search className="w-4 h-4 text-[#E9B83F] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-5 h-5 text-[#E9B83F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none drop-shadow-[0_0_4px_rgba(233,184,63,0.6)]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari lomba (Matematika, Ratoh...)"
-              className="w-full pl-11 pr-10 py-2.5 rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-sm text-[#F0DFC0] placeholder:text-[#F0DFC0]/40 focus:outline-none focus:border-[#C9362B] transition-all"
+              className="w-full pl-11 pr-10 py-2.5 rounded-full bg-black/40 backdrop-blur-md border border-[#E9B83F]/25 text-sm text-[#F0DFC0] placeholder:text-[#F0DFC0]/50 focus:outline-none focus:border-[#C9362B] focus:bg-black/50 transition-all duration-200"
             />
             <AnimatePresence>
               {searchQuery && (

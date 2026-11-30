@@ -19,21 +19,38 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
 
 body {
-  background-color: #110F0E;
+  background-color: #287348;
   color: #F0DFC0;
   font-family: var(--font-sans);
   overflow-x: hidden;
+  /* GPU compositing hint for smoother paint */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Clean Charcoal #110F0E with separated Emerald top glow & Sogan bottom glow */
+/* Global smooth interaction transitions */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a, button {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* #287348 Hijau Zamrud base with lighter emerald top glow & deep sogan bottom */
 .bg-neo-nusantara {
-  background-color: #110F0E;
+  background-color: #287348;
   background-image:
-    radial-gradient(circle at 50% 8%, rgba(40, 115, 75, 0.30) 0%, transparent 45%),
-    radial-gradient(circle at 50% 88%, rgba(141, 63, 53, 0.30) 0%, transparent 50%);
+    radial-gradient(circle at 50% 0%, rgba(60, 150, 100, 0.55) 0%, transparent 40%),
+    radial-gradient(circle at 20% 50%, rgba(40, 115, 75, 0.25) 0%, transparent 35%),
+    radial-gradient(circle at 80% 50%, rgba(40, 115, 75, 0.20) 0%, transparent 35%),
+    radial-gradient(circle at 50% 100%, rgba(100, 30, 25, 0.35) 0%, transparent 45%);
 }
 
 /* Subtle Nusantara Batik Kawung SVG pattern in dim gold */
@@ -61,12 +78,27 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #110F0E;
+  background: #1a3d28;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(240, 223, 192, 0.2);
+  background: rgba(233, 184, 63, 0.3);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #C9362B;
+}
+
+/* Smooth motion for elements that use framer-motion transform */
+[data-framer-component-type] {
+  will-change: transform, opacity;
+}
+
+/* Section scroll-snap on mobile for native-app feel */
+@media (max-width: 767px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+  section {
+    scroll-snap-align: start;
+  }
 }

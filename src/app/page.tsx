@@ -12,11 +12,10 @@ import Footer from "@/components/Footer";
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const pageVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: EASE_OUT },
+    transition: { duration: 0.4, ease: EASE_OUT },
   },
 };
 
