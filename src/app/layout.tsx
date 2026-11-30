@@ -57,7 +57,7 @@ export default function RootLayout({
       lang="id"
       className={`${plusJakarta.variable} ${outfit.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#110F0E] text-[#F0DFC0] selection:bg-[#C9362B] selection:text-[#F0DFC0]">
+      <body className="min-h-full flex flex-col bg-[#28734B] text-[#F0DFC0] selection:bg-[#C9362B] selection:text-[#F0DFC0]">
         {children}
       </body>
     </html>
