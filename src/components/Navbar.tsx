@@ -196,7 +196,7 @@ export default function Navbar() {
           {/* Desktop Horizontal Menu */}
           <nav
             aria-label="Navigasi Utama"
-            className="hidden md:flex items-center gap-1"
+            className="hidden lg:flex items-center gap-1"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeHash === link.href;
@@ -205,7 +205,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`px-3.5 py-2 rounded-full text-sm font-semibold transition-colors min-h-[44px] inline-flex items-center ${
+                  className={`whitespace-nowrap px-3.5 py-2 rounded-full text-sm font-semibold transition-colors min-h-[44px] inline-flex items-center ${
                     isActive
                       ? "bg-[var(--color-zamrud)] text-[var(--color-krem)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--color-krem)] hover:bg-white/[0.06]"
@@ -247,7 +247,7 @@ export default function Navbar() {
               aria-label="Buka menu navigasi"
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-sheet"
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[var(--border-zamrud)] bg-[var(--surface-card)] text-[var(--color-krem)] hover:border-[var(--color-emas)] transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[var(--border-zamrud)] bg-[var(--surface-card)] text-[var(--color-krem)] hover:border-[var(--color-emas)] transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -255,10 +255,10 @@ export default function Navbar() {
         </header>
       </div>
 
-      {/* Mobile Full-Screen Navigation Sheet */}
+      {/* Mobile & Tablet Full-Screen Navigation Sheet */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-50 md:hidden"
+          className="fixed inset-0 z-50 lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Menu Navigasi"
