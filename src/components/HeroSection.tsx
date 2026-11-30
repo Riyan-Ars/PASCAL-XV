@@ -78,7 +78,7 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4 max-w-xl">
               <a
                 href="#cabang-lomba"
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full bg-[var(--color-saga)] hover:bg-[var(--color-saga-hover)] text-[var(--color-krem)] font-bold text-base transition-colors"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-full bg-[var(--color-saga)] hover:bg-[var(--color-saga-hover)] text-[var(--text-on-saga)] font-bold text-base transition-colors"
               >
                 <span>Daftar Sekarang</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

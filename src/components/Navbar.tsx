@@ -207,7 +207,7 @@ export default function Navbar() {
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`whitespace-nowrap px-3.5 py-2 rounded-full text-sm font-semibold transition-colors min-h-[44px] inline-flex items-center ${
                     isActive
-                      ? "bg-[var(--color-zamrud)] text-[var(--color-krem)]"
+                      ? "bg-[var(--surface-pill-zamrud)] text-[var(--color-krem)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--color-krem)] hover:bg-white/[0.06]"
                   }`}
                 >
@@ -234,7 +234,7 @@ export default function Navbar() {
             <a
               href="#cabang-lomba"
               onClick={(e) => handleNavClick(e, "#cabang-lomba")}
-              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] rounded-full bg-[var(--color-saga)] hover:bg-[var(--color-saga-hover)] text-[var(--color-krem)] text-sm font-bold transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] rounded-full bg-[var(--color-saga)] hover:bg-[var(--color-saga-hover)] text-[var(--text-on-saga)] text-sm font-bold transition-colors whitespace-nowrap"
             >
               <span>Daftar</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />

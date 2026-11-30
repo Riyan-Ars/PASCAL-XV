@@ -206,7 +206,7 @@ export default function LombaSection() {
                     onClick={() => setActiveBidang(bidang)}
                     className={`snap-start whitespace-nowrap min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer shrink-0 ${
                       isActive
-                        ? "bg-[var(--color-zamrud)] border-[var(--color-emas)] text-[var(--color-krem)]"
+                        ? "bg-[var(--surface-pill-zamrud)] border-[var(--color-emas)] text-[var(--color-krem)]"
                         : "bg-[var(--surface-card)] border-[var(--border-zamrud)] text-[var(--text-secondary)] hover:text-[var(--color-krem)]"
                     }`}
                   >
@@ -233,7 +233,7 @@ export default function LombaSection() {
                     onClick={() => setActiveJenjang(jenjang)}
                     className={`snap-start whitespace-nowrap min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors cursor-pointer shrink-0 ${
                       isActive
-                        ? "bg-[var(--color-saga)] border-[var(--color-saga)] text-[var(--color-krem)]"
+                        ? "bg-[var(--color-saga)] border-[var(--color-saga)] text-[var(--text-on-saga)]"
                         : "bg-transparent border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-emas)]"
                     }`}
                   >

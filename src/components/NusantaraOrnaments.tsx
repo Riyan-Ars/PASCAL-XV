@@ -1,7 +1,4 @@
-"use client";
-
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 
 /**
  * Aceh Mandala / Sulur Flora corner ornament in subtle gold.
@@ -71,10 +68,9 @@ export function NusantaraDivider() {
 
 /**
  * Rotating Nusantara Mandala / Bunga Aceh (Bungong Jeumpa) SVG
- * Respects prefers-reduced-motion.
+ * Pure CSS GPU-composited animation (zero JS runtime overhead) + respects prefers-reduced-motion.
  */
 export function NusantaraMandala() {
-  const prefersReducedMotion = useReducedMotion();
   const outerPetals = Array.from({ length: 12 }, (_, i) => i);
   const innerPoints = Array.from({ length: 8 }, (_, i) => i);
 
@@ -84,12 +80,10 @@ export function NusantaraMandala() {
       className="pointer-events-none absolute inset-0 m-auto flex items-center justify-center -z-10"
     >
       {/* Outer Layer: 12-petal Bungong Jeumpa */}
-      <motion.svg
+      <svg
         viewBox="0 0 200 200"
-        className="absolute w-full h-full"
+        className="absolute w-full h-full mandala-spin-cw"
         fill="none"
-        animate={prefersReducedMotion ? undefined : { rotate: 360 }}
-        transition={{ duration: 55, repeat: Infinity, ease: "linear" }}
       >
         <circle
           cx="100"
@@ -133,15 +127,13 @@ export function NusantaraMandala() {
           strokeWidth="0.8"
           strokeDasharray="4 4"
         />
-      </motion.svg>
+      </svg>
 
       {/* Inner Layer: 8-point geometric star/mandala */}
-      <motion.svg
+      <svg
         viewBox="0 0 200 200"
-        className="absolute w-[74%] h-[74%]"
+        className="absolute w-[74%] h-[74%] mandala-spin-ccw"
         fill="none"
-        animate={prefersReducedMotion ? undefined : { rotate: -360 }}
-        transition={{ duration: 38, repeat: Infinity, ease: "linear" }}
       >
         <g opacity="0.24">
           <rect
@@ -193,7 +185,7 @@ export function NusantaraMandala() {
             </g>
           );
         })}
-      </motion.svg>
+      </svg>
     </div>
   );
 }

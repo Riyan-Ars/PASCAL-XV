@@ -31,6 +31,7 @@
   --surface-nav: rgba(14, 34, 23, 0.94);
   --surface-card: #122B1D;
   --surface-card-alt: #163625;
+  --surface-pill-zamrud: #1E5C3B;
   --surface-sogan: #3D1915;
   --surface-footer: #230E0B;
 
@@ -40,6 +41,7 @@
   --border-subtle: rgba(240, 223, 192, 0.16);
   --border-emas: rgba(233, 184, 63, 0.45);
   --text-primary: #F0DFC0;
+  --text-on-saga: #FFF8ED;
   --text-secondary: #DEC9A4;
   --text-muted: #CBB38B;
 
@@ -105,6 +107,32 @@ footer[id] {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes pascal-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pascal-spin-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.mandala-spin-cw {
+  animation: pascal-spin-cw 55s linear infinite;
+}
+
+.mandala-spin-ccw {
+  animation: pascal-spin-ccw 38s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
