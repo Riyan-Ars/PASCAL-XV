@@ -1,16 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import {
-  Download,
-  ArrowUpRight,
-  Home,
-  Trophy,
-  Calendar,
-  HelpCircle,
-  Flame,
-} from "lucide-react";
+import { Menu, X, ArrowUpRight, Download } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -18,10 +9,12 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const NAV_LINKS = [
-  { label: "Beranda", href: "#beranda", icon: Home },
-  { label: "Cabang Lomba", href: "#cabang-lomba", icon: Trophy },
-  { label: "Timeline", href: "#timeline", icon: Calendar },
-  { label: "FAQ", href: "#faq", icon: HelpCircle },
+  { label: "Beranda", href: "#beranda" },
+  { label: "Tentang", href: "#tentang" },
+  { label: "Cabang Lomba", href: "#cabang-lomba" },
+  { label: "Timeline", href: "#timeline" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Kontak", href: "#kontak" },
 ];
 
 export default function Navbar() {
@@ -29,53 +22,23 @@ export default function Navbar() {
     useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [activeHash, setActiveHash] = useState("#beranda");
-  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const isClickScrollingRef = useRef(false);
   const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // PWA install prompt & active section scroll spy
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
     };
-
     const handleAppInstalled = () => {
       setIsInstalled(true);
       setDeferredPrompt(null);
-    };
-
-    let ticking = false;
-    const handleScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 12);
-
-        if (!isClickScrollingRef.current) {
-          const nearBottom =
-            window.innerHeight + window.scrollY >=
-            document.documentElement.scrollHeight - 80;
-
-          if (nearBottom) {
-            setActiveHash("#faq");
-          } else if (window.scrollY < 80) {
-            setActiveHash("#beranda");
-          } else {
-            const sections = ["faq", "timeline", "cabang-lomba", "beranda"];
-            for (const id of sections) {
-              const el = document.getElementById(id);
-              if (el) {
-                const rect = el.getBoundingClientRect();
-                if (rect.top <= 200) {
-                  setActiveHash(`#${id}`);
-                  break;
-                }
-              }
-            }
-          }
-        }
-        ticking = false;
-      });
     };
 
     const mediaQuery = window.matchMedia("(display-mode: standalone)");
@@ -84,6 +47,41 @@ export default function Navbar() {
     };
     const initRaf = requestAnimationFrame(syncStandalone);
     mediaQuery.addEventListener("change", syncStandalone);
+
+    let ticking = false;
+    const handleScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        if (!isClickScrollingRef.current) {
+          const nearBottom =
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 80;
+          if (nearBottom) {
+            setActiveHash("#kontak");
+          } else if (window.scrollY < 80) {
+            setActiveHash("#beranda");
+          } else {
+            const sections = [
+              "kontak",
+              "faq",
+              "timeline",
+              "cabang-lomba",
+              "tentang",
+              "beranda",
+            ];
+            for (const id of sections) {
+              const el = document.getElementById(id);
+              if (el && el.getBoundingClientRect().top <= 180) {
+                setActiveHash(`#${id}`);
+                break;
+              }
+            }
+          }
+        }
+        ticking = false;
+      });
+    };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     window.addEventListener("appinstalled", handleAppInstalled);
@@ -102,18 +100,57 @@ export default function Navbar() {
     };
   }, []);
 
+  // Lock body scroll & trap focus inside mobile menu sheet
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (e.key === "Tab" && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
     e.preventDefault();
     setActiveHash(href);
+    setMenuOpen(false);
     isClickScrollingRef.current = true;
 
     if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
     clickTimeoutRef.current = setTimeout(() => {
       isClickScrollingRef.current = false;
-    }, 750);
+    }, 700);
 
     const targetId = href.replace("#", "");
     const el = document.getElementById(targetId);
@@ -133,30 +170,34 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Header: Floating Glass Pill on both mobile & desktop */}
-      <div className="sticky top-3 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
-        <header
-          className={`pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#162318]/90 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-300 ${
-            scrolled ? "border-[#E9B83F]/20" : ""
-          }`}
-        >
+      <div
+        className="sticky top-0 z-40 px-4 sm:px-6 lg:px-8 pt-3"
+        style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
+      >
+        <header className="max-w-[1200px] mx-auto rounded-full bg-[var(--surface-nav)] backdrop-blur-md border border-[var(--border-zamrud)] px-3.5 sm:px-5 h-16 flex items-center justify-between gap-3">
           {/* Brand Logo + Title */}
           <a
             href="#beranda"
-            className="flex items-center gap-2.5 group focus:outline-none"
+            onClick={(e) => handleNavClick(e, "#beranda")}
+            className="flex items-center gap-2.5 min-h-[44px] py-1 focus-visible:rounded-full"
           >
             <img
               src="/images/logo-pascal-xv-2.png"
               alt="Logo PASCAL XV"
-              className="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform"
+              width={36}
+              height={36}
+              className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
             />
-            <span className="font-display text-base sm:text-lg font-extrabold tracking-tight text-[#F0DFC0]">
-              PASCAL <span className="text-[#E9B83F]">XV</span>
+            <span className="font-display text-base sm:text-lg font-extrabold tracking-tight text-[var(--color-krem)] whitespace-nowrap">
+              PASCAL <span className="text-[var(--color-emas)]">XV</span>
             </span>
           </a>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1">
+          {/* Desktop Horizontal Menu */}
+          <nav
+            aria-label="Navigasi Utama"
+            className="hidden md:flex items-center gap-1"
+          >
             {NAV_LINKS.map((link) => {
               const isActive = activeHash === link.href;
               return (
@@ -164,111 +205,159 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`relative px-4 py-1.5 rounded-full text-xs lg:text-sm font-semibold transition-colors duration-200 ${
+                  className={`px-3.5 py-2 rounded-full text-sm font-semibold transition-colors min-h-[44px] inline-flex items-center ${
                     isActive
-                      ? "text-white"
-                      : "text-[#F0DFC0]/70 hover:text-[#F0DFC0]"
+                      ? "bg-[var(--color-zamrud)] text-[var(--color-krem)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--color-krem)] hover:bg-white/[0.06]"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="navActivePill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 300,
-                        damping: 28,
-                        mass: 0.8,
-                      }}
-                      className="absolute inset-0 rounded-full bg-[#28734B] border border-white/15"
-                    />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
+                  {link.label}
                 </a>
               );
             })}
           </nav>
 
-          {/* Right Actions */}
+          {/* Right Actions: Install (optional) + Solid Merah Saga Daftar + Mobile Menu Button */}
           <div className="flex items-center gap-2">
-            {/* Minimal transparent Install App button on mobile & desktop when prompt ready */}
             {deferredPrompt && !isInstalled && (
-              <motion.button
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+              <button
+                type="button"
                 onClick={handleInstallClick}
-                aria-label="Install App"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-transparent hover:bg-white/10 text-[#F0DFC0] text-xs font-semibold transition-colors cursor-pointer"
+                aria-label="Pasang aplikasi PASCAL XV"
+                className="hidden sm:inline-flex items-center justify-center gap-1.5 px-3 min-h-[44px] rounded-full border border-[var(--border-subtle)] text-[var(--color-krem)] text-xs font-semibold hover:border-[var(--color-emas)] transition-colors cursor-pointer"
               >
-                <Download className="w-4 h-4 text-[#E9B83F]" />
-                <span className="hidden sm:inline">Install App</span>
-              </motion.button>
+                <Download className="w-4 h-4 text-[var(--color-emas)]" />
+                <span className="hidden lg:inline">Pasang</span>
+              </button>
             )}
 
-            {/* Mobile status pill (inspired by reference top-right pill) */}
-            <a
-              href="#timeline"
-              onClick={(e) => handleNavClick(e, "#timeline")}
-              className="md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-[#E9B83F]/25 text-[11px] font-semibold text-[#F0DFC0]"
-            >
-              <Flame className="w-3.5 h-3.5 text-[#EB7628]" />
-              <span>Fase</span>
-              <span className="text-[#E9B83F] font-bold">01</span>
-            </a>
-
-            {/* Desktop-only Daftar CTA */}
             <a
               href="#cabang-lomba"
               onClick={(e) => handleNavClick(e, "#cabang-lomba")}
-              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#C9362B] to-[#EB7628] text-white text-xs sm:text-sm font-bold shadow-[0_0_20px_rgba(201,54,43,0.4)] transition-all hover:scale-[1.03]"
+              className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] rounded-full bg-[var(--color-saga)] hover:bg-[var(--color-saga-hover)] text-[var(--color-krem)] text-sm font-bold transition-colors whitespace-nowrap"
             >
               <span>Daftar</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Buka menu navigasi"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-sheet"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-[var(--border-zamrud)] bg-[var(--surface-card)] text-[var(--color-krem)] hover:border-[var(--color-emas)] transition-colors cursor-pointer"
+            >
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            </button>
           </div>
         </header>
       </div>
 
-      {/* Native-Style Floating Bottom Dock Navigation (Mobile Only) */}
-      <nav
-        aria-label="Navigasi Bawah"
-        className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-[26px] bg-[#162318]/90 backdrop-blur-2xl border border-[#E9B83F]/20 shadow-[0_18px_46px_rgba(0,0,0,0.75)] px-2 py-2 flex items-center justify-around"
-      >
-        {NAV_LINKS.map((link) => {
-          const Icon = link.icon;
-          const isActive = activeHash === link.href;
-          return (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className={`relative flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-[11px] font-bold transition-colors duration-200 ${
-                isActive ? "text-white" : "text-[#F0DFC0]/55"
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="mobileDockActive"
-                  transition={{
-                    type: "spring",
-                    stiffness: 320,
-                    damping: 26,
-                    mass: 0.75,
-                  }}
-                  className="absolute inset-0 rounded-full bg-gradient-to-b from-[#28734B] to-[#163D29] border border-[#E9B83F]/40 shadow-[0_0_22px_rgba(40,115,75,0.6)]"
+      {/* Mobile Full-Screen Navigation Sheet */}
+      {menuOpen && (
+        <div
+          className="fixed inset-0 z-50 md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu Navigasi"
+          id="mobile-nav-sheet"
+        >
+          {/* Backdrop */}
+          <div
+            className="fixed inset-0 bg-black/70"
+            onClick={() => {
+              setMenuOpen(false);
+              menuButtonRef.current?.focus();
+            }}
+            aria-hidden="true"
+          />
+
+          {/* Full-screen Drawer */}
+          <div
+            ref={drawerRef}
+            className="relative z-10 flex flex-col justify-between w-full h-dvh bg-[var(--bg-page)] px-6 py-5 overflow-y-auto"
+            style={{
+              paddingTop: "max(1.25rem, env(safe-area-inset-top))",
+              paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))",
+            }}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="/images/logo-pascal-xv-2.png"
+                  alt="Logo PASCAL XV"
+                  width={36}
+                  height={36}
+                  className="w-9 h-9 object-contain"
                 />
+                <span className="font-display text-lg font-extrabold text-[var(--color-krem)]">
+                  PASCAL <span className="text-[var(--color-emas)]">XV</span>
+                </span>
+              </div>
+
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  menuButtonRef.current?.focus();
+                }}
+                aria-label="Tutup menu navigasi"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-[var(--border-zamrud)] bg-[var(--surface-card)] text-[var(--color-krem)] hover:border-[var(--color-jingga)] cursor-pointer"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav aria-label="Menu Mobile" className="my-auto py-8">
+              <ul className="space-y-2">
+                {NAV_LINKS.map((link) => {
+                  const isActive = activeHash === link.href;
+                  return (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        onClick={(e) => handleNavClick(e, link.href)}
+                        className={`flex items-center justify-between w-full px-5 py-4 rounded-2xl text-xl font-display font-bold transition-colors min-h-[56px] ${
+                          isActive
+                            ? "bg-[var(--surface-card)] border border-[var(--border-emas)] text-[var(--color-emas)]"
+                            : "text-[var(--color-krem)] hover:bg-[var(--surface-card)]"
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <ArrowUpRight className="w-5 h-5 opacity-70" aria-hidden="true" />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="space-y-3 pt-4 border-t border-[var(--border-subtle)]">
+              <a
+                href="#cabang-lomba"
+                onClick={(e) => handleNavClick(e, "#cabang-lomba")}
+                className="flex items-center justify-center gap-2 w-full min-h-[48px] px-6 py-3.5 rounded-full bg-[var(--color-saga)] hover:bg-[var(--color-saga-hover)] text-[var(--color-krem)] font-bold text-base transition-colors"
+              >
+                <span>Daftar Lomba Sekarang</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+              {deferredPrompt && !isInstalled && (
+                <button
+                  type="button"
+                  onClick={handleInstallClick}
+                  className="flex items-center justify-center gap-2 w-full min-h-[48px] px-6 py-3 rounded-full border border-[var(--border-emas)] text-[var(--color-krem)] font-semibold text-sm cursor-pointer"
+                >
+                  <Download className="w-4 h-4 text-[var(--color-emas)]" />
+                  <span>Pasang Aplikasi PASCAL XV</span>
+                </button>
               )}
-              <Icon
-                className={`relative z-10 w-4 h-4 transition-colors duration-200 ${
-                  isActive ? "text-[#E9B83F]" : "text-[#F0DFC0]/60"
-                }`}
-              />
-              <span className="relative z-10">
-                {link.label === "Cabang Lomba" ? "Lomba" : link.label}
-              </span>
-            </a>
-          );
-        })}
-      </nav>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
