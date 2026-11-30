@@ -30,42 +30,89 @@ export default function TimelineFaqSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-            {TIMELINE_PASCAL.map((item, index) => (
-              <motion.div
-                key={item.fase}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className={`rounded-2xl p-6 border transition-all shadow-lg ${
-                  index % 2 === 0
-                    ? "bg-[#163D29] border-[#28734B]/60"
-                    : "bg-[#4A1F1A] border-[#8D3F35]/60"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span
-                    className={`px-3 py-1 rounded-full text-[11px] font-bold ${
-                      item.status === "active"
-                        ? "bg-[#C9362B] text-white"
-                        : "bg-white/10 text-[#F0DFC0]"
-                    }`}
+          <div className="relative max-w-3xl mx-auto pl-9 sm:pl-12">
+            {/* Vertical Connecting Line */}
+            <div
+              aria-hidden="true"
+              className="absolute left-[13px] sm:left-[17px] top-7 bottom-7 w-0.5 bg-gradient-to-b from-[#C9362B] via-[#E9B83F]/50 to-[#8D3F35]/30 rounded-full"
+            />
+
+            <div className="space-y-5 sm:space-y-6">
+              {TIMELINE_PASCAL.map((item, index) => {
+                const isActive = item.status === "active";
+                const isEmerald = index % 2 === 0;
+
+                return (
+                  <motion.div
+                    key={item.fase}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.4, delay: index * 0.08 }}
+                    className="relative"
                   >
-                    {item.fase}
-                  </span>
-                  <span className="text-xs font-semibold text-[#E9B83F]">
-                    {item.tanggal}
-                  </span>
-                </div>
-                <h3 className="font-display text-lg font-bold tracking-tight text-[#F0DFC0] mb-2">
-                  {item.judul}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#F0DFC0]/70 leading-relaxed">
-                  {item.deskripsi}
-                </p>
-              </motion.div>
-            ))}
+                    {/* Timeline Node Marker on the vertical line */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute -left-9 sm:-left-12 top-6 w-7 sm:w-9 flex items-center justify-center"
+                    >
+                      {isActive ? (
+                        <span className="relative flex h-4 w-4">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EB7628] opacity-75" />
+                          <span className="relative inline-flex rounded-full h-4 w-4 bg-gradient-to-br from-[#EB7628] to-[#C9362B] ring-4 ring-[#C9362B]/30 shadow-[0_0_16px_rgba(235,118,40,0.85)]" />
+                        </span>
+                      ) : (
+                        <span className="h-3.5 w-3.5 rounded-full bg-[#110F0E] border-2 border-[#E9B83F]/50" />
+                      )}
+                    </div>
+
+                    {/* Timeline Card */}
+                    <div
+                      className={`rounded-2xl p-5 sm:p-6 border transition-all ${
+                        isActive
+                          ? "bg-gradient-to-br from-[#163D29] via-[#1A3528] to-[#241814] border-[#E9B83F]/75 shadow-[0_0_32px_rgba(233,184,63,0.18)] ring-1 ring-[#E9B83F]/25"
+                          : isEmerald
+                            ? "bg-[#163D29]/75 border-[#28734B]/50 opacity-85 hover:opacity-100"
+                            : "bg-[#4A1F1A]/75 border-[#8D3F35]/50 opacity-85 hover:opacity-100"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`px-3 py-1 rounded-full text-[11px] font-bold ${
+                              isActive
+                                ? "bg-gradient-to-r from-[#C9362B] to-[#EB7628] text-white shadow-[0_0_14px_rgba(201,54,43,0.45)]"
+                                : "bg-white/10 text-[#F0DFC0]"
+                            }`}
+                          >
+                            {item.fase}
+                          </span>
+                          {isActive && (
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#E9B83F]/15 text-[#E9B83F] border border-[#E9B83F]/35">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#EB7628] animate-pulse" />
+                              Sedang Berjalan
+                            </span>
+                          )}
+                        </div>
+                        <span
+                          className={`text-xs font-semibold ${
+                            isActive ? "text-[#E9B83F]" : "text-[#E9B83F]/80"
+                          }`}
+                        >
+                          {item.tanggal}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#F0DFC0] mb-2">
+                        {item.judul}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#F0DFC0]/75 leading-relaxed">
+                        {item.deskripsi}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
