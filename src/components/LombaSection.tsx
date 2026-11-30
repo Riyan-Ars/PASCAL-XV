@@ -262,7 +262,7 @@ export default function LombaSection() {
 
           {/* Search Input */}
           <div className="relative w-full lg:w-80">
-            <Search className="w-4 h-4 text-[#E9B83F] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#E9B83F] absolute left-4 top-1/2 -translate-y-1/2 z-10 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
