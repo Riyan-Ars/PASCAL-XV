@@ -76,7 +76,10 @@ export default function SplashScreen({ onFinished }: SplashScreenProps) {
   const [progress, setProgress] = useState(0);
   const [exit, setExit] = useState(false);
   const onFinishedRef = useRef(onFinished);
-  onFinishedRef.current = onFinished;
+
+  useEffect(() => {
+    onFinishedRef.current = onFinished;
+  }, [onFinished]);
 
   useEffect(() => {
     const startTime = performance.now();

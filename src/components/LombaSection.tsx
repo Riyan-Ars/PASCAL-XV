@@ -23,6 +23,7 @@ import {
   BookOpen,
   Trophy,
   ArrowUpRight,
+  TrendingUp,
 } from "lucide-react";
 import { DAFTAR_LOMBA, type LombaItem } from "@/data/lomba";
 import { NusantaraDivider } from "@/components/NusantaraOrnaments";
@@ -30,18 +31,40 @@ import { NusantaraDivider } from "@/components/NusantaraOrnaments";
 type FilterTab = "Semua" | "SMP/MTs" | "SMA/MA/SMK" | "Umum";
 const FILTER_TABS: FilterTab[] = ["Semua", "SMP/MTs", "SMA/MA/SMK", "Umum"];
 
-function getBidangIcon(bidang: LombaItem["bidang"]) {
+const BIDANG_META: {
+  key: LombaItem["bidang"];
+  short: string;
+}[] = [
+  { key: "Sains & Akademik", short: "Sains" },
+  { key: "Bahasa & Debat", short: "Bahasa" },
+  { key: "Seni & Budaya", short: "Seni" },
+  { key: "Keagamaan", short: "Agama" },
+  { key: "Olahraga & Umum", short: "Umum" },
+];
+
+const SPARKLINE_DOTS = [
+  { x: 10, y: 34, c: "#28734B" },
+  { x: 28, y: 26, c: "#28734B" },
+  { x: 46, y: 30, c: "#E9B83F" },
+  { x: 64, y: 20, c: "#E9B83F" },
+  { x: 82, y: 25, c: "#EB7628" },
+  { x: 100, y: 14, c: "#E9B83F" },
+  { x: 118, y: 18, c: "#C9362B" },
+  { x: 136, y: 9, c: "#E9B83F" },
+];
+
+function BidangIcon({ bidang }: { bidang: LombaItem["bidang"] }) {
   switch (bidang) {
     case "Sains & Akademik":
-      return Atom;
+      return <Atom className="w-4 h-4" />;
     case "Bahasa & Debat":
-      return Languages;
+      return <Languages className="w-4 h-4" />;
     case "Seni & Budaya":
-      return Music;
+      return <Music className="w-4 h-4" />;
     case "Keagamaan":
-      return BookOpen;
+      return <BookOpen className="w-4 h-4" />;
     default:
-      return Trophy;
+      return <Trophy className="w-4 h-4" />;
   }
 }
 
@@ -97,7 +120,6 @@ function LombaCard({
   idx: number;
   onClick: () => void;
 }) {
-  const Icon = getBidangIcon(lomba.bidang);
   const isEmerald = idx % 2 === 0;
 
   return (
@@ -127,7 +149,7 @@ function LombaCard({
                       : "bg-[#361511] border-[#8D3F35]/60"
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <BidangIcon bidang={lomba.bidang} />
                 </div>
                 <span className="text-[11px] font-medium text-[#F0DFC0]/75">
                   {lomba.bidang}
@@ -179,8 +201,24 @@ function LombaCard({
 
 export default function LombaSection() {
   const [activeTab, setActiveTab] = useState<FilterTab>("Semua");
+  const [selectedBidang, setSelectedBidang] = useState<LombaItem["bidang"] | null>(
+    null
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLomba, setSelectedLomba] = useState<LombaItem | null>(null);
+
+  const bidangCounts = useMemo(() => {
+    const counts = BIDANG_META.map((b) => ({
+      ...b,
+      count: DAFTAR_LOMBA.filter((l) => l.bidang === b.key).length,
+    }));
+    const maxCount = Math.max(...counts.map((c) => c.count), 1);
+    return counts.map((c) => ({
+      ...c,
+      pct: Math.round((c.count / maxCount) * 100),
+      isMax: c.count === maxCount,
+    }));
+  }, []);
 
   const filteredLomba = useMemo(() => {
     return DAFTAR_LOMBA.filter((item) => {
@@ -190,6 +228,9 @@ export default function LombaSection() {
           ? item.kategori.includes("Umum / Nasional")
           : item.kategori.includes(activeTab));
 
+      const matchesBidang =
+        selectedBidang === null || item.bidang === selectedBidang;
+
       const q = searchQuery.trim().toLowerCase();
       const matchesSearch =
         q === "" ||
@@ -197,15 +238,12 @@ export default function LombaSection() {
         item.bidang.toLowerCase().includes(q) ||
         item.tingkat.toLowerCase().includes(q) ||
         (item.singkatan && item.singkatan.toLowerCase().includes(q));
-      return matchesTab && matchesSearch;
+      return matchesTab && matchesBidang && matchesSearch;
     });
-  }, [activeTab, searchQuery]);
+  }, [activeTab, selectedBidang, searchQuery]);
 
   return (
-    <section
-      id="cabang-lomba"
-      className="relative py-14 sm:py-24"
-    >
+    <section id="cabang-lomba" className="relative py-14 sm:py-24">
       <div className="mb-10">
         <NusantaraDivider />
       </div>
@@ -216,7 +254,7 @@ export default function LombaSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-2xl mx-auto mb-10"
+          className="text-center max-w-2xl mx-auto mb-8 sm:mb-10"
         >
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.06] border border-[#E9B83F]/30 text-[#E9B83F] text-[11px] font-bold uppercase tracking-[0.2em] mb-3">
             Kompetisi PASCAL XV
@@ -225,14 +263,174 @@ export default function LombaSection() {
             Cabang Lomba
           </h2>
           <p className="text-sm sm:text-base text-[#F0DFC0]/70">
-            Pilih kategori jenjangmu, pelajari ketentuan lengkap, dan daftarkan
-            perwakilan terbaik sekolahmu.
+            Pilih kategori jenjang, filter bidang melalui grafik interaktif, dan
+            daftarkan perwakilan terbaik sekolahmu.
           </p>
         </motion.div>
 
-        {/* Pill Tabs & Search */}
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8">
-          {/* Pill-Tabs: 1-row sleek horizontal bar with micro-batik & sliding Merah Saga background */}
+        {/* Bento Overview Analytics Dashboard (Inspired by Screen 3 Progress UI) */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.45 }}
+          className="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4 mb-8"
+        >
+          {/* Large Interactive Bidang Bar-Chart Card */}
+          <div className="col-span-2 lg:col-span-6 bento-surface rounded-3xl p-5 sm:p-6 border border-white/10">
+            <div className="flex items-start justify-between gap-3 mb-5">
+              <div>
+                <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#F0DFC0] leading-none">
+                  {DAFTAR_LOMBA.length}{" "}
+                  <span className="text-sm font-semibold text-[#F0DFC0]/60">
+                    Cabang
+                  </span>
+                </p>
+                <p className="text-xs text-[#F0DFC0]/60 mt-1">
+                  Klik batang bidang untuk memfilter lomba
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedBidang(null)}
+                className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer ${
+                  selectedBidang === null
+                    ? "bg-[#163D29] border-[#28734B] text-[#E9B83F]"
+                    : "bg-white/[0.06] border-white/15 text-[#F0DFC0] hover:border-[#E9B83F]/50"
+                }`}
+              >
+                {selectedBidang ? "Reset Filter ✕" : "5 Bidang Utama"}
+              </button>
+            </div>
+
+            {/* 5 Pill-Bars */}
+            <div className="grid grid-cols-5 gap-2.5 sm:gap-4 items-end h-32 pt-2">
+              {bidangCounts.map((b) => {
+                const isHighlighted =
+                  selectedBidang === b.key || (selectedBidang === null && b.isMax);
+                return (
+                  <button
+                    key={b.key}
+                    type="button"
+                    onClick={() =>
+                      setSelectedBidang((prev) => (prev === b.key ? null : b.key))
+                    }
+                    className="group flex flex-col items-center gap-2 h-full justify-end cursor-pointer focus:outline-none"
+                  >
+                    <span
+                      className={`text-[10px] font-bold tabular-nums transition-colors ${
+                        isHighlighted ? "text-[#E9B83F]" : "text-[#F0DFC0]/55"
+                      }`}
+                    >
+                      {b.count}
+                    </span>
+                    <div className="w-full max-w-[44px] h-24 rounded-2xl bg-white/[0.04] p-1 flex items-end overflow-hidden border border-white/[0.05] group-hover:border-[#E9B83F]/30 transition-colors">
+                      <motion.div
+                        initial={{ height: 0 }}
+                        whileInView={{ height: `${Math.max(b.pct, 26)}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                        className={`w-full rounded-xl transition-all duration-300 ${
+                          isHighlighted
+                            ? "bg-gradient-to-t from-[#28734B] via-[#5EA866] to-[#E9B83F] shadow-[0_0_20px_rgba(233,184,63,0.35)]"
+                            : "bg-gradient-to-t from-white/10 to-white/20 group-hover:from-[#28734B]/60 group-hover:to-[#E9B83F]/60"
+                        }`}
+                      />
+                    </div>
+                    <span
+                      className={`text-[11px] font-semibold transition-colors ${
+                        isHighlighted ? "text-[#F0DFC0]" : "text-[#F0DFC0]/55"
+                      }`}
+                    >
+                      {b.short}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bottom-Left Sub-Card: Skala & Prestasi Dotted Sparkline */}
+          <div className="col-span-1 lg:col-span-3 bento-surface rounded-3xl p-4 sm:p-6 border border-white/10 flex flex-col justify-between">
+            <div>
+              <p className="text-xs font-medium text-[#F0DFC0]/60">
+                Jangkauan Kompetisi
+              </p>
+              <p className="font-display text-xl sm:text-2xl font-extrabold text-[#F0DFC0] mt-1">
+                Aceh &amp; Nas
+              </p>
+            </div>
+
+            {/* Dot-Matrix Sparkline */}
+            <div className="my-3 py-2 border-y border-white/[0.06]">
+              <svg viewBox="0 0 146 42" className="w-full h-10 overflow-visible">
+                {[12, 24, 36].map((y) => (
+                  <line
+                    key={y}
+                    x1="4"
+                    y1={y}
+                    x2="142"
+                    y2={y}
+                    stroke="rgba(255,255,255,0.06)"
+                    strokeDasharray="2 3"
+                  />
+                ))}
+                {SPARKLINE_DOTS.map((d, i) => (
+                  <circle key={i} cx={d.x} cy={d.y} r="3.2" fill={d.c} />
+                ))}
+              </svg>
+            </div>
+
+            <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#F0DFC0]/75">
+              <TrendingUp className="w-3.5 h-3.5 text-[#E9B83F] shrink-0" />
+              <span>Edisi ke-15 · Golden Ticket</span>
+            </div>
+          </div>
+
+          {/* Bottom-Right Sub-Card: Segmented Pill Progress */}
+          <div className="col-span-1 lg:col-span-3 bento-surface rounded-3xl p-4 sm:p-6 border border-white/10 flex flex-col justify-between">
+            <div>
+              <p className="text-xs font-medium text-[#F0DFC0]/60">
+                Status Gelombang
+              </p>
+              <p className="font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] mt-1">
+                Fase 01
+              </p>
+            </div>
+
+            {/* Segmented Vertical Pill Meter (inspired by Streak 5 days UI) */}
+            <div className="my-3">
+              <div className="flex justify-between text-[10px] font-semibold text-[#F0DFC0]/50 mb-1.5">
+                <span>Jan</span>
+                <span>Feb</span>
+              </div>
+              <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
+                {[1, 2, 3, 4, 5, 6, 7].map((seg) => {
+                  const filled = seg <= 4;
+                  return (
+                    <div
+                      key={seg}
+                      className={`h-7 sm:h-8 rounded-md transition-all ${
+                        filled
+                          ? seg === 4
+                            ? "bg-gradient-to-t from-[#E9B83F] to-[#EB7628] shadow-[0_0_12px_rgba(233,184,63,0.45)]"
+                            : "bg-gradient-to-t from-[#28734B] to-[#5EA866]"
+                          : "bg-white/[0.08]"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            <p className="text-[11px] font-medium text-[#F0DFC0]/75">
+              <span className="text-[#E9B83F] font-bold">Dibuka</span> · s/d 20 Jan &apos;27
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Pill Tabs (Clean Screen 3 Segmented Control) & Search */}
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-6">
           <div className="relative overflow-x-auto no-scrollbar flex items-center gap-1 bg-[#211209] bg-batik-micro p-1.5 rounded-full border border-[#E9B83F]/20 shadow-lg">
             {FILTER_TABS.map((tab) => {
               const isActive = activeTab === tab;
@@ -241,16 +439,16 @@ export default function LombaSection() {
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`relative whitespace-nowrap px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-semibold transition-colors cursor-pointer shrink-0 ${
+                  className={`relative whitespace-nowrap px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-semibold transition-colors cursor-pointer shrink-0 ${
                     isActive
-                      ? "text-[#F0DFC0]"
+                      ? "text-white"
                       : "text-[#F0DFC0]/65 hover:text-[#F0DFC0]"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="activeTabBg"
-                      className="absolute inset-0 rounded-full bg-[#C9362B] shadow-[0_0_18px_rgba(201,54,43,0.45)]"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#C9362B] to-[#EB7628] shadow-[0_0_18px_rgba(201,54,43,0.45)]"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -268,7 +466,7 @@ export default function LombaSection() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari lomba (Matematika, Ratoh...)"
-              className="w-full pl-11 pr-10 py-2.5 rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-sm text-[#F0DFC0] placeholder:text-[#F0DFC0]/40 focus:outline-none focus:border-[#C9362B] transition-all"
+              className="w-full pl-11 pr-10 py-2.5 rounded-full bg-black/35 backdrop-blur-md border border-white/10 text-sm text-[#F0DFC0] placeholder:text-[#F0DFC0]/40 focus:outline-none focus:border-[#C9362B] transition-all"
             />
             <AnimatePresence>
               {searchQuery && (
@@ -288,15 +486,18 @@ export default function LombaSection() {
           </div>
         </div>
 
-        {/* Result Count */}
-        <p className="text-xs font-medium text-[#F0DFC0]/60 mb-5">
-          Menampilkan{" "}
-          <span className="text-[#E9B83F] font-bold">
-            {filteredLomba.length}
-          </span>{" "}
-          cabang lomba
-          {activeTab !== "Semua" ? ` · Kategori ${activeTab}` : ""}
-        </p>
+        {/* Result Count & Active Bidang Chip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <p className="text-xs font-medium text-[#F0DFC0]/65">
+            Menampilkan{" "}
+            <span className="text-[#E9B83F] font-bold">
+              {filteredLomba.length}
+            </span>{" "}
+            cabang lomba
+            {activeTab !== "Semua" ? ` · Kategori ${activeTab}` : ""}
+            {selectedBidang ? ` · Bidang ${selectedBidang}` : ""}
+          </p>
+        </div>
 
         {/* Grid */}
         {filteredLomba.length === 0 ? (
@@ -305,7 +506,7 @@ export default function LombaSection() {
               Lomba tidak ditemukan
             </p>
             <p className="text-sm text-[#F0DFC0]/60">
-              Coba ubah kata kunci pencarian atau pilih kategori lain.
+              Coba ubah kata kunci pencarian atau reset filter bidang.
             </p>
           </div>
         ) : (
@@ -414,7 +615,7 @@ export default function LombaSection() {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#C9362B] hover:bg-[#b52f25] text-white font-bold text-sm shadow-[0_0_25px_rgba(201,54,43,0.4)] transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#C9362B] to-[#EB7628] text-white font-bold text-sm shadow-[0_0_25px_rgba(201,54,43,0.4)] transition-colors"
                 >
                   <span>Daftar via Google Form</span>
                   <ExternalLink className="w-4 h-4" />
