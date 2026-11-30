@@ -133,7 +133,7 @@ export default function Navbar() {
       {/* Top Header: Floating Glass Pill on both mobile & desktop */}
       <div className="sticky top-3 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
         <header
-          className={`pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#211209]/85 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-300 ${
+          className={`pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#162318]/90 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-300 ${
             scrolled ? "border-[#E9B83F]/20" : ""
           }`}
         >
@@ -216,7 +216,7 @@ export default function Navbar() {
       {/* Native-Style Floating Bottom Navigation Bar (Mobile Only) */}
       <nav
         aria-label="Navigasi Bawah"
-        className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#211209]/80 backdrop-blur-2xl border border-[#E9B83F]/15 shadow-[0_16px_40px_rgba(0,0,0,0.65)] px-2 py-2 flex items-center justify-around"
+        className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#162318]/85 backdrop-blur-2xl border border-[#E9B83F]/15 shadow-[0_16px_40px_rgba(0,0,0,0.65)] px-2 py-2 flex items-center justify-around"
       >
         {NAV_LINKS.map((link) => {
           const Icon = link.icon;
