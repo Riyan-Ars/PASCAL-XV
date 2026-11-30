@@ -1,179 +1,77 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
-  Users,
-  MapPin,
-  Ticket,
   ExternalLink,
   FileText,
   X,
   CheckCircle2,
-  Atom,
-  Languages,
-  Music,
-  BookOpen,
-  Trophy,
   ArrowUpRight,
 } from "lucide-react";
 import { DAFTAR_LOMBA, type LombaItem } from "@/data/lomba";
-import { NusantaraDivider } from "@/components/NusantaraOrnaments";
 
 type FilterTab = "Semua" | "SMP/MTs" | "SMA/MA/SMK" | "Umum";
 const FILTER_TABS: FilterTab[] = ["Semua", "SMP/MTs", "SMA/MA/SMK", "Umum"];
 
-function getBidangIcon(bidang: LombaItem["bidang"]) {
-  switch (bidang) {
-    case "Sains & Akademik":
-      return Atom;
-    case "Bahasa & Debat":
-      return Languages;
-    case "Seni & Budaya":
-      return Music;
-    case "Keagamaan":
-      return BookOpen;
-    default:
-      return Trophy;
+function getJenjangBadgeClass(kategori: LombaItem["kategori"]): string {
+  if (kategori.includes("Umum / Nasional") || kategori.length > 1) {
+    return "bg-[#C9362B] text-white";
   }
-}
-
-function TiltCard({
-  children,
-  onClick,
-}: {
-  children: React.ReactNode;
-  onClick: () => void;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 200, damping: 20 });
-  const springY = useSpring(y, { stiffness: 200, damping: 20 });
-  const rotateX = useTransform(springY, [-0.5, 0.5], ["5deg", "-5deg"]);
-  const rotateY = useTransform(springX, [-0.5, 0.5], ["-5deg", "5deg"]);
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width - 0.5);
-    y.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-  const handleLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      onClick={onClick}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d", perspective: 800 }}
-      whileHover={{ y: -5, scale: 1.015 }}
-      whileTap={{ scale: 0.985 }}
-      transition={{ type: "spring", stiffness: 260, damping: 22 }}
-      className="cursor-pointer h-full"
-    >
-      {children}
-    </motion.div>
-  );
+  if (kategori.includes("SMP/MTs")) {
+    return "bg-[#28734B] text-white";
+  }
+  return "bg-[#8D3F35] text-[#F0DFC0]";
 }
 
 function LombaCard({
   lomba,
-  idx,
   onClick,
 }: {
   lomba: LombaItem;
-  idx: number;
   onClick: () => void;
 }) {
-  const Icon = getBidangIcon(lomba.bidang);
-  const isEmerald = idx % 2 === 0;
+  const badgeClass = getJenjangBadgeClass(lomba.kategori);
+  const kuotaLabel =
+    lomba.kuota === "Tidak Dibatasi" ? "Tanpa Kuota" : lomba.kuota;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.25) }}
-      className="h-full"
+    <button
+      type="button"
+      onClick={onClick}
+      className="group w-full h-full text-left rounded-2xl p-6 bg-[#141416] border border-white/[0.08] hover:bg-[#1C1C1F] hover:border-white/20 active:bg-[#1C1C1F] transition-colors duration-150 flex flex-col justify-between cursor-pointer"
     >
-      <TiltCard onClick={onClick}>
-        <div
-          className={`group h-full rounded-2xl p-5 sm:p-6 border transition-all duration-300 flex flex-col justify-between shadow-lg ${
-            isEmerald
-              ? "bg-[#163D29] border-[#28734B]/60 hover:border-[#E9B83F]/70 hover:shadow-[0_12px_32px_rgba(40,115,75,0.3)]"
-              : "bg-[#4A1F1A] border-[#8D3F35]/60 hover:border-[#EB7628]/70 hover:shadow-[0_12px_32px_rgba(201,54,43,0.3)]"
-          }`}
-        >
-          <div>
-            {/* Top Row: Minimal Icon + Tingkat Pill */}
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <div className="flex items-center gap-2">
-                <div
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center text-[#E9B83F] border ${
-                    isEmerald
-                      ? "bg-[#112E1F] border-[#28734B]/60"
-                      : "bg-[#361511] border-[#8D3F35]/60"
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                </div>
-                <span className="text-[11px] font-medium text-[#F0DFC0]/75">
-                  {lomba.bidang}
-                </span>
-              </div>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/25 border border-white/10 text-[#F0DFC0]">
-                {lomba.tingkat}
-              </span>
-            </div>
-
-            {/* Title & Description */}
-            <h3 className="font-display text-lg font-bold tracking-tight text-[#F0DFC0] group-hover:text-white transition-colors mb-2 leading-snug">
-              {lomba.nama}
-            </h3>
-            <p className="text-xs sm:text-sm text-[#F0DFC0]/75 line-clamp-2 mb-5 leading-relaxed">
-              {lomba.deskripsi}
-            </p>
-          </div>
-
-          {/* Bottom Metadata & Action */}
-          <div className="pt-4 border-t border-white/10 space-y-3">
-            <div className="flex items-center justify-between text-xs text-[#F0DFC0]/80">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#EB7628]" />
-                {lomba.cakupan}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5 text-[#E9B83F]" />
-                {lomba.jenis_tim}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#110F0E]/50 border border-[#E9B83F]/35 text-[#E9B83F]">
-                <Ticket className="w-3 h-3" />
-                {lomba.kuota}
-              </span>
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#F0DFC0] group-hover:text-[#E9B83F] transition-colors">
-                <span>Detail &amp; Daftar</span>
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </span>
-            </div>
-          </div>
+      <div>
+        {/* Baris 1: Header Kartu */}
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-xs font-medium tracking-wider uppercase text-zinc-400 truncate">
+            {lomba.bidang}
+          </span>
+          <span
+            className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${badgeClass}`}
+          >
+            {lomba.tingkat}
+          </span>
         </div>
-      </TiltCard>
-    </motion.div>
+
+        {/* Baris 2: Konten Utama */}
+        <h3 className="font-display text-lg font-semibold text-white tracking-tight mt-3 leading-snug">
+          {lomba.nama}
+        </h3>
+        <p className="text-sm text-zinc-400 line-clamp-2 mt-1.5 leading-relaxed">
+          {lomba.deskripsi}
+        </p>
+      </div>
+
+      {/* Baris 3: Footer Minimalis */}
+      <div className="border-t border-white/[0.06] pt-4 mt-5 flex items-center justify-between gap-3">
+        <span className="text-xs text-zinc-300 truncate">
+          {lomba.cakupan} &bull; {lomba.jenis_tim} &bull; {kuotaLabel}
+        </span>
+        <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors shrink-0" />
+      </div>
+    </button>
   );
 }
 
@@ -204,11 +102,8 @@ export default function LombaSection() {
   return (
     <section
       id="cabang-lomba"
-      className="relative py-14 sm:py-24"
+      className="relative py-16 sm:py-24 bg-[#09090B]"
     >
-      <div className="mb-10">
-        <NusantaraDivider />
-      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -232,8 +127,8 @@ export default function LombaSection() {
 
         {/* Pill Tabs & Search */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8">
-          {/* Pill-Tabs: 1-row sleek horizontal bar with micro-batik & sliding Merah Saga background */}
-          <div className="relative overflow-x-auto no-scrollbar flex items-center gap-1 bg-[#1A1614] bg-batik-micro p-1.5 rounded-full border border-[#E9B83F]/20 shadow-lg">
+          {/* Pill-Tabs: 1-row sleek horizontal bar with sliding Merah Saga background */}
+          <div className="relative overflow-x-auto no-scrollbar flex items-center gap-1 bg-[#141416] p-1.5 rounded-full border border-white/[0.08]">
             {FILTER_TABS.map((tab) => {
               const isActive = activeTab === tab;
               return (
@@ -309,12 +204,11 @@ export default function LombaSection() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredLomba.map((lomba, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {filteredLomba.map((lomba) => (
               <LombaCard
                 key={lomba.id}
                 lomba={lomba}
-                idx={idx}
                 onClick={() => setSelectedLomba(lomba)}
               />
             ))}
