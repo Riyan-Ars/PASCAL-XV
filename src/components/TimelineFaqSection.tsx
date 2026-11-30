@@ -140,19 +140,39 @@ export default function TimelineFaqSection() {
             {FAQ_PASCAL.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div
+                <motion.div
                   key={idx}
-                  className="rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 overflow-hidden"
+                  layout
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className={`relative rounded-2xl bg-[#1A1614]/85 backdrop-blur-xl border overflow-hidden transition-all duration-300 ease-out ${
+                    isOpen
+                      ? "border-[#E9B83F]/60 shadow-[0_14px_36px_rgba(235,118,40,0.38)] scale-[1.01]"
+                      : "border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.3)] hover:border-white/20"
+                  }`}
                 >
+                  {/* Smooth Orange Gradient Overlay when active */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-r from-[#C9362B] via-[#DC5729] to-[#EB7628] transition-opacity duration-300 ease-out ${
+                      isOpen ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[#F0DFC0] hover:text-white transition-colors cursor-pointer"
+                    className={`relative z-10 w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base transition-colors duration-300 cursor-pointer ${
+                      isOpen
+                        ? "text-white"
+                        : "text-[#F0DFC0] hover:text-white"
+                    }`}
                   >
                     <span>{faq.pertanyaan}</span>
                     <ChevronDown
-                      className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-[#C9362B]" : "text-[#E9B83F]"
+                      className={`w-5 h-5 shrink-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isOpen
+                          ? "rotate-180 text-white scale-110"
+                          : "text-[#E9B83F]"
                       }`}
                     />
                   </button>
@@ -162,16 +182,19 @@ export default function TimelineFaqSection() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="overflow-hidden"
+                        transition={{
+                          duration: 0.32,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="relative z-10 overflow-hidden"
                       >
-                        <div className="px-5 pb-4 text-xs sm:text-sm text-[#F0DFC0]/75 leading-relaxed border-t border-white/10 pt-3">
+                        <div className="px-5 pb-4 text-xs sm:text-sm text-white/95 leading-relaxed border-t border-white/20 pt-3">
                           {faq.jawaban}
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
           </div>
