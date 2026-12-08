@@ -491,6 +491,43 @@ export default function SplashScreen({ onFinished }: SplashScreenProps) {
               SMAN 10 Fajar Harapan · Banda Aceh
             </motion.p>
           </div>
+
+          {/* Bottom Credit: POWERED BY RYNARS — synced with Cenderawasih flight (delay 0.12s, duration 2.1s) */}
+          <motion.div
+            aria-hidden="true"
+            initial={{
+              opacity: 0,
+              y: 10,
+              letterSpacing: "0.14em",
+              filter: "blur(4px)",
+            }}
+            animate={
+              prefersReducedMotion
+                ? { opacity: [0, 1, 1, 0], y: 0, filter: "blur(0px)" }
+                : {
+                    opacity: [0, 1, 1, 0],
+                    y: [10, 0, 0, -6],
+                    letterSpacing: ["0.14em", "0.3em", "0.34em", "0.42em"],
+                    filter: ["blur(4px)", "blur(0px)", "blur(0px)", "blur(4px)"],
+                  }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 1.0 : 2.1,
+              delay: prefersReducedMotion ? 0.05 : 0.12,
+              times: [0, 0.16, 0.86, 1],
+              ease: [0.25, 0.8, 0.25, 1],
+            }}
+            className="pointer-events-none absolute bottom-7 sm:bottom-9 inset-x-0 z-10 flex items-center justify-center gap-3 px-4"
+          >
+            <span className="w-6 sm:w-8 h-px bg-gradient-to-r from-transparent to-[#E9B83F]/45" />
+            <p className="text-[10px] sm:text-[11px] uppercase whitespace-nowrap">
+              <span className="font-medium text-[#F0DFC0]/55">POWERED BY </span>
+              <span className="font-display font-extrabold bg-gradient-to-b from-[#FFF3A8] via-[#E9B83F] to-[#B67F1B] bg-clip-text text-transparent">
+                RYNARS
+              </span>
+            </p>
+            <span className="w-6 sm:w-8 h-px bg-gradient-to-l from-transparent to-[#E9B83F]/45" />
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

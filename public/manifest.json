@@ -1,13 +1,13 @@
 {
-  "name": "PASCAL XV - Nusantara Vibrant Heritage",
+  "name": "PASCAL XV",
   "short_name": "PASCAL XV",
-  "description": "Kompetisi Sains, Seni, Bahasa, dan Keagamaan Antar Siswa SMP/MTs, SMA/MA/SMK Se-Provinsi Aceh & Nasional — SMAN 10 Fajar Harapan.",
+  "description": "Kompetisi Sains, Seni, Bahasa, dan Keagamaan Antar Pelajar SD/MI, SMP/MTs, SMA/MA & Umum Se-Provinsi Aceh & Nasional — SMAN 10 Fajar Harapan.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F0DFC0",
-  "theme_color": "#C9362B",
+  "background_color": "#0E291B",
+  "theme_color": "#0E291B",
   "lang": "id",
   "categories": ["education", "events"],
   "icons": [

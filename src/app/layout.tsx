@@ -22,7 +22,7 @@ const cinzel = Cinzel({
 });
 
 export const metadata: Metadata = {
-  title: "PASCAL XV | Nusantara Vibrant Heritage — SMAN 10 Fajar Harapan",
+  title: "PASCAL XV",
   description:
     "PASCAL XV adalah ajang kompetisi bergengsi antar siswa SD/MI, SMP/MTs, SMA/MA/SMK, dan Umum se-Provinsi Aceh & Nasional dengan tema Nusantara Vibrant Heritage.",
   manifest: "/manifest.json",
@@ -31,15 +31,8 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
     title: "PASCAL XV",
   },
-  icons: {
-    icon: [
-      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512x512.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-  },
   openGraph: {
-    title: "PASCAL XV — Nusantara Vibrant Heritage",
+    title: "PASCAL XV",
     description:
       "Kompetisi Sains, Seni, Bahasa, dan Keagamaan Antar Pelajar SD/MI, SMP/MTs, SMA/MA & Umum Se-Provinsi Aceh & Nasional.",
     type: "website",
