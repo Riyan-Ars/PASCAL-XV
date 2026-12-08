@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
@@ -119,10 +120,32 @@ function LombaCard({
   );
 }
 
+const emptySubscribe = () => () => {};
+
 export default function LombaSection() {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [activeTab, setActiveTab] = useState<TingkatKategori>("SD/MI");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLomba, setSelectedLomba] = useState<LombaItem | null>(null);
+
+  // Lock background scroll & close on Escape while modal is open
+  useEffect(() => {
+    if (!selectedLomba) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedLomba(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedLomba]);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -337,129 +360,133 @@ export default function LombaSection() {
         </div>
       </div>
 
-      {/* Competition Detail Modal / Mobile Bottom Sheet */}
-      <AnimatePresence>
-        {selectedLomba && (
-          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedLomba(null)}
-              className="fixed inset-0 bg-black/75 backdrop-blur-md"
-            />
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="modal-lomba-title"
-              initial={{ opacity: 0, y: 60, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 60, scale: 0.97 }}
-              transition={{ type: "spring", damping: 28, stiffness: 320 }}
-              className="relative z-10 w-full sm:max-w-xl max-h-[90vh] overflow-y-auto bg-gradient-to-b from-[#0E291B] via-[#13231B] to-[#2B110E] border border-[#E9B83F]/30 rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 sm:p-8 text-[#F0DFC0]"
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedLomba(null)}
-                aria-label="Tutup detail lomba"
-                className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-[#C9362B] text-[#F0DFC0] transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="flex flex-wrap items-center gap-2 pr-10 mb-3">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#28734B] text-white">
-                  Jenjang {activeTab}
-                </span>
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-white/10 text-[#F0DFC0]">
-                  {selectedLomba.cakupan}
-                </span>
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#E9B83F]/15 border border-[#E9B83F]/30 text-[#E9B83F]">
-                  {selectedLomba.bidang}
-                </span>
-              </div>
-
-              <h3
-                id="modal-lomba-title"
-                className="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-white mb-2"
-              >
-                {selectedLomba.nama}
-              </h3>
-              <p className="text-sm text-[#F0DFC0]/80 leading-relaxed mb-6">
-                {selectedLomba.deskripsi}
-              </p>
-
-              <div className="grid grid-cols-2 gap-3 mb-6">
-                <div className="bg-black/25 rounded-2xl p-3.5 border border-[#E9B83F]/15">
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-[#F0DFC0]/60">
-                    Jenis Kepesertaan
-                  </p>
-                  <p className="text-sm font-bold text-[#F0DFC0] mt-0.5">
-                    {selectedLomba.jenis_tim}
-                  </p>
-                </div>
-                <div className="bg-black/25 rounded-2xl p-3.5 border border-[#E9B83F]/15">
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-[#F0DFC0]/60">
-                    Kuota Peserta
-                  </p>
-                  <p className="text-sm font-bold text-[#E9B83F] mt-0.5">
-                    {selectedLomba.kuota}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mb-7">
-                <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#E9B83F] mb-3">
-                  Syarat &amp; Ketentuan Lomba
-                </h4>
-                <ul className="space-y-2.5">
-                  {selectedLomba.syarat.map((syarat, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-2.5 text-sm text-[#F0DFC0]/90"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
-                      <span>{syarat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-2.5">
-                <a
-                  href={selectedLomba.link_gform}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-2xl bg-[#C9362B] hover:bg-[#D93F33] text-white font-bold text-sm shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-colors"
+      {/* Competition Detail Modal / Mobile Bottom Sheet — Portaled to body above Navbar */}
+      {isClient &&
+        createPortal(
+          <AnimatePresence>
+            {selectedLomba && (
+              <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-6">
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setSelectedLomba(null)}
+                  className="fixed inset-0 bg-black/75 backdrop-blur-md"
+                />
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="modal-lomba-title"
+                  initial={{ opacity: 0, y: 40, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 40, scale: 0.97 }}
+                  transition={{ type: "spring", damping: 28, stiffness: 320 }}
+                  className="relative z-10 w-full sm:max-w-xl max-h-[88dvh] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto bg-gradient-to-b from-[#0E291B] via-[#13231B] to-[#2B110E] border border-[#E9B83F]/30 rounded-t-3xl sm:rounded-3xl shadow-[0_24px_64px_rgba(0,0,0,0.75)] p-5 sm:p-7 text-[#F0DFC0]"
                 >
-                  <span>Daftar Cabang Ini</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-                {hasActiveSpreadsheet && (
-                  <a
-                    href={activeSpreadsheetUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-2xl bg-[#163D29] hover:bg-[#1E5237] border border-[#28734B] text-[#F0DFC0] font-semibold text-sm transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => setSelectedLomba(null)}
+                    aria-label="Tutup detail lomba"
+                    className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full bg-white/10 hover:bg-[#C9362B] text-[#F0DFC0] transition-colors cursor-pointer"
                   >
-                    <Table2 className="w-4 h-4 text-[#E9B83F]" />
-                    <span>Rekap {activeTab}</span>
-                  </a>
-                )}
-                <a
-                  href={selectedLomba.link_juknis}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-2xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-[#F0DFC0] font-semibold text-sm transition-colors"
-                >
-                  <FileText className="w-4 h-4 text-[#E9B83F]" />
-                  <span>Juknis</span>
-                </a>
+                    <X className="w-5 h-5" />
+                  </button>
+
+                  <div className="flex flex-wrap items-center gap-2 pr-10 mb-3">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#28734B] text-white">
+                      Jenjang {activeTab}
+                    </span>
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-white/10 text-[#F0DFC0]">
+                      {selectedLomba.cakupan}
+                    </span>
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#E9B83F]/15 border border-[#E9B83F]/30 text-[#E9B83F]">
+                      {selectedLomba.bidang}
+                    </span>
+                  </div>
+
+                  <h3
+                    id="modal-lomba-title"
+                    className="font-display text-xl sm:text-2xl font-extrabold tracking-[-0.02em] text-white mb-2"
+                  >
+                    {selectedLomba.nama}
+                  </h3>
+                  <p className="text-sm text-[#F0DFC0]/80 leading-relaxed mb-5">
+                    {selectedLomba.deskripsi}
+                  </p>
+
+                  <div className="grid grid-cols-2 gap-3 mb-5">
+                    <div className="bg-black/25 rounded-2xl p-3.5 border border-[#E9B83F]/15">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-[#F0DFC0]/60">
+                        Jenis Kepesertaan
+                      </p>
+                      <p className="text-sm font-bold text-[#F0DFC0] mt-0.5">
+                        {selectedLomba.jenis_tim}
+                      </p>
+                    </div>
+                    <div className="bg-black/25 rounded-2xl p-3.5 border border-[#E9B83F]/15">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-[#F0DFC0]/60">
+                        Kuota Peserta
+                      </p>
+                      <p className="text-sm font-bold text-[#E9B83F] mt-0.5">
+                        {selectedLomba.kuota}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mb-6">
+                    <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-[#E9B83F] mb-2.5">
+                      Syarat &amp; Ketentuan Lomba
+                    </h4>
+                    <ul className="space-y-2">
+                      {selectedLomba.syarat.map((syarat, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2.5 text-sm text-[#F0DFC0]/90"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
+                          <span>{syarat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    <a
+                      href={selectedLomba.link_gform}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-2xl bg-[#C9362B] hover:bg-[#D93F33] text-white font-bold text-sm shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-colors"
+                    >
+                      <span>Daftar Cabang Ini</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                    {hasActiveSpreadsheet && (
+                      <a
+                        href={activeSpreadsheetUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-2xl bg-[#163D29] hover:bg-[#1E5237] border border-[#28734B] text-[#F0DFC0] font-semibold text-sm transition-colors"
+                      >
+                        <Table2 className="w-4 h-4 text-[#E9B83F]" />
+                        <span>Rekap {activeTab}</span>
+                      </a>
+                    )}
+                    <a
+                      href={selectedLomba.link_juknis}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-2xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-[#F0DFC0] font-semibold text-sm transition-colors"
+                    >
+                      <FileText className="w-4 h-4 text-[#E9B83F]" />
+                      <span>Juknis</span>
+                    </a>
+                  </div>
+                </motion.div>
               </div>
-            </motion.div>
-          </div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

@@ -57,7 +57,7 @@ body {
   background-size: 80px 80px;
   opacity: 0.06;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
 /* Hero wrapper */
