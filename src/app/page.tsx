@@ -41,7 +41,7 @@ export default function HomePage() {
             className="bg-pascal-heritage min-h-screen flex flex-col"
           >
             <Navbar />
-            <main className="flex-1">
+            <main className="relative z-10 flex-1">
               <HeroSection />
               <LombaSection />
               <TimelineFaqSection />

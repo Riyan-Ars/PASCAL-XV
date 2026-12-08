@@ -13,7 +13,7 @@ export default function Footer() {
   return (
     <>
       {/* Community CTA Section — positioned right above Footer */}
-      <section id="komunitas" className="relative pt-8 pb-16 sm:pt-12 sm:pb-20">
+      <section id="komunitas" className="relative z-10 pt-8 pb-16 sm:pt-12 sm:pb-20">
         <div className="mb-10">
           <NusantaraDivider />
         </div>
