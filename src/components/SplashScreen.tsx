@@ -44,18 +44,69 @@ function evalBezier(t: number): { x: number; y: number; angle: number } {
   return { x, y, angle };
 }
 
-// Parang & Kawung ornamental stroke paths
-const PARANG_LEFT_PATHS = [
-  "M 36 740 C 78 688, 92 650, 144 612 C 186 580, 200 540, 252 504",
-  "M 36 688 C 78 636, 92 598, 144 560 C 186 528, 200 488, 252 452",
-  "M 88 740 C 130 688, 144 650, 196 612 C 238 580, 252 540, 304 504",
-];
-
-const PARANG_RIGHT_PATHS = [
-  "M 948 296 C 1000 260, 1014 220, 1056 188 C 1108 150, 1122 112, 1164 60",
-  "M 948 348 C 1000 312, 1014 272, 1056 240 C 1108 202, 1122 164, 1164 112",
-  "M 896 296 C 948 260, 962 220, 1004 188 C 1056 150, 1070 112, 1112 60",
-];
+function SplashCornerMandala({ className }: { className: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 200 200"
+      className={`pointer-events-none absolute w-44 h-44 sm:w-60 sm:h-60 text-[#E9B83F] ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+    >
+      {/* Outer concentric ring drawn with stroke-dashoffset */}
+      <motion.circle
+        cx="100"
+        cy="100"
+        r="88"
+        strokeWidth="1"
+        strokeOpacity="0.2"
+        strokeDasharray="553"
+        initial={{ strokeDashoffset: 553 }}
+        animate={{ strokeDashoffset: 0 }}
+        transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.circle
+        cx="100"
+        cy="100"
+        r="62"
+        strokeWidth="0.9"
+        strokeOpacity="0.24"
+        strokeDasharray="390"
+        initial={{ strokeDashoffset: 390 }}
+        animate={{ strokeDashoffset: 0 }}
+        transition={{ duration: 1.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+      />
+      {/* 8 Bungong Jeumpa / Kawung petals */}
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, idx) => (
+        <g key={deg} transform={`rotate(${deg} 100 100)`}>
+          <motion.path
+            d="M 100 14 Q 110 36 100 60 Q 90 36 100 14 Z"
+            strokeWidth="1"
+            strokeOpacity="0.26"
+            fill="currentColor"
+            fillOpacity="0.04"
+            strokeDasharray="110"
+            initial={{ strokeDashoffset: 110 }}
+            animate={{ strokeDashoffset: 0 }}
+            transition={{
+              duration: 1.5,
+              delay: 0.2 + idx * 0.06,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          />
+          <circle
+            cx="100"
+            cy="9"
+            r="1.8"
+            fill="currentColor"
+            fillOpacity="0.28"
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 export default function SplashScreen({ onFinished }: SplashScreenProps) {
   const [exit, setExit] = useState(false);
@@ -128,7 +179,7 @@ export default function SplashScreen({ onFinished }: SplashScreenProps) {
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden select-none"
           style={{
             background:
-              "radial-gradient(ellipse 80% 65% at 50% 45%, #133523 0%, #0E291B 48%, #2B110E 100%)",
+              "linear-gradient(90deg, #0F301F 0%, #123824 28%, #0E291B 58%, #1B1713 82%, #2B110E 100%)",
           }}
         >
           {/* Ambient vignette for high contrast */}
@@ -137,9 +188,15 @@ export default function SplashScreen({ onFinished }: SplashScreenProps) {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse at center, transparent 35%, rgba(8, 15, 11, 0.72) 100%)",
+                "radial-gradient(ellipse at center, transparent 35%, rgba(6, 14, 10, 0.65) 100%)",
             }}
           />
+
+          {/* Anchored Bungong Jeumpa / Batik Kawung Corner Mandalas (replaces stray 3 lines) */}
+          <SplashCornerMandala className="-top-20 -left-20 sm:-top-24 sm:-left-24" />
+          <SplashCornerMandala className="-top-20 -right-20 sm:-top-24 sm:-right-24" />
+          <SplashCornerMandala className="-bottom-20 -left-20 sm:-bottom-24 sm:-left-24" />
+          <SplashCornerMandala className="-bottom-20 -right-20 sm:-bottom-24 sm:-right-24" />
 
           {/* Full-screen SVG Canvas: Batik stroke-dashoffset drawing + Cenderawasih motion path */}
           <svg
@@ -226,41 +283,7 @@ export default function SplashScreen({ onFinished }: SplashScreenProps) {
               />
             </g>
 
-            {/* 2. Batik Parang Diagonal Motifs (Bottom-Left & Top-Right) — stroke-dashoffset */}
-            <g fill="none" stroke="#E9B83F" strokeWidth="1.25" strokeLinecap="round">
-              {PARANG_LEFT_PATHS.map((d, i) => (
-                <motion.path
-                  key={`pl-${i}`}
-                  d={d}
-                  strokeOpacity="0.24"
-                  strokeDasharray="420"
-                  initial={{ strokeDashoffset: 420 }}
-                  animate={{ strokeDashoffset: 0 }}
-                  transition={{
-                    duration: 1.8,
-                    delay: 0.1 + i * 0.16,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                />
-              ))}
-              {PARANG_RIGHT_PATHS.map((d, i) => (
-                <motion.path
-                  key={`pr-${i}`}
-                  d={d}
-                  strokeOpacity="0.24"
-                  strokeDasharray="420"
-                  initial={{ strokeDashoffset: 420 }}
-                  animate={{ strokeDashoffset: 0 }}
-                  transition={{
-                    duration: 1.8,
-                    delay: 0.35 + i * 0.16,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                />
-              ))}
-            </g>
-
-            {/* 3. Golden Shimmer Trail behind the soaring Cenderawasih */}
+            {/* 2. Golden Shimmer Trail behind the soaring Cenderawasih */}
             {!prefersReducedMotion && (
               <>
                 <motion.path
