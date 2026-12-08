@@ -151,7 +151,7 @@ export default function Navbar() {
       */}
       <div className="md:hidden sticky top-0 z-40 pointer-events-none">
         {/* Gradient safe-zone — covers the gap left/right of the compact pill */}
-        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#09090B] via-[#09090B]/80 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0E291B] via-[#0E291B]/80 to-transparent" />
 
         {/* Island container — centred, sits on top of the gradient */}
         <div className="relative flex justify-center pt-3 px-4">
@@ -160,7 +160,7 @@ export default function Navbar() {
               layout
               transition={{ type: "spring", stiffness: 340, damping: 30, mass: 0.9 }}
               onClick={() => !isExpanded && setIsExpanded(true)}
-              className={`pointer-events-auto flex items-center bg-[#141416] border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)] overflow-hidden ${
+              className={`pointer-events-auto flex items-center bg-[#0C2015]/95 backdrop-blur-xl border border-[#E9B83F]/20 shadow-[0_8px_32px_rgba(0,0,0,0.6)] overflow-hidden ${
                 isExpanded
                   ? "w-full max-w-sm justify-between px-4 py-2.5 rounded-[18px]"
                   : "w-fit px-4 py-2 rounded-full justify-center cursor-pointer"
@@ -174,7 +174,7 @@ export default function Navbar() {
                 className="flex items-center gap-2 shrink-0 focus:outline-none"
               >
                 <img
-                  src="/images/logo-pascal-xv-2.png"
+                  src="/images/logo-pascal-xv-final.png"
                   alt="Logo PASCAL XV"
                   className="w-6 h-6 object-contain"
                 />
@@ -208,8 +208,8 @@ export default function Navbar() {
       {/* DESKTOP: Floating Glass Pill (≥ md) — unchanged */}
       <div className="hidden md:block sticky top-3 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
         <header
-          className={`pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#1A1614]/85 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-300 ${
-            scrolled ? "border-[#E9B83F]/20" : ""
+          className={`pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#0D2318]/85 backdrop-blur-xl border border-[#E9B83F]/15 shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-300 ${
+            scrolled ? "border-[#E9B83F]/30 bg-[#0D2318]/95" : ""
           }`}
         >
           {/* Brand Logo + Title */}
@@ -218,7 +218,7 @@ export default function Navbar() {
             className="flex items-center gap-2.5 group focus:outline-none"
           >
             <img
-              src="/images/logo-pascal-xv-2.png"
+              src="/images/logo-pascal-xv-final.png"
               alt="Logo PASCAL XV"
               className="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform"
             />
@@ -290,7 +290,7 @@ export default function Navbar() {
       {/* ── Bottom Nav (Mobile Only) ────────────────────────────────────────── */}
       <nav
         aria-label="Navigasi Bawah"
-        className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#1A1614]/80 backdrop-blur-2xl border border-[#E9B83F]/15 shadow-[0_16px_40px_rgba(0,0,0,0.65)] px-2 py-2 flex items-center justify-around"
+        className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#0D2318]/90 backdrop-blur-2xl border border-[#E9B83F]/20 shadow-[0_16px_40px_rgba(0,0,0,0.65)] px-2 py-2 flex items-center justify-around"
       >
         {NAV_LINKS.map((link) => {
           const Icon = link.icon;

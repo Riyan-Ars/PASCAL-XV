@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --color-charcoal: #110F0E;
+  --color-charcoal: #0B1912;
+  --color-emerald-base: #0E291B;
   --color-emerald-dark: #163D29;
   --color-hijau-zamrud: #28734B;
+  --color-sogan-base: #2B110E;
   --color-sogan-dark: #4A1F1A;
   --color-merah-sogan: #8D3F35;
   --color-merah-saga: #C9362B;
@@ -15,6 +17,7 @@
 @theme inline {
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-outfit), var(--font-plus-jakarta), ui-sans-serif, sans-serif;
+  --font-cinzel: var(--font-cinzel), "Times New Roman", Georgia, serif;
 }
 
 html {
@@ -22,55 +25,55 @@ html {
 }
 
 body {
-  background-color: #09090B;
+  background-color: #0E291B;
   color: #F0DFC0;
   font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
-/* Clean dark base — no repeating pattern on page level */
-.bg-neo-nusantara {
-  background-color: #09090B;
+/* Main PASCAL XV Nusantara background:
+   Deep Hijau Zamrud (#0E291B) blended smoothly with dark Merah Sogan (#2B110E)
+   and a subtle Batik Kawung + Parang texture at 0.06 opacity. */
+.bg-pascal-heritage {
+  position: relative;
+  isolation: isolate;
+  background-color: #0E291B;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 10%, rgba(22, 61, 41, 0.65) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 50% at 85% 26%, rgba(43, 17, 14, 0.85) 0%, transparent 68%),
+    radial-gradient(ellipse 85% 55% at 50% 92%, rgba(43, 17, 14, 0.88) 0%, transparent 72%),
+    linear-gradient(168deg, #0E291B 0%, #0C2217 38%, #1C1310 72%, #2B110E 100%);
 }
 
-/* Kawung pattern kept for opt-in use (e.g. filter bar), but NOT applied page-wide */
-.bg-batik-kawung {
-  /* intentionally empty — pattern removed from page-level wrapper */
+.bg-pascal-heritage::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9B83F' stroke-width='0.85'%3E%3C!-- Kawung 4-petal motif --%3E%3Ccircle cx='40' cy='22' r='16'/%3E%3Ccircle cx='40' cy='58' r='16'/%3E%3Ccircle cx='22' cy='40' r='16'/%3E%3Ccircle cx='58' cy='40' r='16'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='%23E9B83F'/%3E%3C!-- Subtle diagonal Parang accent lines at corners --%3E%3Cpath d='M0 16 Q8 8 16 0 M64 80 Q72 72 80 64' stroke-width='0.75'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23E9B83F'/%3E%3Ccircle cx='80' cy='0' r='2' fill='%23E9B83F'/%3E%3Ccircle cx='0' cy='80' r='2' fill='%23E9B83F'/%3E%3Ccircle cx='80' cy='80' r='2' fill='%23E9B83F'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
 }
 
-/* Hero glow: radial Hijau Zamrud behind the logo area only.
-   Applied as a pseudo-element via .hero-glow class (added in HeroSection container div
-   or as an absolute layer inside the Hero). Used here for the HeroSection wrapper. */
+/* Hero focal atmosphere: warm Sogan & Emerald backlight behind the main emblem */
 .hero-bg {
   position: relative;
   isolation: isolate;
 }
+
 .hero-bg::before {
   content: "";
   position: absolute;
   inset: 0;
-  /* Soft Hijau Zamrud radial glow concentrated at top-center (behind logo) */
   background:
-    radial-gradient(ellipse 70% 55% at 50% 10%, rgba(40, 115, 75, 0.20) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-/* Very faint kawung pattern fade — only in the hero glow zone */
-.hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9B83F' stroke-width='0.9' stroke-opacity='1'%3E%3Ccircle cx='30' cy='15' r='12'/%3E%3Ccircle cx='30' cy='45' r='12'/%3E%3Ccircle cx='15' cy='30' r='12'/%3E%3Ccircle cx='45' cy='30' r='12'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23E9B83F' fill-opacity='1'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 60px 60px;
-  /* Radial mask: pattern visible only near top-center, fades to nothing below ~40% */
-  -webkit-mask-image: radial-gradient(ellipse 60% 45% at 50% 5%, black 0%, transparent 100%);
-  mask-image: radial-gradient(ellipse 60% 45% at 50% 5%, black 0%, transparent 100%);
-  opacity: 0.04;
+    radial-gradient(ellipse 60% 50% at 72% 42%, rgba(43, 17, 14, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 55% at 50% 18%, rgba(40, 115, 75, 0.22) 0%, transparent 72%);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Micro Batik Parang / Diamond weave for filter bar backdrop */
+/* Micro Batik weave for subtle card / tab accents */
 .bg-batik-micro {
   background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L22 12L12 22L2 12Z' fill='none' stroke='%23E9B83F' stroke-width='0.7' stroke-opacity='0.14'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%23E9B83F' fill-opacity='0.18'/%3E%3C/svg%3E");
   background-size: 24px 24px;
@@ -89,10 +92,10 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #110F0E;
+  background: #0E291B;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(240, 223, 192, 0.2);
+  background: rgba(240, 223, 192, 0.24);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {

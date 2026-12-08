@@ -147,7 +147,7 @@ export function NusantaraMandala() {
       {/* Outer Layer: 12-petal Bungong Jeumpa — CW 45s */}
       <motion.svg
         viewBox="0 0 200 200"
-        className="absolute w-72 h-72 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px]"
+        className="absolute w-72 h-72 sm:w-96 sm:h-96 lg:w-[490px] lg:h-[490px]"
         fill="none"
         animate={{ rotate: 360 }}
         transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
@@ -204,7 +204,7 @@ export function NusantaraMandala() {
       {/* Inner Layer: 8-point geometric star/mandala — CCW 30s */}
       <motion.svg
         viewBox="0 0 200 200"
-        className="absolute w-52 h-52 sm:w-60 sm:h-60 lg:w-[300px] lg:h-[300px]"
+        className="absolute w-56 h-56 sm:w-72 sm:h-72 lg:w-[350px] lg:h-[350px]"
         fill="none"
         animate={{ rotate: -360 }}
         transition={{ duration: 30, repeat: Infinity, ease: "linear" }}

@@ -11,13 +11,56 @@ export interface FaqItem {
   jawaban: string;
 }
 
+/**
+ * Konfigurasi 4 URL Spreadsheet / Link Form Rekap Pendaftaran per Jenjang.
+ * Panitia dapat mengganti masing-masing URL di bawah ini sesuai jenjang.
+ */
+export interface SpreadsheetJenjangConfig {
+  spreadsheet_sd_mi: string;
+  spreadsheet_smp_mts: string;
+  spreadsheet_sma_ma: string;
+  spreadsheet_umum: string;
+}
+
+export const SPREADSHEET_PENDAFTARAN: SpreadsheetJenjangConfig = {
+  spreadsheet_sd_mi:
+    "https://docs.google.com/spreadsheets/d/PLACEHOLDER_SPREADSHEET_SD_MI/edit?usp=sharing",
+  spreadsheet_smp_mts:
+    "https://docs.google.com/spreadsheets/d/PLACEHOLDER_SPREADSHEET_SMP_MTS/edit?usp=sharing",
+  spreadsheet_sma_ma:
+    "https://docs.google.com/spreadsheets/d/PLACEHOLDER_SPREADSHEET_SMA_MA/edit?usp=sharing",
+  spreadsheet_umum:
+    "https://docs.google.com/spreadsheets/d/PLACEHOLDER_SPREADSHEET_UMUM/edit?usp=sharing",
+};
+
+/**
+ * Konfigurasi Grup Komunitas & Saluran Informasi Resmi PASCAL XV.
+ * Digunakan pada banner CTA tepat di atas Footer.
+ */
+export interface KomunitasConfig {
+  judul: string;
+  subjudul: string;
+  grup_whatsapp_url: string;
+  saluran_info_url: string;
+}
+
+export const KOMUNITAS_PASCAL: KomunitasConfig = {
+  judul: "Bergabung ke Komunitas Resmi PASCAL XV",
+  subjudul:
+    "Dapatkan informasi teknis terbaru, pembaruan kuota cabang lomba, jadwal Technical Meeting, serta ruang tanya jawab langsung bersama panitia.",
+  grup_whatsapp_url:
+    "https://chat.whatsapp.com/PLACEHOLDER_GRUP_KOMUNITAS_PASCAL_XV",
+  saluran_info_url:
+    "https://whatsapp.com/channel/PLACEHOLDER_SALURAN_INFO_PASCAL_XV",
+};
+
 export const TIMELINE_PASCAL: TimelineItem[] = [
   {
     fase: "Fase 01",
     tanggal: "1 – 20 Januari 2027",
     judul: "Pembukaan Pendaftaran & Unduh Juknis",
     deskripsi:
-      "Pendaftaran seluruh cabang lomba dibuka secara daring melalui Google Form resmi PASCAL XV. Peserta wajib membaca Juknis masing-masing cabang.",
+      "Pendaftaran seluruh cabang lomba jenjang SD/MI, SMP/MTs, SMA/MA, dan Umum dibuka secara daring. Peserta wajib mempelajari Juknis masing-masing cabang.",
     status: "active",
   },
   {
@@ -50,12 +93,12 @@ export const FAQ_PASCAL: FaqItem[] = [
   {
     pertanyaan: "Siapa saja yang boleh mendaftar di PASCAL XV?",
     jawaban:
-      "PASCAL XV terbuka untuk siswa/siswi aktif tingkat SMP/MTs dan SMA/MA/SMK sederajat se-Provinsi Aceh, serta beberapa cabang lomba tingkat Nasional dan Umum (seperti Fotografi, Esai, Ranking 1, Baca Puisi, F2SN, dan PASCAL Band Competition).",
+      "PASCAL XV terbagi ke dalam 4 kategori jenjang: siswa/siswi aktif tingkat SD/MI, SMP/MTs, dan SMA/MA/SMK sederajat, serta kategori Umum untuk cabang lomba tingkat Provinsi Aceh maupun Nasional.",
   },
   {
     pertanyaan: "Bagaimana cara mendaftar cabang lomba?",
     jawaban:
-      "Klik kartu cabang lomba yang kamu minati pada bagian Cabang Lomba, baca seluruh syarat dan ketentuan, lalu klik tombol 'Daftar via Google Form' untuk mengisi formulir pendaftaran resmi.",
+      "Pilih tab jenjangmu (SD/MI, SMP/MTs, SMA/MA, atau Umum) pada bagian Cabang Lomba, klik kartu lomba untuk membaca syarat lengkap, lalu klik tombol pendaftaran resmi sesuai jenjang.",
   },
   {
     pertanyaan: "Apakah satu sekolah boleh mengirim lebih dari satu peserta atau tim?",
@@ -63,8 +106,8 @@ export const FAQ_PASCAL: FaqItem[] = [
       "Tergantung cabang lombanya. Pada cabang seperti Olimpiade dan C2FH jumlah peserta tidak dibatasi, sedangkan cabang beregu seperti PEDC, PIDC, Ratoh Jaroe, dan Tajhiz Mayyit dibatasi 1 tim per sekolah. Cek detail kuota pada masing-masing kartu lomba.",
   },
   {
-    pertanyaan: "Apakah informasi lomba di website ini bisa diakses dengan mudah lewat HP?",
+    pertanyaan: "Di mana peserta mendapatkan pengumuman terbaru setelah mendaftar?",
     jawaban:
-      "Ya! Website resmi PASCAL XV dirancang mobile-first sehingga tampilannya responsif dan nyaman diakses dari smartphone, tablet, maupun desktop.",
+      "Peserta dan pendamping sangat disarankan bergabung ke Grup Komunitas WhatsApp PASCAL XV melalui tombol komunitas di bagian bawah halaman ini untuk menerima pembaruan jadwal dan informasi Technical Meeting.",
   },
 ];

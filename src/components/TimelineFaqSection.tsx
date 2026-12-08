@@ -62,7 +62,7 @@ export default function TimelineFaqSection() {
                           <span className="relative inline-flex rounded-full h-4 w-4 bg-gradient-to-br from-[#EB7628] to-[#C9362B] ring-4 ring-[#C9362B]/30 shadow-[0_0_16px_rgba(235,118,40,0.85)]" />
                         </span>
                       ) : (
-                        <span className="h-3.5 w-3.5 rounded-full bg-[#110F0E] border-2 border-[#E9B83F]/50" />
+                        <span className="h-3.5 w-3.5 rounded-full bg-[#0E291B] border-2 border-[#E9B83F]/50" />
                       )}
                     </div>
 
@@ -144,10 +144,10 @@ export default function TimelineFaqSection() {
                   key={idx}
                   layout
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  className={`relative rounded-2xl bg-[#1A1614]/85 backdrop-blur-xl border overflow-hidden transition-all duration-300 ease-out ${
+                  className={`relative rounded-2xl bg-[#0B1F15]/90 backdrop-blur-xl border overflow-hidden transition-all duration-300 ease-out ${
                     isOpen
-                      ? "border-[#E9B83F]/60 shadow-[0_14px_36px_rgba(235,118,40,0.38)] scale-[1.01]"
-                      : "border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.3)] hover:border-white/20"
+                      ? "border-[#E9B83F]/60 shadow-[0_14px_36px_rgba(201,54,43,0.32)] scale-[1.01]"
+                      : "border-[#E9B83F]/15 shadow-[0_8px_24px_rgba(0,0,0,0.3)] hover:border-[#E9B83F]/35"
                   }`}
                 >
                   {/* Smooth Orange Gradient Overlay when active */}
