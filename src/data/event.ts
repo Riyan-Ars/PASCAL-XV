@@ -41,17 +41,14 @@ export interface KomunitasConfig {
   judul: string;
   subjudul: string;
   grup_whatsapp_url: string;
-  saluran_info_url: string;
+  saluran_info_url?: string;
 }
 
 export const KOMUNITAS_PASCAL: KomunitasConfig = {
   judul: "Bergabung ke Komunitas Resmi PASCAL XV",
   subjudul:
     "Dapatkan informasi teknis terbaru, pembaruan kuota cabang lomba, jadwal Technical Meeting, serta ruang tanya jawab langsung bersama panitia.",
-  grup_whatsapp_url:
-    "https://chat.whatsapp.com/PLACEHOLDER_GRUP_KOMUNITAS_PASCAL_XV",
-  saluran_info_url:
-    "https://whatsapp.com/channel/PLACEHOLDER_SALURAN_INFO_PASCAL_XV",
+  grup_whatsapp_url: "https://chat.whatsapp.com/DsgixfujdxXJoDYNhp6wiF",
 };
 
 export const TIMELINE_PASCAL: TimelineItem[] = [

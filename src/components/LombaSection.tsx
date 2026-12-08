@@ -162,6 +162,9 @@ export default function LombaSection() {
   const activeTabInfo =
     JENJANG_TABS.find((t) => t.key === activeTab) ?? JENJANG_TABS[0];
   const activeSpreadsheetUrl = getSpreadsheetByJenjang(activeTab);
+  const hasActiveSpreadsheet =
+    Boolean(activeSpreadsheetUrl) &&
+    !activeSpreadsheetUrl.includes("PLACEHOLDER_");
 
   return (
     <section id="cabang-lomba" className="relative py-14 sm:py-24">
@@ -280,16 +283,18 @@ export default function LombaSection() {
             </span>
           </p>
 
-          <a
-            href={activeSpreadsheetUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E9B83F] hover:text-[#FFF3A8] transition-colors w-fit"
-          >
-            <Table2 className="w-3.5 h-3.5 shrink-0" />
-            <span>Rekap &amp; Form Jenjang {activeTabInfo.label}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-          </a>
+          {hasActiveSpreadsheet && (
+            <a
+              href={activeSpreadsheetUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E9B83F] hover:text-[#FFF3A8] transition-colors w-fit"
+            >
+              <Table2 className="w-3.5 h-3.5 shrink-0" />
+              <span>Rekap &amp; Form Jenjang {activeTabInfo.label}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+            </a>
+          )}
         </div>
 
         {/* Cards Grid */}
@@ -430,15 +435,17 @@ export default function LombaSection() {
                   <span>Daftar Cabang Ini</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
-                <a
-                  href={activeSpreadsheetUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-2xl bg-[#163D29] hover:bg-[#1E5237] border border-[#28734B] text-[#F0DFC0] font-semibold text-sm transition-colors"
-                >
-                  <Table2 className="w-4 h-4 text-[#E9B83F]" />
-                  <span>Rekap {activeTab}</span>
-                </a>
+                {hasActiveSpreadsheet && (
+                  <a
+                    href={activeSpreadsheetUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-2xl bg-[#163D29] hover:bg-[#1E5237] border border-[#28734B] text-[#F0DFC0] font-semibold text-sm transition-colors"
+                  >
+                    <Table2 className="w-4 h-4 text-[#E9B83F]" />
+                    <span>Rekap {activeTab}</span>
+                  </a>
+                )}
                 <a
                   href={selectedLomba.link_juknis}
                   target="_blank"

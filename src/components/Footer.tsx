@@ -54,15 +54,17 @@ export default function Footer() {
                   <ArrowUpRight className="w-4 h-4 shrink-0" />
                 </a>
 
-                <a
-                  href={KOMUNITAS_PASCAL.saluran_info_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 py-3.5 rounded-2xl bg-[#C9362B] hover:bg-[#D93F33] text-white border border-[#E9B83F]/25 font-bold text-sm sm:text-base shadow-[0_10px_28px_rgba(0,0,0,0.4)] transition-all hover:-translate-y-0.5"
-                >
-                  <Megaphone className="w-4 h-4 text-[#FFF3A8] shrink-0" />
-                  <span>Saluran Informasi</span>
-                </a>
+                {KOMUNITAS_PASCAL.saluran_info_url && (
+                  <a
+                    href={KOMUNITAS_PASCAL.saluran_info_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 py-3.5 rounded-2xl bg-[#C9362B] hover:bg-[#D93F33] text-white border border-[#E9B83F]/25 font-bold text-sm sm:text-base shadow-[0_10px_28px_rgba(0,0,0,0.4)] transition-all hover:-translate-y-0.5"
+                  >
+                    <Megaphone className="w-4 h-4 text-[#FFF3A8] shrink-0" />
+                    <span>Saluran Informasi</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>

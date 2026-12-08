@@ -24,7 +24,7 @@ export interface LombaItem {
 }
 
 export const JUKNIS_UTAMA_URL =
-  "https://drive.google.com/drive/folders/pascal-xv-juknis-2026";
+  "https://drive.google.com/drive/folders/1F5GTNnkoo9tlMtOEMrLT6y9QQupFgN5X";
 
 export function getSpreadsheetByJenjang(jenjang: TingkatKategori): string {
   switch (jenjang) {
