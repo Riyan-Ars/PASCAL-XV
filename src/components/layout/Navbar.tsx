@@ -25,13 +25,17 @@ const NAV_LINKS = [
   { label: "FAQ", href: "#faq", icon: HelpCircle },
 ];
 
+const SECTION_IDS = ["faq", "dokumen", "timeline", "cabang-lomba", "beranda"];
+
 export default function Navbar() {
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
-  const [isInstalled, setIsInstalled] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia("(display-mode: standalone)").matches;
+  });
   const [activeHash, setActiveHash] = useState("#beranda");
   const [scrolled, setScrolled] = useState(false);
-  // Dynamic Island state: compact → expanded
   const [isExpanded, setIsExpanded] = useState(false);
   const isClickScrollingRef = useRef(false);
   const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -48,7 +52,6 @@ export default function Navbar() {
       setDeferredPrompt(null);
     };
 
-    // Auto-expand after 1.8s
     expandTimerRef.current = setTimeout(() => setIsExpanded(true), 1800);
 
     let ticking = false;
@@ -59,7 +62,6 @@ export default function Navbar() {
         const scrollY = window.scrollY;
         setScrolled(scrollY > 12);
 
-        // Expand on first scroll > 20px
         if (scrollY > 20) setIsExpanded(true);
 
         if (!isClickScrollingRef.current) {
@@ -72,21 +74,11 @@ export default function Navbar() {
           } else if (scrollY < 80) {
             setActiveHash("#beranda");
           } else {
-            const sections = [
-              "faq",
-              "dokumen",
-              "timeline",
-              "cabang-lomba",
-              "beranda",
-            ];
-            for (const id of sections) {
+            for (const id of SECTION_IDS) {
               const el = document.getElementById(id);
-              if (el) {
-                const rect = el.getBoundingClientRect();
-                if (rect.top <= 200) {
-                  setActiveHash(`#${id}`);
-                  break;
-                }
+              if (el && el.getBoundingClientRect().top <= 200) {
+                setActiveHash(`#${id}`);
+                break;
               }
             }
           }
@@ -94,13 +86,6 @@ export default function Navbar() {
         ticking = false;
       });
     };
-
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(display-mode: standalone)").matches
-    ) {
-      setIsInstalled(true);
-    }
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     window.addEventListener("appinstalled", handleAppInstalled);
@@ -149,24 +134,19 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ── Top Header ─────────────────────────────────────────────────────── */}
-
-      {/* MOBILE: Dynamic Island morphing pill (< md) */}
-      {/*
-        Outer wrapper: sticky + full-width gradient background that covers the
-        "empty" gap around the pill. Gradient fades from page bg (#09090B) at
-        the top to transparent at the bottom so it blends naturally.
-      */}
       <div className="md:hidden sticky top-0 z-40 pointer-events-none">
-        {/* Gradient safe-zone — covers the gap left/right of the compact pill */}
         <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0E291B] via-[#0E291B]/80 to-transparent" />
 
-        {/* Island container — centred, sits on top of the gradient */}
         <div className="relative flex justify-center pt-3 px-4">
           <LayoutGroup id="dynamic-island">
             <motion.div
               layout
-              transition={{ type: "spring", stiffness: 340, damping: 30, mass: 0.9 }}
+              transition={{
+                type: "spring",
+                stiffness: 340,
+                damping: 30,
+                mass: 0.9,
+              }}
               onClick={() => !isExpanded && setIsExpanded(true)}
               className={`pointer-events-auto flex items-center bg-[#0C2015]/95 backdrop-blur-xl border border-[#E9B83F]/20 shadow-[0_8px_32px_rgba(0,0,0,0.6)] overflow-hidden ${
                 isExpanded
@@ -174,7 +154,6 @@ export default function Navbar() {
                   : "w-fit px-4 py-2 rounded-full justify-center cursor-pointer"
               }`}
             >
-              {/* Logo + Brand — always visible, layout-animated */}
               <motion.a
                 layout="position"
                 href="#beranda"
@@ -182,7 +161,7 @@ export default function Navbar() {
                 className="flex items-center gap-2 shrink-0 focus:outline-none"
               >
                 <img
-                  src="/images/logo-pascal-xv-final.png?v=2"
+                  src="/images/logo-pascal-xv.png"
                   alt="Logo PASCAL XV"
                   className="w-6 h-6 object-contain"
                 />
@@ -191,14 +170,21 @@ export default function Navbar() {
                 </span>
               </motion.a>
 
-              {/* Right side: Install App button — only when PWA prompt available */}
               {deferredPrompt && !isInstalled && (
                 <motion.button
                   layout="position"
                   key="install-btn"
                   initial={{ opacity: 0, scale: 0.75 }}
-                  animate={isExpanded ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.75 }}
-                  transition={{ duration: 0.2, delay: isExpanded ? 0.14 : 0, ease: [0.22, 1, 0.36, 1] }}
+                  animate={
+                    isExpanded
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.75 }
+                  }
+                  transition={{
+                    duration: 0.2,
+                    delay: isExpanded ? 0.14 : 0,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   type="button"
                   onClick={handleInstallClick}
                   className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#28734B]/20 border border-[#28734B]/40 text-[#4ADE80] text-[11px] font-semibold cursor-pointer hover:bg-[#28734B]/30 transition-colors"
@@ -213,20 +199,18 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* DESKTOP: Floating Glass Pill (≥ md) — unchanged */}
       <div className="hidden md:block sticky top-3 z-40 px-4 sm:px-6 lg:px-8 pointer-events-none">
         <header
           className={`pointer-events-auto max-w-6xl mx-auto rounded-full bg-[#0D2318]/85 backdrop-blur-xl border border-[#E9B83F]/15 shadow-[0_12px_40px_rgba(0,0,0,0.45)] px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between transition-all duration-300 ${
             scrolled ? "border-[#E9B83F]/30 bg-[#0D2318]/95" : ""
           }`}
         >
-          {/* Brand Logo + Title */}
           <a
             href="#beranda"
             className="flex items-center gap-2.5 group focus:outline-none"
           >
             <img
-              src="/images/logo-pascal-xv-final.png?v=2"
+              src="/images/logo-pascal-xv.png"
               alt="Logo PASCAL XV"
               className="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform"
             />
@@ -235,7 +219,6 @@ export default function Navbar() {
             </span>
           </a>
 
-          {/* Desktop Nav Links */}
           <nav className="flex items-center gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeHash === link.href;
@@ -268,7 +251,6 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Actions */}
           <div className="flex items-center gap-2">
             {deferredPrompt && !isInstalled && (
               <motion.button
@@ -283,7 +265,6 @@ export default function Navbar() {
               </motion.button>
             )}
 
-            {/* Daftar CTA */}
             <a
               href="#cabang-lomba"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#C9362B] to-[#EB7628] text-white text-xs sm:text-sm font-bold shadow-[0_0_20px_rgba(201,54,43,0.4)] transition-all hover:scale-[1.03]"
@@ -295,7 +276,6 @@ export default function Navbar() {
         </header>
       </div>
 
-      {/* ── Bottom Nav (Mobile Only) ────────────────────────────────────────── */}
       <nav
         aria-label="Navigasi Bawah"
         className="md:hidden fixed bottom-4 left-4 right-4 z-40 rounded-2xl bg-[#0D2318]/90 backdrop-blur-2xl border border-[#E9B83F]/20 shadow-[0_16px_40px_rgba(0,0,0,0.65)] px-2 py-2 flex items-center justify-around"

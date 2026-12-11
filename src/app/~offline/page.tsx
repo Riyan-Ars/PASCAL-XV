@@ -3,7 +3,7 @@ import { WifiOff, Home } from "lucide-react";
 
 export default function OfflinePage() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-neo-nusantara text-[#F0DFC0] px-6 py-12">
+    <main className="min-h-screen flex items-center justify-center bg-pascal-heritage text-[#F0DFC0] px-6 py-12">
       <div className="max-w-md w-full bg-white/[0.05] backdrop-blur-xl border border-white/15 rounded-3xl p-8 text-center shadow-2xl">
         <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-[#C9362B]/20 border border-[#C9362B]/40 flex items-center justify-center text-[#C9362B]">
           <WifiOff className="w-8 h-8" />

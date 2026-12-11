@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PASCAL XV
 
-## Getting Started
+Portal informasi dan pendaftaran resmi **PASCAL XV (Parade of Art, Science and Religion)** — kompetisi tahunan pelajar tingkat SMP/MTs, SMA/MA/SMK, serta kategori Umum yang diselenggarakan oleh **SMAN 10 Fajar Harapan Banda Aceh**.
 
-First, run the development server:
+Tema penyelenggaraan tahun ini adalah *Nusantara Vibrant Heritage* dengan rangkaian kegiatan berlangsung pada **12 Desember 2026 – 25 Januari 2027**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Arsitektur & Teknologi
+
+- **Framework**: Next.js 16 (App Router) & React 19
+- **Bahasa**: TypeScript 5
+- **Styling**: Tailwind CSS v4
+- **Animasi**: Framer Motion
+- **PWA / Offline Cache**: Serwist (`@serwist/next`)
+
+## Struktur Direktori
+
+```text
+.
+├── public/
+│   ├── docs/               # Berkas PDF resmi (Buku Juknis, Susunan Acara, Orisinalitas)
+│   ├── icons/              # Ikon manifest PWA
+│   ├── images/             # Aset gambar & logo resmi PASCAL XV
+│   └── manifest.json
+├── src/
+│   ├── app/
+│   │   ├── api/dokumen/    # Route handler unduhan & pratinjau berkas PDF/PNG
+│   │   ├── ~offline/       # Halaman fallback saat perangkat luring
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   └── sw.ts           # Konfigurasi service worker Serwist
+│   ├── components/
+│   │   ├── layout/         # Navbar, Footer, dan SplashScreen
+│   │   ├── sections/       # Hero, Lomba, Timeline, Dokumen, FAQ, dan Community
+│   │   └── ui/             # Ornamen vektor Nusantara
+│   └── data/
+│       ├── event.ts        # Konfigurasi jadwal timeline, berkas dokumen, FAQ, & komunitas
+│       └── lomba.ts        # Data 29 cabang lomba beserta link pendaftaran & juknis
+└── next.config.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Panduan Pembaruan Konten
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Seluruh data acara dipisahkan dari komponen tampilan agar panitia dapat memperbarui informasi tanpa mengubah kode antarmuka:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Cabang Lomba, Link Google Form, & Juknis per Lomba**: ubah daftar `DAFTAR_LOMBA` pada `src/data/lomba.ts`.
+- **Jadwal Timeline**: ubah rentang waktu ISO WIB (`mulai` dan `selesai`) pada `TIMELINE_PASCAL` di `src/data/event.ts`. Status fase (*Tahap Berikutnya*, *Sedang Berjalan*, dan *Selesai*) dihitung otomatis berdasarkan waktu berjalan.
+- **Berkas Unduhan Resmi**: ganti file PDF pada `public/docs/` atau sesuaikan daftarnya di `DOKUMEN_PASCAL` (`src/data/event.ts`) serta `src/app/api/dokumen/[slug]/route.ts`.
+- **Tautan Komunitas WhatsApp & Rekap**: sesuaikan `KOMUNITAS_PASCAL` dan `SPREADSHEET_PENDAFTARAN` di `src/data/event.ts`.
 
-## Learn More
+## Pengembangan Lokal
 
-To learn more about Next.js, take a look at the following resources:
+Pastikan Node.js 20+ telah terpasang, kemudian jalankan:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Aplikasi dapat diakses melalui `http://localhost:3000`.
 
-## Deploy on Vercel
+Untuk memeriksa kualitas kode dan menjalankan *build* produksi:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+Panitia Pelaksana PASCAL XV — SMAN 10 Fajar Harapan Banda Aceh.  
+Developed by **Rynars**.

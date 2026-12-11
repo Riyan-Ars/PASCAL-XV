@@ -51,7 +51,7 @@ function resolveDoc(slug: string): DocMeta | null {
           process.cwd(),
           "public",
           "images",
-          "logo-pascal-xv-final.png"
+          "logo-pascal-xv.png"
         ),
         filename: "Logo-Resmi-PASCAL-XV.png",
         contentType: "image/png",

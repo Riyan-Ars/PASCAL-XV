@@ -40,7 +40,7 @@ export function getSpreadsheetByJenjang(jenjang: TingkatKategori): string {
 }
 
 export const DAFTAR_LOMBA: LombaItem[] = [
-  // ── 1. TINGKAT SMP/MTs (12 LOMBA) ──────────────────────────────────────────
+  // SMP/MTs (12 cabang)
   {
     id: "komsi-smp",
     nama: "Kompetisi Sains dan Inggris (KOMSI)",
@@ -288,7 +288,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "https://drive.google.com/file/d/1zlA4YxuHeo-p3xxrjitqRt-end8tyoaF/view?usp=drive_link",
   },
 
-  // ── 2. TINGKAT SMA/MA/SMK (11 LOMBA) ───────────────────────────────────────
+  // SMA/MA/SMK (11 cabang)
   {
     id: "c2fh-sma",
     nama: "Counting Contest Fajar Harapan (C2FH)",
@@ -514,7 +514,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "https://drive.google.com/file/d/1tysCCcHiWGY55Y7EkjEMB5sKXo9FpWdg/view?usp=drivesdk",
   },
 
-  // ── 3. TINGKAT SMP/MTs & SMA/MA/SMK GABUNGAN (3 LOMBA) ─────────────────────
+  // Gabungan SMP/MTs & SMA/MA/SMK (3 cabang)
   {
     id: "trivia-quiz-gabungan",
     nama: "Trivia Quiz",
@@ -576,7 +576,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "https://drive.google.com/file/d/1YSCtUAMPwpal3a9GuKN066p46i51nuDq/view?usp=drivesdk",
   },
 
-  // ── 4. TINGKAT UMUM (3 LOMBA) ──────────────────────────────────────────────
+  // Umum (3 cabang)
   {
     id: "band-umum",
     nama: "Band",

@@ -31,10 +31,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Main PASCAL XV Nusantara background:
-   Pure sideways (menyamping kiri-ke-kanan, 90deg) blend from rich Hijau Zamrud
-   (#0F3120 / #0E291B) on the left-center to dark Merah Sogan (#2B110E) on the right.
-   100% consistent vertically from Beranda through Cabang Lomba, Timeline, and FAQ. */
 .bg-pascal-heritage {
   position: relative;
   isolation: isolate;
@@ -53,20 +49,18 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9B83F' stroke-width='0.85'%3E%3C!-- Kawung 4-petal motif --%3E%3Ccircle cx='40' cy='22' r='16'/%3E%3Ccircle cx='40' cy='58' r='16'/%3E%3Ccircle cx='22' cy='40' r='16'/%3E%3Ccircle cx='58' cy='40' r='16'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='%23E9B83F'/%3E%3C!-- Subtle diagonal Parang accent lines at corners --%3E%3Cpath d='M0 16 Q8 8 16 0 M64 80 Q72 72 80 64' stroke-width='0.75'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23E9B83F'/%3E%3Ccircle cx='80' cy='0' r='2' fill='%23E9B83F'/%3E%3Ccircle cx='0' cy='80' r='2' fill='%23E9B83F'/%3E%3Ccircle cx='80' cy='80' r='2' fill='%23E9B83F'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E9B83F' stroke-width='0.85'%3E%3Ccircle cx='40' cy='22' r='16'/%3E%3Ccircle cx='40' cy='58' r='16'/%3E%3Ccircle cx='22' cy='40' r='16'/%3E%3Ccircle cx='58' cy='40' r='16'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='%23E9B83F'/%3E%3Cpath d='M0 16 Q8 8 16 0 M64 80 Q72 72 80 64' stroke-width='0.75'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23E9B83F'/%3E%3Ccircle cx='80' cy='0' r='2' fill='%23E9B83F'/%3E%3Ccircle cx='0' cy='80' r='2' fill='%23E9B83F'/%3E%3Ccircle cx='80' cy='80' r='2' fill='%23E9B83F'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 80px 80px;
   opacity: 0.06;
   pointer-events: none;
   z-index: -1;
 }
 
-/* Hero wrapper */
 .hero-bg {
   position: relative;
   isolation: isolate;
 }
 
-/* Micro Batik weave for subtle card / tab accents */
 .bg-batik-micro {
   background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L22 12L12 22L2 12Z' fill='none' stroke='%23E9B83F' stroke-width='0.7' stroke-opacity='0.14'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%23E9B83F' fill-opacity='0.18'/%3E%3C/svg%3E");
   background-size: 24px 24px;
@@ -80,7 +74,6 @@ body {
   scrollbar-width: none;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }

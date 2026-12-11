@@ -18,7 +18,7 @@ import {
   type LombaItem,
   type TingkatKategori,
 } from "@/data/lomba";
-import { NusantaraDivider } from "@/components/NusantaraOrnaments";
+import { NusantaraDivider } from "@/components/ui/NusantaraOrnaments";
 
 const JENJANG_TABS: { key: TingkatKategori; label: string; desc: string }[] = [
   { key: "SMP/MTs", label: "SMP/MTs", desc: "SMP / Madrasah Tsanawiyah Sederajat" },

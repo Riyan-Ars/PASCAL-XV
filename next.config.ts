@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/dokumen/[slug]": [
       "./public/docs/**/*",
-      "./public/images/logo-pascal-xv-final.png",
+      "./public/images/logo-pascal-xv.png",
     ],
   },
 };
