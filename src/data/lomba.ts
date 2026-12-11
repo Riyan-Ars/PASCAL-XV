@@ -60,7 +60,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Melampirkan kartu pelajar atau surat keterangan aktif dari sekolah serta mematuhi ketentuan pada Juknis.",
     ],
     link_gform: "https://forms.gle/fnsgq2PHebAxspRr6",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1uHY-IzxciM0dO9AHXwyYHtciKcIh7eHV/view?usp=drive_link",
   },
   {
     id: "c2fh-smp",
@@ -80,7 +81,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Menilai kecepatan sekaligus ketepatan dalam menyelesaikan soal berhitung beruntun.",
     ],
     link_gform: "https://forms.gle/MEx5PuMiC7Q6MD718",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1on3PzYnlviKhToRyzW02GdOqzktdjTtr/view?usp=drive_link",
   },
   {
     id: "mtq-smp",
@@ -101,7 +103,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Maqra' bacaan mengacu pada ketentuan dalam Juknis.",
     ],
     link_gform: "https://forms.gle/XbvLkxqPqZeYvPTRA",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1QHPrmwlD9-UiwSvmt8z4McBmaEJIXRuC/view?usp=drive_link",
   },
   {
     id: "mhq-3-juz-smp",
@@ -121,7 +124,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Menguasai hafalan 3 Juz sesuai ketentuan Juknis (tahfidz, tajwid, dan fashahah).",
     ],
     link_gform: "https://forms.gle/W5nWJnYNThMMCFAZ9",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1RejI169xt_vjyMhx3zZbEDEw8E5k0G_u/view?usp=drive_link",
   },
   {
     id: "english-speech-smp",
@@ -140,7 +144,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Durasi pidato dan pilihan topik mengikuti ketentuan pada Juknis.",
     ],
     link_gform: "https://forms.gle/mzJJie3NT5AYQEgQA",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1k9kmbGUwUrrFtfbxnxCZcFTmGn6JQJla/view?usp=drive_link",
   },
   {
     id: "pidato-bahasa-aceh-smp",
@@ -159,7 +164,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Menggunakan Bahasa Aceh yang baik, santun, dan sesuai tema pada Juknis.",
     ],
     link_gform: "https://forms.gle/7b9gf1JuNmhJAwoe7",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1vZP469GrhGmCAzdSPN3eGOJQwUZqEgbG/view?usp=drive_link",
   },
   {
     id: "story-telling-smp",
@@ -178,7 +184,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Diperbolehkan membawa properti pendukung yang aman sesuai ketentuan Juknis.",
     ],
     link_gform: "https://forms.gle/CaDWibb4E2fno7kp6",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1JZep5eYomzD5skiqPdUUHVVGjU2FRPmb/view?usp=drive_link",
   },
   {
     id: "spelling-bee-smp",
@@ -197,7 +204,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Terdiri dari babak penyisihan dan babak final lisan di atas panggung.",
     ],
     link_gform: "https://forms.gle/AVQKULMSNTyKej5e9",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1DhZI_7Wth8ehmC6HP5Wt2-f6vczsGQ9v/view?usp=drive_link",
   },
   {
     id: "vocal-solo-smp",
@@ -216,7 +224,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Membawakan lagu sesuai daftar lagu resmi pada Juknis PASCAL XV.",
     ],
     link_gform: "https://forms.gle/u3PeFKriiMchgP5i9",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1tR0T6VMmdEahNo9IJtuQ5k_GS9f_EDra/view?usp=drive_link",
   },
   {
     id: "baca-puisi-smp",
@@ -235,7 +244,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Jumlah peserta tidak dibatasi.",
     ],
     link_gform: "https://forms.gle/x8uyou37dnqDpoWE6",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1T8xTsT6AL2Oe235x8QcF2lidS9spsmbc/view?usp=sharing",
   },
   {
     id: "ratoh-jaroe-smp",
@@ -254,7 +264,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Mengenakan busana tari tradisional Aceh yang sopan dan serasi.",
     ],
     link_gform: "https://forms.gle/RFnjnEQZGkQDd7XeA",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1RO8GPurs3oLt0bTY3vrW0HqnPa3_cxZL/view?usp=drive_link",
   },
   {
     id: "cerdas-cermat-smp",
@@ -273,7 +284,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Materi mencakup Agama, Matematika, IPA, dan Bahasa Inggris.",
     ],
     link_gform: "https://forms.gle/BxNTS7uNsH9SniZ4A",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1zlA4YxuHeo-p3xxrjitqRt-end8tyoaF/view?usp=drive_link",
   },
 
   // ── 2. TINGKAT SMA/MA/SMK (11 LOMBA) ───────────────────────────────────────
@@ -295,7 +307,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Menilai kecepatan sekaligus ketepatan dalam menyelesaikan soal berhitung beruntun.",
     ],
     link_gform: "https://forms.gle/zwRV6MFGdni2Ldob7",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1ZK5EU5VkRqRu1F4fPYzA35IZ12Q73xmV/view?usp=drivesdk",
   },
   {
     id: "vocal-solo-sma",
@@ -314,7 +327,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Membawakan lagu sesuai daftar lagu resmi pada Juknis PASCAL XV.",
     ],
     link_gform: "https://forms.gle/ZsiLRbVM2uTgQQ7M7",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1maj6RZ0w5sWlVAwfbCzHWnCmmyvsTARg/view?usp=drivesdk",
   },
   {
     id: "pedc-sma",
@@ -334,7 +348,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Menggunakan format debat standar parlementer sesuai Juknis PEDC.",
     ],
     link_gform: "https://forms.gle/BBHAFFG3nxb1QB1GA",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/10PQojbMg_OZ0kWIziULsPG-n8IsOsCHj/view?usp=drivesdk",
   },
   {
     id: "pidc-sma",
@@ -354,7 +369,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Mosi debat meliputi isu sosial, pendidikan, budaya Nusantara, dan kebijakan publik.",
     ],
     link_gform: "https://forms.gle/iJ5bbGXWKXRwjFf57",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/15r0FxaPuaXjurVWrk4NZflVFcEIT0_2Y/view?usp=drivesdk",
   },
   {
     id: "film-pendek-sma",
@@ -374,7 +390,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Durasi serta teknis pengumpulan karya mengacu pada Juknis PASCAL XV.",
     ],
     link_gform: "https://forms.gle/C6oTDF93t7PDgMkF8",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1D1Z5hVWxdsYA_52fQqFEkbp-qKcSN2zn/view?usp=drivesdk",
   },
   {
     id: "ratoh-jaroe-sma",
@@ -393,7 +410,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Mengenakan busana tari tradisional Aceh yang sopan dan serasi.",
     ],
     link_gform: "https://forms.gle/wzdN62ZbZc3cdXrUA",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1utbssgAy2A-wdyqa4ZmCMhAL3h0oLlO5/view?usp=drivesdk",
   },
   {
     id: "syarhil-quran-sma",
@@ -412,7 +430,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Tema syarahan mengacu pada daftar tema di Juknis.",
     ],
     link_gform: "https://forms.gle/vi1MarzPBNsEdx2s5",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/19ysO-5vztB2Did0CD8GDZqA5Fn3bXYZv/view?usp=drivesdk",
   },
   {
     id: "tajhiz-mayit-sma",
@@ -431,7 +450,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Wajib mengikuti Technical Meeting untuk penjelasan perlengkapan dan urutan tampil.",
     ],
     link_gform: "https://forms.gle/JBQsBPzHM6h3USAr9",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1_salDPMKUUxmMePMMf238KozyCRAV2xB/view?usp=drivesdk",
   },
   {
     id: "rapai-geleng-sma",
@@ -450,7 +470,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Membawa alat musik rapa'i masing-masing tim.",
     ],
     link_gform: "https://forms.gle/DotuzvJJS3p3MgUf6",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1WeDvsc7qDOLSjVQ6m6cUqS-Fyhx4208H/view?usp=drivesdk",
   },
   {
     id: "cerdas-cermat-sma",
@@ -469,7 +490,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Materi mencakup Agama, Matematika, IPA, dan Bahasa Inggris.",
     ],
     link_gform: "https://forms.gle/AjXjZgXb8WiWdwVv6",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/12e-CCeb4Nv6iLXmvN7nBBle-a6z6x4sM/view?usp=drivesdk",
   },
   {
     id: "tenis-meja-sma",
@@ -488,7 +510,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Menggunakan pakaian olahraga lengkap dan membawa bet pribadi.",
     ],
     link_gform: "https://forms.gle/gwgxk7ZvLM4V67Ds6",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1tysCCcHiWGY55Y7EkjEMB5sKXo9FpWdg/view?usp=drivesdk",
   },
 
   // ── 3. TINGKAT SMP/MTs & SMA/MA/SMK GABUNGAN (3 LOMBA) ─────────────────────
@@ -509,7 +532,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Membawa perangkat smartphone/gadget dengan koneksi stabil sesuai arahan panitia.",
     ],
     link_gform: "https://forms.gle/BHvPs8ze9xAEay8c8",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1Of7AjghqbTViJzNpu1xipiIVl0UTHnoF/view?usp=drivesdk",
   },
   {
     id: "ranking-1-gabungan",
@@ -528,7 +552,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Peserta mengikuti sistem eliminasi langsung sesuai peraturan pada Juknis PASCAL XV.",
     ],
     link_gform: "https://forms.gle/YVSniCmSFckVD7gJ7",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1XeuvuS-_HCbNrxeKqP0WxuNDcpbr6BPo/view?usp=drivesdk",
   },
   {
     id: "desain-poster-gabungan",
@@ -547,7 +572,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Format ukuran dan pengumpulan file karya mengacu pada Juknis PASCAL XV.",
     ],
     link_gform: "https://forms.gle/8EfYk1HRTBkWQfsRA",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1YSCtUAMPwpal3a9GuKN066p46i51nuDq/view?usp=drivesdk",
   },
 
   // ── 4. TINGKAT UMUM (3 LOMBA) ──────────────────────────────────────────────
@@ -569,7 +595,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Membawakan lagu sesuai ketentuan teknis pada Juknis PASCAL XV.",
     ],
     link_gform: "https://forms.gle/5nV9RJnAtZ3PcvVw6",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1RlmP-R2VUD-mA8yx7UyjGAYMlAQ6-CFZ/view?usp=drivesdk",
   },
   {
     id: "esai-umum",
@@ -589,7 +616,8 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Naskah orisinal, bebas plagiarisme, dan ditulis sesuai sistematika pada Juknis.",
     ],
     link_gform: "https://forms.gle/z2pL5bQZDqqxN2LF7",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/1_ae4I93i5AUoW02fN6dxH4bttUNcUtPI/view?usp=drivesdk",
   },
   {
     id: "fotografi-umum",
@@ -608,6 +636,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Karya foto orisinal, belum pernah menjuarai lomba lain, dan menyertakan deskripsi karya sesuai Juknis.",
     ],
     link_gform: "https://forms.gle/ySFyWRprX3by3gNJA",
-    link_juknis: JUKNIS_UTAMA_URL,
+    link_juknis:
+      "https://drive.google.com/file/d/155YqkWMa7YM-pD-JKh8MlVvUiG3z7Vn-/view?usp=drivesdk",
   },
 ];
