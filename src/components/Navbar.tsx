@@ -8,6 +8,7 @@ import {
   Home,
   Trophy,
   Calendar,
+  FileDown,
   HelpCircle,
 } from "lucide-react";
 
@@ -20,6 +21,7 @@ const NAV_LINKS = [
   { label: "Beranda", href: "#beranda", icon: Home },
   { label: "Cabang Lomba", href: "#cabang-lomba", icon: Trophy },
   { label: "Timeline", href: "#timeline", icon: Calendar },
+  { label: "Dokumen", href: "#dokumen", icon: FileDown },
   { label: "FAQ", href: "#faq", icon: HelpCircle },
 ];
 
@@ -70,7 +72,13 @@ export default function Navbar() {
           } else if (scrollY < 80) {
             setActiveHash("#beranda");
           } else {
-            const sections = ["faq", "timeline", "cabang-lomba", "beranda"];
+            const sections = [
+              "faq",
+              "dokumen",
+              "timeline",
+              "cabang-lomba",
+              "beranda",
+            ];
             for (const id of sections) {
               const el = document.getElementById(id);
               if (el) {
@@ -174,7 +182,7 @@ export default function Navbar() {
                 className="flex items-center gap-2 shrink-0 focus:outline-none"
               >
                 <img
-                  src="/images/logo-pascal-xv-final.png"
+                  src="/images/logo-pascal-xv-final.png?v=2"
                   alt="Logo PASCAL XV"
                   className="w-6 h-6 object-contain"
                 />
@@ -218,7 +226,7 @@ export default function Navbar() {
             className="flex items-center gap-2.5 group focus:outline-none"
           >
             <img
-              src="/images/logo-pascal-xv-final.png"
+              src="/images/logo-pascal-xv-final.png?v=2"
               alt="Logo PASCAL XV"
               className="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform"
             />

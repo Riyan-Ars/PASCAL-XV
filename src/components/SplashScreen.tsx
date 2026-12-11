@@ -447,7 +447,7 @@ export default function SplashScreen({ onFinished }: SplashScreenProps) {
                 }}
               />
               <img
-                src="/images/logo-pascal-xv-final.png"
+                src="/images/logo-pascal-xv-final.png?v=2"
                 alt="Logo Resmi PASCAL XV"
                 className="relative w-40 h-40 sm:w-48 sm:h-48 object-contain drop-shadow-[0_14px_30px_rgba(0,0,0,0.75)]"
               />

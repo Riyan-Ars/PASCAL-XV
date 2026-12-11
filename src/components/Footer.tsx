@@ -80,7 +80,7 @@ export default function Footer() {
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-11 h-11 rounded-xl bg-[#123121]/80 border border-[#E9B83F]/25 p-1 overflow-hidden shrink-0">
                   <img
-                    src="/images/logo-pascal-xv-final.png"
+                    src="/images/logo-pascal-xv-final.png?v=2"
                     alt="Logo PASCAL XV"
                     className="w-full h-full object-contain"
                   />
@@ -129,6 +129,14 @@ export default function Footer() {
                     className="hover:text-white transition-colors"
                   >
                     Timeline Kegiatan
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#dokumen"
+                    className="hover:text-white transition-colors"
+                  >
+                    Unduh Dokumen Resmi
                   </a>
                 </li>
                 <li>

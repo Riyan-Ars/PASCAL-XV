@@ -106,7 +106,7 @@ export default function HeroSection() {
                 className="relative z-10 w-64 h-64 sm:w-80 sm:h-80 lg:w-[440px] lg:h-[440px] max-w-full mx-auto flex items-center justify-center cursor-pointer"
               >
                 <img
-                  src="/images/logo-pascal-xv-final.png"
+                  src="/images/logo-pascal-xv-final.png?v=2"
                   alt="Logo Resmi PASCAL XV — Nusantara Vibrant Heritage"
                   className="w-full h-full object-contain drop-shadow-[0_22px_40px_rgba(0,0,0,0.78)]"
                 />
@@ -225,7 +225,7 @@ export default function HeroSection() {
               >
                 <div className="pointer-events-none absolute inset-0 bg-batik-micro opacity-30" />
                 <p className="relative font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
-                  Feb &apos;27
+                  Jan &apos;27
                 </p>
                 <p className="relative text-[11px] sm:text-xs font-medium text-[#F0DFC0]/85 mt-1.5">
                   Pelaksanaan

@@ -1,6 +1,5 @@
 import { defaultCache } from "@serwist/next/worker";
-import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
-import { Serwist } from "serwist";
+import { NetworkOnly, type PrecacheEntry, type SerwistGlobalConfig, Serwist } from "serwist";
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -15,12 +14,32 @@ const serwist = new Serwist({
   skipWaiting: true,
   clientsClaim: true,
   navigationPreload: true,
-  runtimeCaching: defaultCache,
+  runtimeCaching: [
+    {
+      matcher({ url }) {
+        return (
+          url.pathname.startsWith("/docs/") ||
+          url.pathname.startsWith("/api/dokumen/") ||
+          url.pathname.endsWith(".pdf")
+        );
+      },
+      handler: new NetworkOnly(),
+    },
+    ...defaultCache,
+  ],
   fallbacks: {
     entries: [
       {
         url: "/~offline",
         matcher({ request }) {
+          const { pathname } = new URL(request.url);
+          if (
+            pathname.startsWith("/api/") ||
+            pathname.startsWith("/docs/") ||
+            pathname.endsWith(".pdf")
+          ) {
+            return false;
+          }
           return request.destination === "document";
         },
       },

@@ -3,13 +3,65 @@ export interface TimelineItem {
   tanggal: string;
   judul: string;
   deskripsi: string;
-  status: "active" | "upcoming";
+  /** ISO 8601 WIB (+07:00) waktu mulai fase */
+  mulai: string;
+  /** ISO 8601 WIB (+07:00) waktu berakhir fase */
+  selesai: string;
 }
 
 export interface FaqItem {
   pertanyaan: string;
   jawaban: string;
 }
+
+export interface DokumenItem {
+  id: string;
+  judul: string;
+  kategori: string;
+  deskripsi: string;
+  info_file: string;
+  download_url: string;
+  view_url: string;
+  download_filename: string;
+  utama?: boolean;
+}
+
+export const DOKUMEN_PASCAL: DokumenItem[] = [
+  {
+    id: "buku-juknis",
+    judul: "Buku Juknis PASCAL XV",
+    kategori: "Dokumen Utama",
+    deskripsi:
+      "Buku petunjuk teknis resmi berisi syarat peserta, mekanisme perlombaan, kriteria penilaian, dan narahubung (CP) seluruh 29 cabang lomba.",
+    info_file: "PDF · 81 Halaman · 979 KB",
+    download_url: "/api/dokumen/buku-juknis",
+    view_url: "/docs/buku-juknis-pascal-xv.pdf",
+    download_filename: "Buku-Juknis-PASCAL-XV.pdf",
+    utama: true,
+  },
+  {
+    id: "susunan-acara",
+    judul: "Susunan Acara PASCAL XV",
+    kategori: "Rundown Kegiatan",
+    deskripsi:
+      "Jadwal kegiatan harian lengkap mulai Pembukaan Day 1 (Kamis, 21 Januari 2027) hingga Penutupan Day 5 (Senin, 25 Januari 2027).",
+    info_file: "PDF · 3 Halaman · 294 KB",
+    download_url: "/api/dokumen/susunan-acara",
+    view_url: "/docs/susunan-acara-pascal-xv.pdf",
+    download_filename: "Susunan-Acara-PASCAL-XV.pdf",
+  },
+  {
+    id: "lembar-orisinalitas",
+    judul: "Lembar Pernyataan Orisinalitas Karya",
+    kategori: "Berkas Wajib Karya",
+    deskripsi:
+      "Format surat pernyataan keaslian karya bermaterai Rp10.000 untuk peserta cabang Film Pendek, Desain Poster, Esai, dan Fotografi.",
+    info_file: "PDF · 1 Halaman · 213 KB",
+    download_url: "/api/dokumen/lembar-orisinalitas",
+    view_url: "/docs/lembar-pernyataan-orisinalitas-karya-pascal-xv.pdf",
+    download_filename: "Lembar-Pernyataan-Orisinalitas-Karya-PASCAL-XV.pdf",
+  },
+];
 
 /**
  * Konfigurasi 4 URL Spreadsheet Rekap Pendaftaran per Kategori Tingkat.
@@ -54,35 +106,39 @@ export const KOMUNITAS_PASCAL: KomunitasConfig = {
 export const TIMELINE_PASCAL: TimelineItem[] = [
   {
     fase: "Fase 01",
-    tanggal: "1 – 20 Januari 2027",
-    judul: "Pembukaan Pendaftaran & Unduh Juknis",
+    tanggal: "12 Desember 2026 – 12 Januari 2027",
+    judul: "Pendaftaran & Unduh Juknis",
     deskripsi:
       "Pendaftaran seluruh 29 cabang lomba kategori SMP/MTs, SMA/MA/SMK, SMP/SMA, dan Umum dibuka secara daring melalui Google Form resmi. Peserta wajib mempelajari Juknis.",
-    status: "active",
+    mulai: "2026-12-12T00:00:00+07:00",
+    selesai: "2027-01-12T23:59:59+07:00",
   },
   {
     fase: "Fase 02",
-    tanggal: "25 Januari 2027",
+    tanggal: "14 Januari 2027",
     judul: "Technical Meeting (TM)",
     deskripsi:
       "Penjelasan teknis perlombaan, pengundian nomor urut tampil, dan sesi tanya jawab bersama dewan juri serta panitia.",
-    status: "upcoming",
+    mulai: "2027-01-14T00:00:00+07:00",
+    selesai: "2027-01-14T23:59:59+07:00",
   },
   {
     fase: "Fase 03",
-    tanggal: "1 – 3 Februari 2027",
-    judul: "Opening Ceremony & Babak Penyisihan",
+    tanggal: "21 – 25 Januari 2027",
+    judul: "Pelaksanaan Lomba",
     deskripsi:
-      "Pembukaan resmi PASCAL XV di SMAN 10 Fajar Harapan Banda Aceh serta pelaksanaan babak penyisihan seluruh cabang lomba.",
-    status: "upcoming",
+      "Pembukaan resmi PASCAL XV di SMAN 10 Fajar Harapan Banda Aceh serta rangkaian pelaksanaan seluruh cabang perlombaan.",
+    mulai: "2027-01-21T00:00:00+07:00",
+    selesai: "2027-01-25T23:59:59+07:00",
   },
   {
     fase: "Fase 04",
-    tanggal: "4 – 5 Februari 2027",
-    judul: "Babak Final, Closing & Penganugerahan",
+    tanggal: "25 Januari 2027",
+    judul: "Pengumuman Pemenang",
     deskripsi:
-      "Babak final, penampilan puncak Nusantara Vibrant Heritage, dan penyerahan piala serta hadiah kepada para juara.",
-    status: "upcoming",
+      "Pengumuman para juara seluruh cabang lomba, penutupan PASCAL XV Nusantara Vibrant Heritage, serta penyerahan piala dan penghargaan.",
+    mulai: "2027-01-25T00:00:00+07:00",
+    selesai: "2027-01-25T23:59:59+07:00",
   },
 ];
 

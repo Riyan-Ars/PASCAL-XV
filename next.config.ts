@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  outputFileTracingIncludes: {
+    "/api/dokumen/[slug]": [
+      "./public/docs/**/*",
+      "./public/images/logo-pascal-xv-final.png",
+    ],
+  },
 };
 
 export default withSerwist(nextConfig);
