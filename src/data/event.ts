@@ -12,23 +12,23 @@ export interface FaqItem {
 }
 
 /**
- * Konfigurasi 4 URL Spreadsheet / Link Form Rekap Pendaftaran per Jenjang.
- * Panitia dapat mengganti masing-masing URL di bawah ini sesuai jenjang.
+ * Konfigurasi 4 URL Spreadsheet Rekap Pendaftaran per Kategori Tingkat.
+ * Panitia dapat mengganti masing-masing URL di bawah ini jika diperlukan.
  */
 export interface SpreadsheetJenjangConfig {
-  spreadsheet_sd_mi: string;
   spreadsheet_smp_mts: string;
   spreadsheet_sma_ma: string;
+  spreadsheet_smp_sma: string;
   spreadsheet_umum: string;
 }
 
 export const SPREADSHEET_PENDAFTARAN: SpreadsheetJenjangConfig = {
-  spreadsheet_sd_mi:
-    "https://docs.google.com/spreadsheets/d/PLACEHOLDER_SPREADSHEET_SD_MI/edit?usp=sharing",
   spreadsheet_smp_mts:
     "https://docs.google.com/spreadsheets/d/PLACEHOLDER_SPREADSHEET_SMP_MTS/edit?usp=sharing",
   spreadsheet_sma_ma:
     "https://docs.google.com/spreadsheets/d/PLACEHOLDER_SPREADSHEET_SMA_MA/edit?usp=sharing",
+  spreadsheet_smp_sma:
+    "https://docs.google.com/spreadsheets/d/PLACEHOLDER_SPREADSHEET_SMP_SMA/edit?usp=sharing",
   spreadsheet_umum:
     "https://docs.google.com/spreadsheets/d/PLACEHOLDER_SPREADSHEET_UMUM/edit?usp=sharing",
 };
@@ -57,7 +57,7 @@ export const TIMELINE_PASCAL: TimelineItem[] = [
     tanggal: "1 – 20 Januari 2027",
     judul: "Pembukaan Pendaftaran & Unduh Juknis",
     deskripsi:
-      "Pendaftaran seluruh cabang lomba jenjang SD/MI, SMP/MTs, SMA/MA, dan Umum dibuka secara daring. Peserta wajib mempelajari Juknis masing-masing cabang.",
+      "Pendaftaran seluruh 29 cabang lomba kategori SMP/MTs, SMA/MA/SMK, SMP/SMA, dan Umum dibuka secara daring melalui Google Form resmi. Peserta wajib mempelajari Juknis.",
     status: "active",
   },
   {
@@ -90,17 +90,17 @@ export const FAQ_PASCAL: FaqItem[] = [
   {
     pertanyaan: "Siapa saja yang boleh mendaftar di PASCAL XV?",
     jawaban:
-      "PASCAL XV terbagi ke dalam 4 kategori jenjang: siswa/siswi aktif tingkat SD/MI, SMP/MTs, dan SMA/MA/SMK sederajat, serta kategori Umum untuk cabang lomba tingkat Provinsi Aceh maupun Nasional.",
+      "PASCAL XV terbagi ke dalam 4 kategori perlombaan: siswa/siswi aktif tingkat SMP/MTs (12 lomba), SMA/MA/SMK sederajat (11 lomba), kategori gabungan SMP/SMA (Trivia Quiz, Ranking 1, Desain Poster), serta kategori Umum (Band, Esai, Fotografi).",
   },
   {
     pertanyaan: "Bagaimana cara mendaftar cabang lomba?",
     jawaban:
-      "Pilih tab jenjangmu (SD/MI, SMP/MTs, SMA/MA, atau Umum) pada bagian Cabang Lomba, klik kartu lomba untuk membaca syarat lengkap, lalu klik tombol pendaftaran resmi sesuai jenjang.",
+      "Pilih tab kategorimu (SMP/MTs, SMA/MA, SMP/SMA, atau Umum) pada bagian Daftar Cabang Lomba, klik kartu lomba untuk membaca syarat lengkap, lalu klik tombol 'Daftar via Google Form'.",
   },
   {
     pertanyaan: "Apakah satu sekolah boleh mengirim lebih dari satu peserta atau tim?",
     jawaban:
-      "Tergantung cabang lombanya. Pada cabang seperti Olimpiade dan C2FH jumlah peserta tidak dibatasi, sedangkan cabang beregu seperti PEDC, PIDC, Ratoh Jaroe, dan Tajhiz Mayyit dibatasi 1 tim per sekolah. Cek detail kuota pada masing-masing kartu lomba.",
+      "Tergantung cabang lombanya. Pada cabang seperti KOMSI dan C2FH jumlah peserta tidak dibatasi, sedangkan cabang beregu seperti PEDC, PIDC, Ratoh Jaroe, Cerdas Cermat, dan Tajhiz Mayit mengikuti batas kuota per sekolah sesuai Juknis.",
   },
   {
     pertanyaan: "Di mana peserta mendapatkan pengumuman terbaru setelah mendaftar?",

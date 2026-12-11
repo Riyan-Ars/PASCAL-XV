@@ -152,7 +152,7 @@ export default function HeroSection() {
               variants={item}
               className="text-xs sm:text-base text-[#F0DFC0]/80 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6 sm:mb-8"
             >
-              Ajang kompetisi bergengsi bagi pelajar tingkat SD/MI, SMP/MTs,
+              Ajang kompetisi bergengsi bagi pelajar tingkat SMP/MTs,
               SMA/MA/SMK sederajat, serta kategori Umum. Mempertemukan talenta
               sains, seni budaya Nusantara, bahasa, dan keagamaan.
             </motion.p>
@@ -212,10 +212,10 @@ export default function HeroSection() {
               >
                 <div className="pointer-events-none absolute inset-0 bg-batik-micro opacity-30" />
                 <p className="relative font-display text-xl sm:text-2xl font-extrabold text-[#E9B83F] leading-none">
-                  4 Jenjang
+                  4 Kategori
                 </p>
                 <p className="relative text-[11px] sm:text-xs font-medium text-[#F0DFC0]/85 mt-1.5">
-                  SD · SMP · SMA · Umum
+                  SMP · SMA · Gabungan · Umum
                 </p>
               </motion.div>
 

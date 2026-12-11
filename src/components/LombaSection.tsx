@@ -21,20 +21,20 @@ import {
 import { NusantaraDivider } from "@/components/NusantaraOrnaments";
 
 const JENJANG_TABS: { key: TingkatKategori; label: string; desc: string }[] = [
-  { key: "SD/MI", label: "SD/MI", desc: "Sekolah Dasar / Madrasah Ibtidaiyah" },
   { key: "SMP/MTs", label: "SMP/MTs", desc: "SMP / Madrasah Tsanawiyah Sederajat" },
   { key: "SMA/MA", label: "SMA/MA", desc: "SMA / MA / SMK Sederajat" },
-  { key: "Umum", label: "Umum", desc: "Terbuka Umum & Pelajar Nasional" },
+  { key: "SMP/SMA", label: "SMP/SMA", desc: "Gabungan SMP/MTs & SMA/MA/SMK" },
+  { key: "Umum", label: "Umum", desc: "Kategori Terbuka Umum" },
 ];
 
 function getJenjangBadgeStyle(jenjang: TingkatKategori) {
   switch (jenjang) {
-    case "SD/MI":
-      return "bg-[#E9B83F]/15 text-[#FFF3A8] border-[#E9B83F]/40";
     case "SMP/MTs":
       return "bg-[#28734B]/25 text-[#86EFAC] border-[#28734B]/55";
     case "SMA/MA":
       return "bg-[#8D3F35]/40 text-[#F0DFC0] border-[#C9362B]/45";
+    case "SMP/SMA":
+      return "bg-[#E9B83F]/15 text-[#FFF3A8] border-[#E9B83F]/40";
     case "Umum":
       return "bg-[#C9362B]/30 text-[#FFD5D0] border-[#C9362B]/55";
   }
@@ -46,22 +46,21 @@ function matchesQuery(item: LombaItem, query: string): boolean {
     item.nama.toLowerCase().includes(query) ||
     item.bidang.toLowerCase().includes(query) ||
     item.tingkat.toLowerCase().includes(query) ||
+    item.deskripsi.toLowerCase().includes(query) ||
     Boolean(item.singkatan && item.singkatan.toLowerCase().includes(query))
   );
 }
 
 function LombaCard({
   lomba,
-  activeJenjang,
   idx,
   onClick,
 }: {
   lomba: LombaItem;
-  activeJenjang: TingkatKategori;
   idx: number;
   onClick: () => void;
 }) {
-  const badgeStyle = getJenjangBadgeStyle(activeJenjang);
+  const badgeStyle = getJenjangBadgeStyle(lomba.kategori);
   const metaParts = [
     lomba.cakupan,
     lomba.jenis_tim,
@@ -82,7 +81,7 @@ function LombaCard({
         className="group w-full h-full text-left rounded-2xl p-5 sm:p-6 border border-[#E9B83F]/15 bg-[#0A1D13]/90 hover:bg-[#102A1C]/95 hover:border-[#E9B83F]/40 shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all duration-200 flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E9B83F]"
       >
         <div className="w-full">
-          {/* Top Row: Bidang & Active Jenjang Pill */}
+          {/* Top Row: Bidang & Jenjang Pill */}
           <div className="flex items-center justify-between gap-2.5">
             <span className="text-[11px] font-semibold tracking-wider uppercase text-[#E9B83F]/85 truncate">
               {lomba.bidang}
@@ -90,7 +89,7 @@ function LombaCard({
             <span
               className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeStyle}`}
             >
-              {activeJenjang}
+              {lomba.kategori}
             </span>
           </div>
 
@@ -128,7 +127,7 @@ export default function LombaSection() {
     () => true,
     () => false
   );
-  const [activeTab, setActiveTab] = useState<TingkatKategori>("SD/MI");
+  const [activeTab, setActiveTab] = useState<TingkatKategori>("SMP/MTs");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLomba, setSelectedLomba] = useState<LombaItem | null>(null);
 
@@ -149,27 +148,24 @@ export default function LombaSection() {
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  // Compute match counts across all 4 jenjang tabs for clear visibility
+  // Compute match counts across all 4 category tabs
   const countsByTab = useMemo(() => {
     const counts: Record<TingkatKategori, number> = {
-      "SD/MI": 0,
       "SMP/MTs": 0,
       "SMA/MA": 0,
+      "SMP/SMA": 0,
       Umum: 0,
     };
     for (const item of DAFTAR_LOMBA) {
       if (!matchesQuery(item, normalizedQuery)) continue;
-      for (const kat of item.kategori) {
-        counts[kat] += 1;
-      }
+      counts[item.kategori] += 1;
     }
     return counts;
   }, [normalizedQuery]);
 
   const filteredLomba = useMemo(() => {
     return DAFTAR_LOMBA.filter(
-      (item) =>
-        item.kategori.includes(activeTab) && matchesQuery(item, normalizedQuery)
+      (item) => item.kategori === activeTab && matchesQuery(item, normalizedQuery)
     );
   }, [activeTab, normalizedQuery]);
 
@@ -205,23 +201,23 @@ export default function LombaSection() {
           className="text-center max-w-2xl mx-auto mb-9 sm:mb-11"
         >
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#163D29]/80 border border-[#E9B83F]/30 text-[#E9B83F] text-[11px] font-bold uppercase tracking-[0.2em] mb-3">
-            4 Kategori Jenjang
+            29 Cabang Kompetisi
           </span>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-[1.15] pb-1.5 bg-gradient-to-r from-[#F0DFC0] via-white to-[#E9B83F] bg-clip-text text-transparent mb-2">
             Daftar Cabang Lomba
           </h2>
           <p className="text-sm sm:text-base text-[#F0DFC0]/75">
-            Pilih kategori jenjang sekolah atau umum untuk melihat daftar lomba,
-            ketentuan peserta, serta tautan pendaftaran resmi.
+            Pilih kategori tingkat perlombaan untuk melihat daftar cabang lomba,
+            syarat peserta, serta tautan formulir pendaftaran resmi.
           </p>
         </motion.div>
 
-        {/* Controls Bar: 4 Jenjang Tabs + Search Input */}
+        {/* Controls Bar: 4 Category Tabs + Search Input */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5 mb-6">
-          {/* Exactly 4 Equal/Balanced School-Level Tabs */}
+          {/* Exactly 4 Tabs: SMP/MTs, SMA/MA, SMP/SMA, Umum */}
           <div
             role="tablist"
-            aria-label="Filter Jenjang Cabang Lomba"
+            aria-label="Filter Kategori Cabang Lomba"
             className="grid grid-cols-4 sm:inline-flex items-center gap-1 bg-[#0A1B12]/95 bg-batik-micro p-1.5 rounded-2xl sm:rounded-full border border-[#E9B83F]/25 shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
           >
             {JENJANG_TABS.map((tab) => {
@@ -234,7 +230,7 @@ export default function LombaSection() {
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`relative min-h-[42px] px-2 sm:px-4 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
+                  className={`relative min-h-[42px] px-1.5 sm:px-4 py-2 rounded-xl sm:rounded-full text-[11px] sm:text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 ${
                     isActive
                       ? "text-white"
                       : "text-[#F0DFC0]/70 hover:text-[#F0DFC0]"
@@ -271,7 +267,7 @@ export default function LombaSection() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari cabang lomba..."
+              placeholder="Cari lomba (KOMSI, Matematika, Ratoh...)"
               aria-label="Cari cabang lomba"
               className="w-full min-h-[44px] pl-11 pr-10 py-2.5 rounded-full bg-[#0A1B12]/90 border border-[#E9B83F]/20 text-sm text-[#F0DFC0] placeholder:text-[#F0DFC0]/45 focus:outline-none focus:border-[#E9B83F]/60 transition-all"
             />
@@ -293,10 +289,10 @@ export default function LombaSection() {
           </div>
         </div>
 
-        {/* Active Jenjang Context Bar + Per-Jenjang Spreadsheet Link */}
+        {/* Active Category Context Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 py-3 mb-6 rounded-2xl bg-[#0B1E14]/80 border border-[#E9B83F]/15">
           <p className="text-xs sm:text-sm text-[#F0DFC0]/80">
-            Jenjang{" "}
+            Kategori{" "}
             <span className="font-bold text-[#E9B83F]">
               {activeTabInfo.label}
             </span>{" "}
@@ -314,7 +310,7 @@ export default function LombaSection() {
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E9B83F] hover:text-[#FFF3A8] transition-colors w-fit"
             >
               <Table2 className="w-3.5 h-3.5 shrink-0" />
-              <span>Rekap &amp; Form Jenjang {activeTabInfo.label}</span>
+              <span>Rekap Kategori {activeTabInfo.label}</span>
               <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </a>
           )}
@@ -325,10 +321,10 @@ export default function LombaSection() {
           {filteredLomba.length === 0 ? (
             <div className="text-center py-14 px-4 rounded-2xl bg-[#0A1D13]/80 border border-dashed border-[#E9B83F]/25">
               <p className="font-display text-lg font-bold text-[#F0DFC0] mb-1.5">
-                Tidak ada cabang lomba yang cocok di jenjang {activeTab}
+                Tidak ada cabang lomba yang cocok di kategori {activeTab}
               </p>
               <p className="text-sm text-[#F0DFC0]/65 mb-4">
-                Periksa kata kunci pencarian atau beralih ke tab jenjang lainnya.
+                Periksa kata kunci pencarian atau beralih ke tab kategori lainnya.
               </p>
               {alternativeTabWithMatches && (
                 <button
@@ -348,9 +344,8 @@ export default function LombaSection() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredLomba.map((lomba, idx) => (
                 <LombaCard
-                  key={`${activeTab}-${lomba.id}`}
+                  key={lomba.id}
                   lomba={lomba}
-                  activeJenjang={activeTab}
                   idx={idx}
                   onClick={() => setSelectedLomba(lomba)}
                 />
@@ -394,7 +389,7 @@ export default function LombaSection() {
 
                   <div className="flex flex-wrap items-center gap-2 pr-10 mb-3">
                     <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#28734B] text-white">
-                      Jenjang {activeTab}
+                      {selectedLomba.tingkat}
                     </span>
                     <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-white/10 text-[#F0DFC0]">
                       {selectedLomba.cakupan}
@@ -457,7 +452,7 @@ export default function LombaSection() {
                       rel="noopener noreferrer"
                       className="flex-1 inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-2xl bg-[#C9362B] hover:bg-[#D93F33] text-white font-bold text-sm shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-colors"
                     >
-                      <span>Daftar Cabang Ini</span>
+                      <span>Daftar via Google Form</span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
                     {hasActiveSpreadsheet && (

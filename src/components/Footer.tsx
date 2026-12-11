@@ -95,9 +95,9 @@ export default function Footer() {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-[#F0DFC0]/70 leading-relaxed max-w-sm">
-                Ajang perlombaan pelajar tingkat SD/MI, SMP/MTs, SMA/MA/SMK, dan
-                Umum se-Provinsi Aceh &amp; Nasional yang diselenggarakan oleh
-                SMAN 10 Fajar Harapan Banda Aceh.
+                Ajang perlombaan pelajar tingkat SMP/MTs, SMA/MA/SMK, dan
+                kategori Umum se-Provinsi Aceh &amp; Nasional yang diselenggarakan
+                oleh SMAN 10 Fajar Harapan Banda Aceh.
               </p>
             </div>
 
