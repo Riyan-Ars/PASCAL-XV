@@ -165,9 +165,13 @@ export default function Navbar() {
                   alt="Logo PASCAL XV"
                   className="w-6 h-6 object-contain"
                 />
-                <span className="font-display text-sm font-extrabold tracking-tight text-[#F0DFC0]">
-                  PASCAL <span className="text-[#E9B83F]">XV</span>
-                </span>
+                <img
+                  src="/images/wordmark-pascal-xv.png"
+                  alt="PASCAL XV"
+                  width={1002}
+                  height={186}
+                  className="h-[18px] w-auto object-contain"
+                />
               </motion.a>
 
               {deferredPrompt && !isInstalled && (
@@ -214,9 +218,13 @@ export default function Navbar() {
               alt="Logo PASCAL XV"
               className="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform"
             />
-            <span className="font-display text-base sm:text-lg font-extrabold tracking-tight text-[#F0DFC0]">
-              PASCAL <span className="text-[#E9B83F]">XV</span>
-            </span>
+            <img
+              src="/images/wordmark-pascal-xv.png"
+              alt="PASCAL XV"
+              width={1002}
+              height={186}
+              className="h-5 sm:h-[23px] w-auto object-contain"
+            />
           </a>
 
           <nav className="flex items-center gap-1">

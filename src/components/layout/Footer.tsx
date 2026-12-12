@@ -15,8 +15,15 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <h3 className="font-cinzel text-lg font-black tracking-wider bg-gradient-to-b from-[#FFF3A8] via-[#E9B83F] to-[#9A6B16] bg-clip-text text-transparent">
-                  PASCAL XV
+                <h3 className="mb-0.5">
+                  <span className="sr-only">PASCAL XV</span>
+                  <img
+                    src="/images/wordmark-pascal-xv.png"
+                    alt="PASCAL XV"
+                    width={1002}
+                    height={186}
+                    className="h-[22px] w-auto object-contain"
+                  />
                 </h3>
                 <p className="text-[11px] text-[#E9B83F]/85 font-semibold">
                   Nusantara Vibrant Heritage

@@ -604,9 +604,16 @@ export default function SplashScreen({ onFinished }: SplashScreenProps) {
                 delay: prefersReducedMotion ? 0.2 : 1.15,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="font-cinzel text-4xl sm:text-6xl font-black tracking-[0.1em] bg-gradient-to-b from-[#FFF3A8] via-[#E9B83F] to-[#9A6B16] bg-clip-text text-transparent drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] mb-2"
+              className="mb-3 flex justify-center"
             >
-              PASCAL XV
+              <span className="sr-only">PASCAL XV</span>
+              <img
+                src="/images/wordmark-pascal-xv.png"
+                alt="PASCAL XV"
+                width={1002}
+                height={186}
+                className="w-[250px] sm:w-[370px] max-w-[82vw] h-auto object-contain drop-shadow-[0_8px_22px_rgba(0,0,0,0.88)]"
+              />
             </motion.h1>
 
             <motion.p

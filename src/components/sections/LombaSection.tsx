@@ -407,23 +407,13 @@ export default function LombaSection() {
                     {selectedLomba.deskripsi}
                   </p>
 
-                  <div className="grid grid-cols-2 gap-3 mb-5">
-                    <div className="bg-black/25 rounded-2xl p-3.5 border border-[#E9B83F]/15">
-                      <p className="text-[11px] font-medium uppercase tracking-wider text-[#F0DFC0]/60">
-                        Jenis Kepesertaan
-                      </p>
-                      <p className="text-sm font-bold text-[#F0DFC0] mt-0.5">
-                        {selectedLomba.jenis_tim}
-                      </p>
-                    </div>
-                    <div className="bg-black/25 rounded-2xl p-3.5 border border-[#E9B83F]/15">
-                      <p className="text-[11px] font-medium uppercase tracking-wider text-[#F0DFC0]/60">
-                        Kuota Peserta
-                      </p>
-                      <p className="text-sm font-bold text-[#E9B83F] mt-0.5">
-                        {selectedLomba.kuota}
-                      </p>
-                    </div>
+                  <div className="bg-black/25 rounded-2xl p-3.5 border border-[#E9B83F]/15 mb-5">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#F0DFC0]/60">
+                      Jenis Kepesertaan
+                    </p>
+                    <p className="text-sm font-bold text-[#F0DFC0] mt-0.5">
+                      {selectedLomba.jenis_tim}
+                    </p>
                   </div>
 
                   <div className="mb-6">

@@ -129,14 +129,19 @@ export default function HeroSection() {
               </div>
             </motion.div>
 
-            {/* Monumental 3D Metallic Gold Cinzel Title */}
+            {/* Monumental Ornate Gold Wordmark */}
             <motion.h1
               variants={item}
-              className="font-cinzel text-5xl sm:text-6xl lg:text-8xl font-black tracking-wide leading-[1.06] py-1 mb-2 sm:mb-3 [filter:drop-shadow(0_2px_0_rgba(90,52,8,0.95))_drop-shadow(0_6px_16px_rgba(0,0,0,0.92))]"
+              className="py-1 mb-3 sm:mb-4 flex justify-center lg:justify-start"
             >
-              <span className="bg-gradient-to-b from-[#FFF3A8] via-[#E9B83F] to-[#9A6B16] bg-clip-text text-transparent drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
-                PASCAL XV
-              </span>
+              <span className="sr-only">PASCAL XV</span>
+              <img
+                src="/images/wordmark-pascal-xv.png"
+                alt="PASCAL XV"
+                width={1002}
+                height={186}
+                className="w-[290px] sm:w-[420px] lg:w-[560px] max-w-full h-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.85)]"
+              />
             </motion.h1>
 
             {/* School & Scope Subtitle */}
