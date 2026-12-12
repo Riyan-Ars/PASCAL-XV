@@ -20,7 +20,9 @@ const serwist = new Serwist({
         return (
           url.pathname.startsWith("/docs/") ||
           url.pathname.startsWith("/api/dokumen/") ||
-          url.pathname.endsWith(".pdf")
+          url.pathname.startsWith("/audio/") ||
+          url.pathname.endsWith(".pdf") ||
+          url.pathname.endsWith(".mp3")
         );
       },
       handler: new NetworkOnly(),

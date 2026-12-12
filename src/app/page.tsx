@@ -11,6 +11,7 @@ import TimelineSection from "@/components/sections/TimelineSection";
 import DokumenSection from "@/components/sections/DokumenSection";
 import FaqSection from "@/components/sections/FaqSection";
 import CommunitySection from "@/components/sections/CommunitySection";
+import BackgroundAudio from "@/components/ui/BackgroundAudio";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -28,6 +29,8 @@ export default function HomePage() {
 
   return (
     <>
+      <BackgroundAudio active={!isLoading} />
+
       <AnimatePresence>
         {isLoading && <SplashScreen onFinished={() => setIsLoading(false)} />}
       </AnimatePresence>

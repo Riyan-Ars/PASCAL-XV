@@ -17,6 +17,7 @@ Tema penyelenggaraan tahun ini adalah *Nusantara Vibrant Heritage* dengan rangka
 ```text
 .
 ├── public/
+│   ├── audio/              # Musik latar resmi Nusantara
 │   ├── docs/               # Berkas PDF resmi (Buku Juknis, Susunan Acara, Orisinalitas)
 │   ├── icons/              # Ikon manifest PWA
 │   ├── images/             # Aset gambar & logo resmi PASCAL XV
