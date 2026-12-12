@@ -62,7 +62,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/fnsgq2PHebAxspRr6",
     link_juknis:
-      "https://drive.google.com/file/d/1uHY-IzxciM0dO9AHXwyYHtciKcIh7eHV/view?usp=drive_link",
+      "https://drive.google.com/file/d/1yVVQR0qYdubquFisC_vzKM9ksNp82hyw/view?usp=drivesdk",
   },
   {
     id: "c2fh-smp",
@@ -108,7 +108,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/XbvLkxqPqZeYvPTRA",
     link_juknis:
-      "https://drive.google.com/file/d/1QHPrmwlD9-UiwSvmt8z4McBmaEJIXRuC/view?usp=drive_link",
+      "https://drive.google.com/file/d/1qtkpn5XuUVWgcRRr6fyPooCD62TqShWc/view?usp=drivesdk",
   },
   {
     id: "mhq-3-juz-smp",
@@ -424,7 +424,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/C6oTDF93t7PDgMkF8",
     link_juknis:
-      "https://drive.google.com/file/d/1D1Z5hVWxdsYA_52fQqFEkbp-qKcSN2zn/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1vdAQoUXphuQPXqMu03U0bvyQfkIqcCX4/view?usp=drivesdk",
   },
   {
     id: "ratoh-jaroe-sma",
@@ -468,7 +468,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/vi1MarzPBNsEdx2s5",
     link_juknis:
-      "https://drive.google.com/file/d/1Q21w_j1zrNH3dQTYlu_VWlaZLnE4phte/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1nY546vV--DoKZ2XvKOBkPqVlPmXn-qd4/view?usp=drivesdk",
   },
   {
     id: "tajhiz-mayit-sma",
@@ -512,7 +512,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/DotuzvJJS3p3MgUf6",
     link_juknis:
-      "https://drive.google.com/file/d/1WeDvsc7qDOLSjVQ6m6cUqS-Fyhx4208H/view?usp=drivesdk",
+      "https://drive.google.com/file/d/11j7wUP9sBpBswwhPGArzUGO_zFEMkuh8/view?usp=drivesdk",
   },
   {
     id: "cerdas-cermat-sma",
@@ -672,7 +672,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/z2pL5bQZDqqxN2LF7",
     link_juknis:
-      "https://drive.google.com/file/d/1_ae4I93i5AUoW02fN6dxH4bttUNcUtPI/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1pVkbbrHlCVAJZq_h1Xw22PCELtiKuQPl/view?usp=drivesdk",
   },
   {
     id: "fotografi-umum",
