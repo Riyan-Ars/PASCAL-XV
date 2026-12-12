@@ -156,7 +156,7 @@ export const FAQ_PASCAL: FaqItem[] = [
   {
     pertanyaan: "Apakah satu sekolah boleh mengirim lebih dari satu peserta atau tim?",
     jawaban:
-      "Tergantung cabang lombanya. Pada cabang seperti KOMSI dan C2FH jumlah peserta tidak dibatasi, sedangkan cabang beregu seperti PEDC, PIDC, Ratoh Jaroe, Cerdas Cermat, dan Tajhiz Mayit mengikuti batas kuota per sekolah sesuai Juknis.",
+      "Tergantung cabang lombanya. Setiap cabang memiliki ketentuan utusan per sekolah dan batas kuota masing-masing sesuai Juknis (misalnya KOMSI maks. 50 peserta/bidang, C2FH maks. 60 peserta, atau cabang beregu 1–2 tim/sekolah), sedangkan lomba karya daring seperti Baca Puisi, Film Pendek, Desain Poster, Esai, dan Fotografi tidak dibatasi kuotanya. Cek detail kuota pada masing-masing kartu lomba.",
   },
   {
     pertanyaan: "Di mana peserta mendapatkan pengumuman terbaru setelah mendaftar?",

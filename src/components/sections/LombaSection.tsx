@@ -47,7 +47,8 @@ function matchesQuery(item: LombaItem, query: string): boolean {
     item.bidang.toLowerCase().includes(query) ||
     item.tingkat.toLowerCase().includes(query) ||
     item.deskripsi.toLowerCase().includes(query) ||
-    Boolean(item.singkatan && item.singkatan.toLowerCase().includes(query))
+    Boolean(item.singkatan && item.singkatan.toLowerCase().includes(query)) ||
+    item.syarat.some((s) => s.toLowerCase().includes(query))
   );
 }
 
@@ -93,17 +94,14 @@ function LombaCard({
             </span>
           </div>
 
-          {/* Competition Name & Brief Description */}
+          {/* Competition Name */}
           <h3 className="font-display text-lg sm:text-[19px] font-bold text-[#F0DFC0] group-hover:text-white tracking-tight mt-3 leading-snug transition-colors">
             {lomba.nama}
           </h3>
-          <p className="text-sm text-[#F0DFC0]/70 line-clamp-2 mt-1.5 leading-relaxed">
-            {lomba.deskripsi}
-          </p>
         </div>
 
         {/* Footer Meta */}
-        <div className="w-full border-t border-[#E9B83F]/10 pt-3.5 mt-5 flex items-center justify-between gap-2">
+        <div className="w-full border-t border-[#E9B83F]/10 pt-3.5 mt-4 flex items-center justify-between gap-2">
           <span className="text-xs font-medium text-[#F0DFC0]/80 leading-snug truncate">
             {metaLine}
           </span>

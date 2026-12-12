@@ -191,7 +191,7 @@ export default function HeroSection() {
             {/* 3-Column Bento Key Facts */}
             <motion.div
               variants={container}
-              className="grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-xl mx-auto lg:mx-0"
+              className="grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-2xl mx-auto lg:mx-0"
             >
               <motion.div
                 variants={item}
@@ -224,8 +224,8 @@ export default function HeroSection() {
                 className="relative overflow-hidden rounded-2xl p-3 sm:p-4 bg-[#123121]/85 border border-[#E9B83F]/25 text-center lg:text-left"
               >
                 <div className="pointer-events-none absolute inset-0 bg-batik-micro opacity-30" />
-                <p className="relative font-display text-sm sm:text-xl font-extrabold text-[#E9B83F] leading-tight">
-                  Januari 2027
+                <p className="relative font-display text-xs sm:text-base lg:text-[17px] font-extrabold tracking-tight text-[#E9B83F] leading-snug">
+                  <span className="whitespace-nowrap">21-25</span> Januari 2027
                 </p>
                 <p className="relative text-[11px] sm:text-xs font-medium text-[#F0DFC0]/85 mt-1.5">
                   Pelaksanaan
