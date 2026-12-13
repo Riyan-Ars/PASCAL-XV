@@ -97,22 +97,6 @@ export default function Footer() {
                 <Phone className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 w-full">
                   <a
-                    href="https://wa.me/6282258347509"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
-                  >
-                    0822-5834-7509 (Medina)
-                  </a>
-                  <a
-                    href="https://wa.me/6281362330506"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
-                  >
-                    0813-6233-0506 (Mysha)
-                  </a>
-                  <a
                     href="https://wa.me/6281397050460"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -127,6 +111,22 @@ export default function Footer() {
                     className="hover:text-white transition-colors"
                   >
                     0821-6064-6563 (Intan)
+                  </a>
+                  <a
+                    href="https://wa.me/6282258347509"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    0822-5834-7509 (Medina)
+                  </a>
+                  <a
+                    href="https://wa.me/6281362330506"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    0813-6233-0506 (Mysha)
                   </a>
                 </div>
               </li>
