@@ -43,7 +43,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
   // SMP/MTs (12 cabang)
   {
     id: "komsi-smp",
-    nama: "Kompetisi Sains dan Inggris (KOMSI)",
+    nama: "Kompetisi Sains, Inggris dan IPS (KOMSI)",
     singkatan: "KOMSI Olimpiade Matematika Fisika Biologi IPS Bahasa Inggris",
     tingkat: "SMP/MTs",
     kategori: "SMP/MTs",
