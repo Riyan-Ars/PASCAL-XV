@@ -13,6 +13,7 @@ import { JUKNIS_UTAMA_URL, DAFTAR_LOMBA } from "@/data/lomba";
 import { AcehMandalaCorner, NusantaraMandala } from "@/components/ui/NusantaraOrnaments";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const SHOW_JUKNIS_HERO: boolean = false;
 
 const container: Variants = {
   hidden: {},
@@ -165,13 +166,17 @@ export default function HeroSection() {
             {/* Primary & Secondary CTA Buttons */}
             <motion.div
               variants={item}
-              className="grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:items-center sm:justify-center lg:justify-start mb-7 sm:mb-10"
+              className={`${
+                SHOW_JUKNIS_HERO
+                  ? "grid grid-cols-2 gap-3"
+                  : "flex justify-center"
+              } sm:flex sm:flex-row sm:items-center sm:justify-center lg:justify-start mb-7 sm:mb-10`}
             >
               <motion.a
                 href="#cabang-lomba"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[48px] px-4 sm:px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#C9362B] to-[#B02A20] hover:from-[#D63D32] hover:to-[#C9362B] text-white border border-[#E9B83F]/25 font-bold text-xs sm:text-base shadow-[0_10px_28px_rgba(0,0,0,0.45)] overflow-hidden transition-all"
+                className="group relative inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[48px] px-6 sm:px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#C9362B] to-[#B02A20] hover:from-[#D63D32] hover:to-[#C9362B] text-white border border-[#E9B83F]/25 font-bold text-xs sm:text-base shadow-[0_10px_28px_rgba(0,0,0,0.45)] overflow-hidden transition-all"
               >
                 <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
                   <span className="absolute inset-y-0 w-16 -left-16 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg] group-hover:translate-x-[600%] transition-transform duration-700 ease-in-out" />
@@ -180,17 +185,19 @@ export default function HeroSection() {
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </motion.a>
 
-              <motion.a
-                href={JUKNIS_UTAMA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[48px] px-4 sm:px-7 py-3.5 rounded-2xl bg-[#0D2217]/90 hover:bg-[#143322] text-[#F0DFC0] border border-[#E9B83F]/25 font-semibold text-xs sm:text-base shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all"
-              >
-                <Download className="w-4 h-4 text-[#E9B83F] shrink-0" />
-                <span>Unduh Juknis</span>
-              </motion.a>
+              {SHOW_JUKNIS_HERO && (
+                <motion.a
+                  href={JUKNIS_UTAMA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[48px] px-4 sm:px-7 py-3.5 rounded-2xl bg-[#0D2217]/90 hover:bg-[#143322] text-[#F0DFC0] border border-[#E9B83F]/25 font-semibold text-xs sm:text-base shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all"
+                >
+                  <Download className="w-4 h-4 text-[#E9B83F] shrink-0" />
+                  <span>Unduh Juknis</span>
+                </motion.a>
+              )}
             </motion.div>
 
             {/* 3-Column Bento Key Facts */}
