@@ -62,7 +62,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/fnsgq2PHebAxspRr6",
     link_juknis:
-      "https://drive.google.com/file/d/1yVVQR0qYdubquFisC_vzKM9ksNp82hyw/view?usp=drivesdk",
+      "https://drive.google.com/file/d/173b2uj1SzcQl2Fq-XUMR-i9AHkRe1mkH/view?usp=drivesdk",
   },
   {
     id: "c2fh-smp",
@@ -85,7 +85,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/MEx5PuMiC7Q6MD718",
     link_juknis:
-      "https://drive.google.com/file/d/1on3PzYnlviKhToRyzW02GdOqzktdjTtr/view?usp=drive_link",
+      "https://drive.google.com/file/d/1vxX2a_WCMLtJdwMLG2r1xxalWlbWAVxh/view?usp=drivesdk",
   },
   {
     id: "mtq-smp",
@@ -108,7 +108,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/XbvLkxqPqZeYvPTRA",
     link_juknis:
-      "https://drive.google.com/file/d/1qtkpn5XuUVWgcRRr6fyPooCD62TqShWc/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1HSUuH_nlSwqc81tRjkENQ2vVqOsUzPXo/view?usp=drivesdk",
   },
   {
     id: "mhq-3-juz-smp",
@@ -131,7 +131,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/W5nWJnYNThMMCFAZ9",
     link_juknis:
-      "https://drive.google.com/file/d/1RejI169xt_vjyMhx3zZbEDEw8E5k0G_u/view?usp=drive_link",
+      "https://drive.google.com/file/d/1HhZjb7KFUZ9fmcl654Y2fcToUQLvIhAX/view?usp=drivesdk",
   },
   {
     id: "english-speech-smp",
@@ -153,7 +153,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/mzJJie3NT5AYQEgQA",
     link_juknis:
-      "https://drive.google.com/file/d/1k9kmbGUwUrrFtfbxnxCZcFTmGn6JQJla/view?usp=drive_link",
+      "https://drive.google.com/file/d/1oWeG-r8rAX9fRy52DP12K079g13k61it/view?usp=drivesdk",
   },
   {
     id: "pidato-bahasa-aceh-smp",
@@ -175,7 +175,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/7b9gf1JuNmhJAwoe7",
     link_juknis:
-      "https://drive.google.com/file/d/1vZP469GrhGmCAzdSPN3eGOJQwUZqEgbG/view?usp=drive_link",
+      "https://drive.google.com/file/d/12G5-8zjakg3lk7FYNEJ_084zSR2j8w5k/view?usp=drivesdk",
   },
   {
     id: "story-telling-smp",
@@ -197,7 +197,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/CaDWibb4E2fno7kp6",
     link_juknis:
-      "https://drive.google.com/file/d/1JZep5eYomzD5skiqPdUUHVVGjU2FRPmb/view?usp=drive_link",
+      "https://drive.google.com/file/d/1JT4CVIahU-_6pChPDmbSDvvj6llJIE-R/view?usp=drivesdk",
   },
   {
     id: "spelling-bee-smp",
@@ -219,7 +219,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/AVQKULMSNTyKej5e9",
     link_juknis:
-      "https://drive.google.com/file/d/1DhZI_7Wth8ehmC6HP5Wt2-f6vczsGQ9v/view?usp=drive_link",
+      "https://drive.google.com/file/d/1nFnEKta6UWHjLa-uXHYZcGKaEyrScTec/view?usp=drivesdk",
   },
   {
     id: "vocal-solo-smp",
@@ -241,7 +241,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/u3PeFKriiMchgP5i9",
     link_juknis:
-      "https://drive.google.com/file/d/1tR0T6VMmdEahNo9IJtuQ5k_GS9f_EDra/view?usp=drive_link",
+      "https://drive.google.com/file/d/1ifQKBDbYntjVlSxpm0KcgWKDbeaBnSPn/view?usp=drivesdk",
   },
   {
     id: "baca-puisi-smp",
@@ -263,7 +263,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/x8uyou37dnqDpoWE6",
     link_juknis:
-      "https://drive.google.com/file/d/1T8xTsT6AL2Oe235x8QcF2lidS9spsmbc/view?usp=sharing",
+      "https://drive.google.com/file/d/1IaV3cwyxWYVg4pOb499K8xXIRaxxSMAJ/view?usp=drivesdk",
   },
   {
     id: "ratoh-jaroe-smp",
@@ -285,7 +285,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/RFnjnEQZGkQDd7XeA",
     link_juknis:
-      "https://drive.google.com/file/d/1RO8GPurs3oLt0bTY3vrW0HqnPa3_cxZL/view?usp=drive_link",
+      "https://drive.google.com/file/d/1_BHzf_LvO0flLszWkqJg-BxbsC4R32-1/view?usp=drivesdk",
   },
   {
     id: "cerdas-cermat-smp",
@@ -308,7 +308,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/BxNTS7uNsH9SniZ4A",
     link_juknis:
-      "https://drive.google.com/file/d/1zlA4YxuHeo-p3xxrjitqRt-end8tyoaF/view?usp=drive_link",
+      "https://drive.google.com/file/d/17BGzN9biwSp7Wgfn8vAzjCL2UMSM-3Wd/view?usp=drivesdk",
   },
 
   // SMA/MA/SMK (11 cabang)
@@ -333,7 +333,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/zwRV6MFGdni2Ldob7",
     link_juknis:
-      "https://drive.google.com/file/d/1ZK5EU5VkRqRu1F4fPYzA35IZ12Q73xmV/view?usp=drivesdk",
+      "https://drive.google.com/file/d/10naf0m3yAUbdaVJn5Adw3UPjVZeBqzto/view?usp=drivesdk",
   },
   {
     id: "vocal-solo-sma",
@@ -355,7 +355,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/ZsiLRbVM2uTgQQ7M7",
     link_juknis:
-      "https://drive.google.com/file/d/1maj6RZ0w5sWlVAwfbCzHWnCmmyvsTARg/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1jgEwqt8OcSQhAmxnxNPhVyjUp4YgkjMb/view?usp=drivesdk",
   },
   {
     id: "pedc-sma",
@@ -378,7 +378,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/BBHAFFG3nxb1QB1GA",
     link_juknis:
-      "https://drive.google.com/file/d/10PQojbMg_OZ0kWIziULsPG-n8IsOsCHj/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1DHByhJJZAjycnNsTfALa-VQmPtnKETkM/view?usp=drivesdk",
   },
   {
     id: "pidc-sma",
@@ -401,7 +401,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/iJ5bbGXWKXRwjFf57",
     link_juknis:
-      "https://drive.google.com/file/d/13G0MqPzkK8FPp9mP-SGMA_h7Kaqnyxlh/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1uQl34Xb1oDSqEJ7KTWCaxvp-s1Qq1fMJ/view?usp=drivesdk",
   },
   {
     id: "film-pendek-sma",
@@ -424,7 +424,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/C6oTDF93t7PDgMkF8",
     link_juknis:
-      "https://drive.google.com/file/d/1vdAQoUXphuQPXqMu03U0bvyQfkIqcCX4/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1Nsy4kBe0izvjQdsMKxJsu9yVXrap0ocA/view?usp=drivesdk",
   },
   {
     id: "ratoh-jaroe-sma",
@@ -446,7 +446,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/wzdN62ZbZc3cdXrUA",
     link_juknis:
-      "https://drive.google.com/file/d/1bZBua57-EA8Bq86nFcakLFpCTB1HRsC-/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1zOIekFlQnqMrzonH_8LPIedYFsHM5kqG/view?usp=drivesdk",
   },
   {
     id: "syarhil-quran-sma",
@@ -468,7 +468,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/vi1MarzPBNsEdx2s5",
     link_juknis:
-      "https://drive.google.com/file/d/1nY546vV--DoKZ2XvKOBkPqVlPmXn-qd4/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1OQyBNO-9GKDOwMjZWmVCg8CZuR38Z8t8/view?usp=drivesdk",
   },
   {
     id: "tajhiz-mayit-sma",
@@ -490,7 +490,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/JBQsBPzHM6h3USAr9",
     link_juknis:
-      "https://drive.google.com/file/d/1_salDPMKUUxmMePMMf238KozyCRAV2xB/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1GX4nEDRl2VCMZFv2I1zZ889CW3Z034LZ/view?usp=drivesdk",
   },
   {
     id: "rapai-geleng-sma",
@@ -512,7 +512,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/DotuzvJJS3p3MgUf6",
     link_juknis:
-      "https://drive.google.com/file/d/11j7wUP9sBpBswwhPGArzUGO_zFEMkuh8/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1RpjO9q2cLV7NfgPLJUeil-6TDbI7_wm7/view?usp=drivesdk",
   },
   {
     id: "cerdas-cermat-sma",
@@ -535,7 +535,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/AjXjZgXb8WiWdwVv6",
     link_juknis:
-      "https://drive.google.com/file/d/12e-CCeb4Nv6iLXmvN7nBBle-a6z6x4sM/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1c8zEdVK-yiBOPuXkzUSs_LShiRyhRhF8/view?usp=drivesdk",
   },
   {
     id: "tenis-meja-sma",
@@ -557,7 +557,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/gwgxk7ZvLM4V67Ds6",
     link_juknis:
-      "https://drive.google.com/file/d/1tysCCcHiWGY55Y7EkjEMB5sKXo9FpWdg/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1f9WyM4BEvp4nEH-8Ls9h7zD4MWisGhT1/view?usp=drivesdk",
   },
 
   // Gabungan SMP/MTs & SMA/MA/SMK (3 cabang)
@@ -580,7 +580,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/BHvPs8ze9xAEay8c8",
     link_juknis:
-      "https://drive.google.com/file/d/1Of7AjghqbTViJzNpu1xipiIVl0UTHnoF/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1SPQUlhI81a2pJ719gNEd0KwhYE-OMInJ/view?usp=drivesdk",
   },
   {
     id: "ranking-1-gabungan",
@@ -602,7 +602,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/YVSniCmSFckVD7gJ7",
     link_juknis:
-      "https://drive.google.com/file/d/1XeuvuS-_HCbNrxeKqP0WxuNDcpbr6BPo/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1iVzq0MGgZEXk26H6OK_OWQWmTcJFHZub/view?usp=drivesdk",
   },
   {
     id: "desain-poster-gabungan",
@@ -624,7 +624,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/8EfYk1HRTBkWQfsRA",
     link_juknis:
-      "https://drive.google.com/file/d/1YSCtUAMPwpal3a9GuKN066p46i51nuDq/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1IY_i0xXdOcaZGOeSbQoheBHHP7bXxK_U/view?usp=drivesdk",
   },
 
   // Umum (3 cabang)
@@ -649,7 +649,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/5nV9RJnAtZ3PcvVw6",
     link_juknis:
-      "https://drive.google.com/file/d/1RlmP-R2VUD-mA8yx7UyjGAYMlAQ6-CFZ/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1vEoc0mL_-WrwnK3U9Rsvi0iUB7ZiHb7k/view?usp=drivesdk",
   },
   {
     id: "esai-umum",
@@ -672,7 +672,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/z2pL5bQZDqqxN2LF7",
     link_juknis:
-      "https://drive.google.com/file/d/1pVkbbrHlCVAJZq_h1Xw22PCELtiKuQPl/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1WSJTJvl3YZcnQYyXgRscliRl07EbSbZM/view?usp=drivesdk",
   },
   {
     id: "fotografi-umum",
@@ -694,6 +694,6 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/ySFyWRprX3by3gNJA",
     link_juknis:
-      "https://drive.google.com/file/d/155YqkWMa7YM-pD-JKh8MlVvUiG3z7Vn-/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1UEerEmeVvBssbMjdGbvVZ2OzpKhli42M/view?usp=drivesdk",
   },
 ];
