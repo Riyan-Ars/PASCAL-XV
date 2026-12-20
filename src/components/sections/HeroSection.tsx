@@ -108,7 +108,7 @@ export default function HeroSection() {
               >
                 <img
                   src="/images/logo-pascal-xv.png"
-                  alt="Logo Resmi PASCAL XV — Nusantara Vibrant Heritage"
+                  alt="Logo Resmi PASCAL XV — Wonderful Indonesia - Cultural"
                   className="w-full h-full object-contain drop-shadow-[0_22px_40px_rgba(0,0,0,0.78)]"
                 />
               </motion.div>
@@ -126,7 +126,7 @@ export default function HeroSection() {
             <motion.div variants={item} className="inline-block mb-3 sm:mb-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#163D29]/85 border border-[#E9B83F]/30 text-[#F0DFC0] text-xs font-semibold tracking-wide shadow-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E9B83F]" />
-                <span>Nusantara Vibrant Heritage</span>
+                <span>Wonderful Indonesia - Cultural</span>
               </div>
             </motion.div>
 

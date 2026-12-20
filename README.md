@@ -2,7 +2,7 @@
 
 Portal informasi dan pendaftaran resmi **PASCAL XV (Parade of Art, Science and Religion)** — kompetisi tahunan pelajar tingkat SMP/MTs, SMA/MA/SMK, serta kategori Umum yang diselenggarakan oleh **SMAN 10 Fajar Harapan Banda Aceh**.
 
-Tema penyelenggaraan tahun ini adalah *Nusantara Vibrant Heritage* dengan rangkaian kegiatan berlangsung pada **12 Desember 2026 – 25 Januari 2027**.
+Tema penyelenggaraan tahun ini adalah *Wonderful Indonesia - Cultural* dengan rangkaian kegiatan berlangsung pada **12 Desember 2026 – 25 Januari 2027**.
 
 ## Arsitektur & Teknologi
 

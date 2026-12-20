@@ -26,7 +26,7 @@ export default function Footer() {
                   />
                 </h3>
                 <p className="text-[11px] text-[#E9B83F]/85 font-semibold">
-                  Nusantara Vibrant Heritage
+                  Wonderful Indonesia - Cultural
                 </p>
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#F0DFC0]/55">
           <p>© 2027 PASCAL XV — SMAN 10 Fajar Harapan.</p>
-          <p>Nusantara Vibrant Heritage · Banda Aceh</p>
+          <p>Wonderful Indonesia - Cultural · Banda Aceh</p>
         </div>
       </div>
     </footer>

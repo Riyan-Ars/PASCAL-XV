@@ -626,7 +626,7 @@ export default function SplashScreen({ onFinished }: SplashScreenProps) {
               }}
               className="text-xs sm:text-sm font-semibold tracking-[0.24em] uppercase text-[#F0DFC0]/85"
             >
-              Nusantara Vibrant Heritage
+              Wonderful Indonesia - Cultural
             </motion.p>
 
             <motion.p

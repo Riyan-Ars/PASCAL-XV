@@ -24,7 +24,7 @@ const cinzel = Cinzel({
 export const metadata: Metadata = {
   title: "PASCAL XV",
   description:
-    "PASCAL XV adalah ajang kompetisi bergengsi antar siswa SMP/MTs, SMA/MA/SMK, dan Umum se-Provinsi Aceh & Nasional dengan tema Nusantara Vibrant Heritage.",
+    "PASCAL XV adalah ajang kompetisi bergengsi antar siswa SMP/MTs, SMA/MA/SMK, dan Umum se-Provinsi Aceh & Nasional dengan tema Wonderful Indonesia - Cultural.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,

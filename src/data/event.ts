@@ -136,7 +136,7 @@ export const TIMELINE_PASCAL: TimelineItem[] = [
     tanggal: "25 Januari 2027",
     judul: "Pengumuman Pemenang",
     deskripsi:
-      "Pengumuman para juara seluruh cabang lomba, penutupan PASCAL XV Nusantara Vibrant Heritage, serta penyerahan piala dan penghargaan.",
+      "Pengumuman para juara seluruh cabang lomba, penutupan PASCAL XV Wonderful Indonesia - Cultural, serta penyerahan piala dan penghargaan.",
     mulai: "2027-01-25T00:00:00+07:00",
     selesai: "2027-01-25T23:59:59+07:00",
   },
