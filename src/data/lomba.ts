@@ -285,7 +285,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/RFnjnEQZGkQDd7XeA",
     link_juknis:
-      "https://drive.google.com/file/d/1_BHzf_LvO0flLszWkqJg-BxbsC4R32-1/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1zoi1BSdawovuLD8K2t9n90VeSwp2XxXK/view?usp=drivesdk",
   },
   {
     id: "cerdas-cermat-smp",
@@ -446,7 +446,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/wzdN62ZbZc3cdXrUA",
     link_juknis:
-      "https://drive.google.com/file/d/1zOIekFlQnqMrzonH_8LPIedYFsHM5kqG/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1nfJkdhNIMhC_F2jB0sRAiJhjH6btz_4c/view?usp=drivesdk",
   },
   {
     id: "syarhil-quran-sma",
