@@ -649,7 +649,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
     ],
     link_gform: "https://forms.gle/5nV9RJnAtZ3PcvVw6",
     link_juknis:
-      "https://drive.google.com/file/d/1vEoc0mL_-WrwnK3U9Rsvi0iUB7ZiHb7k/view?usp=drivesdk",
+      "https://drive.google.com/file/d/1QYieMXNdB7Aatb_blc9tJIqfhDyQisY5/view?usp=drivesdk",
   },
   {
     id: "esai-umum",
