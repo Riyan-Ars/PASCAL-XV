@@ -645,7 +645,7 @@ export const DAFTAR_LOMBA: LombaItem[] = [
       "Membawakan 2 buah lagu (1 lagu bebas dan 1 lagu pilihan panitia) yang sopan serta tidak mengandung unsur SARA.",
       "Durasi penampilan maksimal 15 menit (termasuk 5 menit persiapan alat dan 10 menit penampilan 2 lagu).",
       "Wajib mengikuti Technical Meeting, sesi check sound, dan hadir 30 menit sebelum kompetisi dimulai.",
-      "Biaya pendaftaran sebesar Rp250.000,-/tim.",
+      "Biaya pendaftaran sebesar Rp225.000,-/tim.",
     ],
     link_gform: "https://forms.gle/5nV9RJnAtZ3PcvVw6",
     link_juknis:
