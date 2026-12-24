@@ -45,7 +45,7 @@ export const DOKUMEN_PASCAL: DokumenItem[] = [
     kategori: "Rundown Kegiatan",
     deskripsi:
       "Jadwal kegiatan harian lengkap mulai Pembukaan Day 1 (Kamis, 21 Januari 2027) hingga Penutupan Day 5 (Senin, 25 Januari 2027).",
-    info_file: "PDF · 3 Halaman · 294 KB",
+    info_file: "PDF · 3 Halaman · 367 KB",
     download_url: "/api/dokumen/susunan-acara",
     view_url: "/docs/susunan-acara-pascal-xv.pdf",
     download_filename: "Susunan-Acara-PASCAL-XV.pdf",
